@@ -1,0 +1,73 @@
+# stringregex.corpus.known.txt: the cases of stringregex.corpus.jsc.txt where Just deliberately differs from the system
+# jsc because jsc does not follow the spec. Line = <case> TAB <reason id> TAB <Just's (spec) result>. The replay test
+# fails if a listed case starts matching jsc (stale entry) or if Just's result changes. Reasons (each checked by hand):
+#   jscStickyReplace          String.prototype.replace with a sticky NON-global regexp: jsc's fast path ignores lastIndex
+#                             (matches from 0) and never writes lastIndex back; the spec runs RegExpBuiltinExec from
+#                             ToLength(lastIndex) and sets lastIndex (to the match end, or 0 on failure / throws when it
+#                             is read-only). RegExp.prototype[Symbol.replace] in jsc follows the spec.
+#   jscReplaceEmptyAdvance    String.prototype.replace / replaceAll with a global NON-unicode regexp and an empty match:
+#                             jsc advances over a whole surrogate pair; AdvanceStringIndex(S, i, false) is i + 1 (jsc's
+#                             own RegExp.prototype[Symbol.replace], match, matchAll and split advance by 1).
+#   jscMatchAllHugeLastIndex  String.prototype.matchAll on a pristine regexp whose lastIndex is >= 2^53 or Infinity: jsc
+#                             starts at 0; the spec copies ToLength(lastIndex) = 2^53 - 1 to the matcher, so nothing
+#                             matches (jsc's subclass path agrees with the spec).
+C("pr","(a)|(b)","y",undefined,"replace","a\ud83d\ude00b","$<n>")	jscStickyReplace	"$<n>\ud83d\ude00b" li=1
+C("pr","","g",undefined,"replace","\ud83d\ude00\ud83d\ude00","#fnobj")	jscReplaceEmptyAdvance	"[]\ud83d[]\ude00[]\ud83d[]\ude00[]" li=0 log=ts:,ts:,ts:,ts:,ts:
+C("pr","[a-c]+","y",undefined,"replace","aXbXc","$")	jscStickyReplace	"$XbXc" li=1
+C("pr","a","y",undefined,"replace","abcabc","$&")	jscStickyReplace	"abcabc" li=1
+C("pr","a","y",undefined,"replace","aab","$2")	jscStickyReplace	"$2ab" li=1
+C("pr","a","y",undefined,"replace","aab","$10")	jscStickyReplace	"$10ab" li=1
+C("pr","a","y",undefined,"replace","aab","$<n>")	jscStickyReplace	"$<n>ab" li=1
+C("pr","a","y",undefined,"replace","aab","[$&|$1|$<n>]")	jscStickyReplace	"[a|$1|$<n>]ab" li=1
+C("pr","a","y",undefined,"replace","abcabc","$")	jscStickyReplace	"$bcabc" li=1
+C("pr","a","y",undefined,"replace","abcabc","$0")	jscStickyReplace	"$0bcabc" li=1
+C("pr","a","y",undefined,"replace","abcabc","x$11y")	jscStickyReplace	"x$11ybcabc" li=1
+C("pr","a","y",undefined,"replace","aab","$<x>")	jscStickyReplace	"$<x>ab" li=1
+C("pr","a","y",undefined,"replace","aab","-")	jscStickyReplace	"-ab" li=1
+C("pr","a","y",undefined,"replace","aab","#fnthrow")	jscStickyReplace	ETypeError:fnboom li=1 log=fnthrow
+C("pr","a","y",1,"replace","a\ud83d\ude00b","$01")	jscStickyReplace	"a\ud83d\ude00b" li=0
+C("pr","(?:)","yu",1,"replace","baba","$99")	jscStickyReplace	"b$99aba" li=1
+C("pr","a","y",2,"replace","baba","$&")	jscStickyReplace	"baba" li=0
+C("pr","","yu",2,"replace","baba","x$11y")	jscStickyReplace	"bax$11yba" li=2
+C("pr","","y",-1,"replace","baba","#fn")	jscStickyReplace	"<>baba" li=0 log=fn[\u0022\u0022,0,\u0022baba\u0022]
+C("pr","a","yu",-1,"replace","baba","$<x>")	jscStickyReplace	"baba" li=0
+C("pr","(?:)","g",-1,"replaceAll","a\ud83d\ude00b","#fnobj")	jscReplaceEmptyAdvance	"[]a[]\ud83d[]\ude00[]b[]" li=0 log=ts:,ts:,ts:,ts:,ts:
+C("pr","(?:)","y",3.7,"replace","aaa","-")	jscStickyReplace	"aaa-" li=3
+C("pr","a","yu",3.7,"replace","baba","x$11y")	jscStickyReplace	"babx$11y" li=4
+C("pr","(?:)","gy",3.7,"replaceAll","a\ud83d\ude00b","$00")	jscReplaceEmptyAdvance	"$00a$00\ud83d$00\ude00$00b$00" li=0
+C("pr","(a)|b","y",NaN,"replace","a\ud83d\ude00b","#fnthrow")	jscStickyReplace	ETypeError:fnboom li=1 log=fnthrow
+C("pr","a","yu",NaN,"replace","baba","$<n")	jscStickyReplace	"baba" li=0
+C("pr","a","y",Infinity,"replace","baba","$'")	jscStickyReplace	"baba" li=0
+C("pr","(?:)","gy",Infinity,"replace","\ud83d\ude00\ud83d\ude00","$")	jscReplaceEmptyAdvance	"$\ud83d$\ude00$\ud83d$\ude00$" li=0
+C("pr","a","yu",Infinity,"replace","\ud83d\ude00\ud83d\ude00","#fnthrow")	jscStickyReplace	"\ud83d\ude00\ud83d\ude00" li=0
+C("pr","(?:)","g",Infinity,"replaceAll","a\ud83d\ude00b","$<x>")	jscReplaceEmptyAdvance	"$<x>a$<x>\ud83d$<x>\ude00$<x>b$<x>" li=0
+C("pr","(?:)","gy",Infinity,"matchAll","baba")	jscMatchAllHugeLastIndex	[] li=Infinity
+C("pr","","gu",Infinity,"matchAll","\ud83d\ude00\ud83d\ude00")	jscMatchAllHugeLastIndex	[] li=Infinity
+C("pr","(?:)","y",-Infinity,"replace","baba","$<x>")	jscStickyReplace	"$<x>baba" li=0
+C("pr","(?:)","yu",-Infinity,"replace","\ud83d\ude00\ud83d\ude00","-")	jscStickyReplace	"-\ud83d\ude00\ud83d\ude00" li=0
+C("pr","a","y",4294967296,"replace","a\ud83d\ude00b","$1")	jscStickyReplace	"a\ud83d\ude00b" li=0
+C("pr","(?:)","yu",4294967296,"replace","\ud83d\ude00\ud83d\ude00","-")	jscStickyReplace	"\ud83d\ude00\ud83d\ude00" li=0
+C("pr","","gy",4294967296,"replaceAll","a\ud83d\ude00b","$1")	jscReplaceEmptyAdvance	"$1a$1\ud83d$1\ude00$1b$1" li=0
+C("pr","","y",9007199254740992,"replace","a\ud83d\ude00b","[$&|$1|$<n>]")	jscStickyReplace	"a\ud83d\ude00b" li=0
+C("pr","(?:)","gy",9007199254740992,"replace","\ud83d\ude00\ud83d\ude00","$1")	jscReplaceEmptyAdvance	"$1\ud83d$1\ude00$1\ud83d$1\ude00$1" li=0
+C("pr","","yu",9007199254740992,"replace","a\ud83d\ude00b","x$11y")	jscStickyReplace	"a\ud83d\ude00b" li=0
+C("lifrozen","a","y",9007199254740992,"replace","a-b_c","$00")	jscStickyReplace	ETypeError:Attempted to assign to readonly property. li=9007199254740992
+C("pr","(a)|b","g",9007199254740992,"matchAll","a\ud83d\ude00b")	jscMatchAllHugeLastIndex	[] li=9007199254740992
+C("pr","(?:)","gy",9007199254740992,"matchAll","baba")	jscMatchAllHugeLastIndex	[] li=9007199254740992
+C("pr","a","gu",9007199254740992,"matchAll","a\ud83d\ude00b")	jscMatchAllHugeLastIndex	[] li=9007199254740992
+C("pr","","y",3,"replace","baba","-")	jscStickyReplace	"bab-a" li=3
+C("pr","a","yu",3,"replace","\ud83d\ude00\ud83d\ude00","$'")	jscStickyReplace	"\ud83d\ude00\ud83d\ude00" li=0
+C("pr","","g",3,"replaceAll","\ud83d\ude00\ud83d\ude00","$2")	jscReplaceEmptyAdvance	"$2\ud83d$2\ude00$2\ud83d$2\ude00$2" li=0
+C("pr","","y",4,"replace","a\ud83d\ude00b","$10")	jscStickyReplace	"a\ud83d\ude00b$10" li=4
+C("pr","(?:)","yu",4,"replace","\ud83d\ude00\ud83d\ude00","$01")	jscStickyReplace	"\ud83d\ude00\ud83d\ude00$01" li=4
+C("pr","","g",4,"replaceAll","\ud83d\ude00\ud83d\ude00","$`")	jscReplaceEmptyAdvance	"\ud83d\ud83d\ude00\ud83d\ude00\ud83d\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00" li=0
+C("pr",".","uy",undefined,"replace","\ude00\ud83d","-")	jscStickyReplace	"-\ud83d" li=1
+C("pr","\u005cud83d","y",undefined,"replace","\ud83da\ude00","$`|$'")	jscStickyReplace	"|a\ude00a\ude00" li=1
+C("pr","(.)","y",3,"replace","\ud83d\ude00\ud83d\ude00","$`|$'")	jscStickyReplace	"\ud83d\ude00\ud83d\ud83d\ude00\ud83d|" li=4
+C("pr","\u005cS","y",undefined,"replace","\ude00\ud83d","-")	jscStickyReplace	"-\ud83d" li=1
+C("pr","(?:)","g",undefined,"replace","\ud83d\ude00\ud83d\ude00","#fn")	jscReplaceEmptyAdvance	"<>\ud83d<>\ude00<>\ud83d<>\ude00<>" li=0 log=fn[\u0022\u0022,0,\u0022\u005cud83d\u005cude00\u005cud83d\u005cude00\u0022],fn[\u0022\u0022,1,\u0022\u005cud83d\u005cude00\u005cud83d\u005cude00\u0022],fn[\u0022\u0022,2,\u0022\u005cud83d\u005cude00\u005cud83d\u005cude00\u0022],fn[\u0022\u0022,3,\u0022\u005cud83d\u005cude00\u005cud83d\u005cude00\u0022],fn[\u0022\u0022,4,\u0022\u005cud83d\u005cude00\u005cud83d\u005cude00\u0022]
+C("pr",".","y",undefined,"replace","\ud83d\ude00","$`|$'")	jscStickyReplace	"|\ude00\ude00" li=1
+C("pr","","y",3,"replace","\ud83d","$`|$'")	jscStickyReplace	"\ud83d" li=0
+C("pr","\u005cS","uy",undefined,"replace","\ud83d\ude00","-")	jscStickyReplace	"-" li=2
+C("pr","[a-c]+","y",undefined,"replace","a-b_c","$&")	jscStickyReplace	"a-b_c" li=1
+C("pr","(b)","y",-Infinity,"replace","\ud83d\ude00\ud83d\ude00","[$&|$1|$<n>]")	jscStickyReplace	"\ud83d\ude00\ud83d\ude00" li=0

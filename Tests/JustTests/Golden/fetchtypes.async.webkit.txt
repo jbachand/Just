@@ -1,0 +1,37 @@
+new Blob(['ab',new Uint8Array([0xe2,0x82,0xac]),'c']).text().then(L)	=> ab€c
+new Blob(['abc']).arrayBuffer().then(function(b){L(Object.prototype.toString.call(b)+b.byteLength)})	=> [object ArrayBuffer]3
+new Blob(['abc']).bytes().then(function(b){L(Object.prototype.toString.call(b)+b.join())})	=> [object Uint8Array]97,98,99
+new Blob(['abcdef']).slice(2,4).text().then(L)	=> cd
+new Blob([new Uint8Array([0xff,0x61])]).text().then(function(t){L(t.charCodeAt(0)+','+t.length)})	=> 65533,2
+new Blob(['﻿ab']).text().then(function(t){L(t.length)})	=> 2
+new Response('héllo').text().then(L)	=> héllo
+new Response('{"a":1}').json().then(function(j){L(j.a)})	=> 1
+new Response('{').json().then(L,function(e){L(e.name+': '+e.message)})	=> SyntaxError: The string did not match the expected pattern.
+new Response('abc').arrayBuffer().then(function(b){L(b.byteLength)})	=> 3
+new Response('abc').bytes().then(function(b){L(b.constructor.name+b.length)})	=> Uint8Array3
+new Response('abc',{headers:{'content-type':'Text/X'}}).blob().then(function(b){L(b.type+b.size)})	=> text/x3
+new Response(new Blob(['xy'],{type:'a/b'})).blob().then(function(b){L(b.type+b.size)})	=> a/b2
+var r=new Response('x');r.text().then(L);r.text().then(L,function(e){L(e.name+': '+e.message)})	=> x,TypeError: Body is disturbed or locked
+var r=new Response('x');r.text();L(r.bodyUsed);r.json().catch(function(e){L(e.message)})	=> true,Body is disturbed or locked
+var r=new Response();r.text().then(function(t){L('['+t+']'+r.bodyUsed)})	=> []false
+var r=new Response();r.text().then(function(){return r.text()}).then(function(t){L('again['+t+']')})	=> again[]
+var r=new Response('x');var c=r.clone();r.text().then(L);c.text().then(L)	=> x,x
+new Response('a=1&b=2+3&c=%41',{headers:{'content-type':'application/x-www-form-urlencoded'}}).formData().then(function(f){L([...f].join('|'))})	=> a,1|b,2 3|c,A
+new Response('a=1').formData().then(L,function(e){L(e.name+': '+e.message)})	=> TypeError: Type error
+var f=new FormData();f.append('a','1');f.append('b',new Blob(['xyz'],{type:'t/u'}),'n.txt');var r=new Response(f);r.formData().then(function(g){var b=g.get('b');L(g.get('a')+'|'+Object.prototype.toString.call(b)+'|'+b.name+'|'+b.type+'|'+b.size);return b.text()}).then(L)	=> 1|[object File]|n.txt|t/u|3,xyz
+var f=new FormData();f.append('a','1');new Response(f).text().then(function(t){L(JSON.stringify(t.replace(/-{2,}[^\r]*/g,'B')))})	=> "B\r\nContent-Disposition: form-data; name=\"a\"\r\n\r\n1\r\nB\r\n"
+var f=new FormData();f.append('b',new Blob(['x']));new Response(f).text().then(function(t){L(JSON.stringify(t.replace(/-{2,}[^\r]*/g,'B')))})	=> "B\r\nContent-Disposition: form-data; name=\"b\"; filename=\"blob\"\r\nContent-Type: application/octet-stream\r\n\r\nx\r\nB\r\n"
+var f=new FormData();f.append('a"\n',new File(['x'],'q"\n.txt'));new Response(f).text().then(function(t){L(JSON.stringify(t.replace(/-{2,}[^\r]*/g,'B')))})	=> "B\r\nContent-Disposition: form-data; name=\"a%22%0D%0A\"; filename=\"q%22%0A.txt\"\r\nContent-Type: application/octet-stream\r\n\r\nx\r\nB\r\n"
+new Response('--x\r\nContent-Disposition: form-data; name="a"\r\n\r\nv\r\n--x--\r\n',{headers:{'content-type':'multipart/form-data; boundary=x'}}).formData().then(function(f){L(f.get('a'))},function(e){L(e.name+': '+e.message)})	=> v
+new Response('garbage',{headers:{'content-type':'multipart/form-data; boundary=x'}}).formData().then(L,function(e){L(e.name+': '+e.message)})	=> TypeError: Type error
+new Request('/a',{method:'POST',body:'hi'}).text().then(L)	=> hi
+new Request('/a').text().then(function(t){L('['+t+']')})	=> []
+var r=new Request('/a',{method:'POST',body:'hi'});var c=r.clone();c.text().then(L);L(r.bodyUsed)	=> false,hi
+Response.json({a:[1,'x']}).text().then(L)	=> {"a":[1,"x"]}
+new Response(new URLSearchParams('a=b c')).text().then(L)	=> a=b+c
+new Response(new Uint16Array([0x6261])).text().then(L)	=> ab
+new Response(new DataView(new Uint8Array([65,66,67]).buffer,1)).text().then(L)	=> BC
+var u=new Uint8Array([65]);var r=new Response(u);u[0]=66;r.text().then(L)	=> B
+var r=new Response('x');r.blob().then(function(b){L(b.type+'|'+b.size)})	=> text/plain;charset=utf-8|1
+Response.prototype.text.call({}).then(L,function(e){L(e.name+': '+e.message)})	=> TypeError: Can only call Response.text on instances of Response
+Blob.prototype.text.call({}).then(L,function(e){L(e.name+': '+e.message)})	=> TypeError: Can only call Blob.text on instances of Blob

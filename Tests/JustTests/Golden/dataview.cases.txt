@@ -1,0 +1,162 @@
+new DataView()
+DataView(new ArrayBuffer(1))
+new DataView(1)
+new DataView({})
+new DataView(new Int8Array(1))
+new DataView(new ArrayBuffer(1), -1)
+new DataView(new ArrayBuffer(1), 2**53)
+new DataView(new ArrayBuffer(1), 2)
+new DataView(new ArrayBuffer(1), 0, -1)
+new DataView(new ArrayBuffer(1), 0, 2**53)
+new DataView(new ArrayBuffer(1), 0, 2)
+new DataView(new ArrayBuffer(1), 1, 1)
+var b=new ArrayBuffer(1); b.transfer(); new DataView(b)
+var b=new ArrayBuffer(1); b.transfer(); new DataView(b, 5)
+var b=new ArrayBuffer(1); new DataView(b, {valueOf: function(){b.transfer(); return 0}})
+var b=new ArrayBuffer(4); var nt=function(){}.bind(); Object.defineProperty(nt,'prototype',{get: function(){b.transfer(); return {}}}); Reflect.construct(DataView,[b],nt)
+var b=new ArrayBuffer(4,{maxByteLength:8}); var nt=function(){}.bind(); Object.defineProperty(nt,'prototype',{get: function(){b.resize(1); return {}}}); Reflect.construct(DataView,[b,2],nt)
+var b=new ArrayBuffer(4,{maxByteLength:8}); var nt=function(){}.bind(); Object.defineProperty(nt,'prototype',{get: function(){b.resize(1); return {}}}); Reflect.construct(DataView,[b,0,3],nt)
+var log=[]; try{ new DataView(new ArrayBuffer(1), {valueOf: function(){log.push('o');return 5}}, {valueOf: function(){log.push('l');return 0}}) }catch(e){log.push(e.message)}; log.join()
+DataView.prototype.getInt8.call({}, 0)
+DataView.prototype.getInt8.call(1, 0)
+DataView.prototype.getInt8.call(new Int8Array(1), 0)
+new DataView(new ArrayBuffer(1)).getInt8(-1)
+new DataView(new ArrayBuffer(1)).getInt8(2**53)
+new DataView(new ArrayBuffer(1)).getInt8(1)
+new DataView(new ArrayBuffer(1)).getInt16(0)
+new DataView(new ArrayBuffer(1)).setInt16(0, 1)
+new DataView(new ArrayBuffer(1)).setInt8(-1, 1)
+var b=new ArrayBuffer(1); var d=new DataView(b); b.transfer(); d.getInt8(0)
+var b=new ArrayBuffer(1); var d=new DataView(b); b.transfer(); d.setInt8(0,0)
+var b=new ArrayBuffer(1); var d=new DataView(b); b.transfer(); d.byteLength
+var b=new ArrayBuffer(1); var d=new DataView(b); b.transfer(); d.byteOffset
+var b=new ArrayBuffer(1); var d=new DataView(b); b.transfer(); d.buffer===b
+Object.getOwnPropertyDescriptor(DataView.prototype,'byteLength').get.call({})
+Object.getOwnPropertyDescriptor(DataView.prototype,'byteOffset').get.call(1)
+Object.getOwnPropertyDescriptor(DataView.prototype,'buffer').get.call(new Int8Array(1))
+var b=new ArrayBuffer(4,{maxByteLength:8}); var d=new DataView(b,2); b.resize(1); d.byteLength
+var b=new ArrayBuffer(4,{maxByteLength:8}); var d=new DataView(b,2); b.resize(1); d.byteOffset
+var b=new ArrayBuffer(4,{maxByteLength:8}); var d=new DataView(b,2); b.resize(1); d.getInt8(0)
+var b=new ArrayBuffer(4,{maxByteLength:8}); var d=new DataView(b,2,1); b.resize(2); d.getInt8(0)
+var b=new ArrayBuffer(4,{maxByteLength:8}); var d=new DataView(b,1); b.resize(8); d.byteLength
+var b=new ArrayBuffer(4); var d=new DataView(b); d.setInt8(0, {valueOf: function(){b.transfer(); return 1}})
+var b=new ArrayBuffer(4); var d=new DataView(b); d.getInt8({valueOf: function(){b.transfer(); return 1}})
+var b=new ArrayBuffer(4); var d=new DataView(b); d.setInt8({valueOf: function(){b.transfer(); return 1}}, 1)
+var log=[]; var d=new DataView(new ArrayBuffer(4)); try{ d.setInt8({valueOf: function(){log.push('i');return 9}}, {valueOf: function(){log.push('v');return 1}}) }catch(e){log.push(e.message)}; log.join()
+var log=[]; var d=new DataView(new ArrayBuffer(4)); try{ d.setInt16(0, 1, {valueOf: function(){log.push('le');return 1}}) }catch(e){log.push(e.message)}; log.join()
+new DataView(new ArrayBuffer(4)).setBigInt64(0, 1)
+new DataView(new ArrayBuffer(8)).setBigInt64(0, 1)
+new DataView(new ArrayBuffer(4)).getInt8()
+new DataView(new ArrayBuffer(4)).setInt8()
+DataView.prototype.byteLength
+Object.prototype.toString.call(new DataView(new ArrayBuffer(1)))
+new DataView(new SharedArrayBuffer(4), 1).byteLength
+var b=new SharedArrayBuffer(4,{maxByteLength:8}); var d=new DataView(b,1); b.grow(8); d.byteLength
+new DataView(new ArrayBuffer(1), 1).byteLength
+new DataView(new ArrayBuffer(4), '1', '2').byteLength
+new DataView(new ArrayBuffer(4), undefined, undefined).byteLength
+new DataView(new ArrayBuffer(4), NaN).byteOffset
+var b=new ArrayBuffer(4,{maxByteLength:8}); new DataView(b, 5)
+var b=new ArrayBuffer(4,{maxByteLength:8}); new DataView(b, 1, 4)
+var b=new ArrayBuffer(1); b.transfer(); new DataView(b, 0, 5)
+var b=new ArrayBuffer(1); b.transfer(); new DataView(b, 0, -1)
+var b=new ArrayBuffer(1); b.transfer(); new DataView(b, -1)
+var b=new ArrayBuffer(1); b.transfer(); new DataView(b, 0, 0)
+var b=new ArrayBuffer(1); b.transfer(); new DataView(b, 0)
+var log=[]; var b=new ArrayBuffer(4); try{ new DataView(b, {valueOf: function(){log.push('o');return 1}}, {valueOf: function(){log.push('l');return 9}}) }catch(e){log.push(e.message)}; log.join()
+var log=[]; var b=new ArrayBuffer(4); try{ new DataView(b, {valueOf: function(){log.push('o');return 1}}, {valueOf: function(){log.push('l');b.transfer();return 1}}) }catch(e){log.push(e.message)}; log.join()
+var log=[]; var b=new ArrayBuffer(4); var nt=function(){}.bind(); Object.defineProperty(nt,'prototype',{get: function(){log.push('p'); return {}}}); try{ Reflect.construct(DataView,[b,{valueOf: function(){log.push('o');return 1}},{valueOf: function(){log.push('l');return 9}}],nt) }catch(e){log.push(e.message)}; log.join()
+var log=[]; var nt=function(){}.bind(); Object.defineProperty(nt,'prototype',{get: function(){log.push('p'); return {}}}); try{ Reflect.construct(DataView,[1],nt) }catch(e){log.push(e.message)}; log.join()
+var log=[]; var b=new ArrayBuffer(4); b.transfer(); var nt=function(){}.bind(); Object.defineProperty(nt,'prototype',{get: function(){log.push('p'); return {}}}); try{ Reflect.construct(DataView,[b],nt) }catch(e){log.push(e.message)}; log.join()
+var b=new ArrayBuffer(4); var nt=function(){}.bind(); nt.prototype=Array.prototype; Object.getPrototypeOf(Reflect.construct(DataView,[b],nt))===Array.prototype
+var b=new ArrayBuffer(4); var nt=function(){}.bind(); nt.prototype=1; Object.getPrototypeOf(Reflect.construct(DataView,[b],nt))===DataView.prototype
+var b=new ArrayBuffer(4,{maxByteLength:8}); var nt=function(){}.bind(); Object.defineProperty(nt,'prototype',{get: function(){b.resize(2); return {}}}); Reflect.construct(DataView,[b,3],nt).byteLength
+var b=new ArrayBuffer(4,{maxByteLength:8}); var d=new DataView(b,1,2); b.resize(3); d.byteLength
+var b=new ArrayBuffer(4,{maxByteLength:8}); var d=new DataView(b,1,2); b.resize(2); d.byteLength
+var b=new ArrayBuffer(4,{maxByteLength:8}); var d=new DataView(b,4); d.byteLength+','+d.byteOffset+','+(b.resize(3),'x')
+var b=new ArrayBuffer(4,{maxByteLength:8}); var d=new DataView(b,4); b.resize(3); d.getInt8(0)
+var b=new ArrayBuffer(4,{maxByteLength:8}); var d=new DataView(b,4); b.resize(4); d.byteLength
+var b=new ArrayBuffer(4,{maxByteLength:8}); var d=new DataView(b,2); b.resize(2); d.byteLength
+var b=new ArrayBuffer(4,{maxByteLength:8}); var d=new DataView(b,2); b.resize(3); d.getInt16(0)
+var b=new ArrayBuffer(4,{maxByteLength:8}); var d=new DataView(b,0); d.getInt16({valueOf: function(){b.resize(1); return 0}})
+var b=new ArrayBuffer(4,{maxByteLength:8}); var d=new DataView(b,2); d.getInt16({valueOf: function(){b.resize(1); return 0}})
+var b=new ArrayBuffer(4,{maxByteLength:8}); var d=new DataView(b,0); d.setInt16(0, {valueOf: function(){b.resize(1); return 0}})
+var b=new ArrayBuffer(4,{maxByteLength:8}); var d=new DataView(b,0); d.setInt16(0, {valueOf: function(){b.resize(8); return 0x102}}); d.getInt16(0)+','+d.byteLength
+var b=new ArrayBuffer(1); var d=new DataView(b); b.transfer(); d.getInt8(-1)
+var b=new ArrayBuffer(1); var d=new DataView(b); b.transfer(); d.setInt8(0, Symbol())
+var b=new ArrayBuffer(1); var d=new DataView(b); b.transfer(); d.setBigInt64(0, 1)
+var d=new DataView(new ArrayBuffer(1)); d.setInt8(5, Symbol())
+var d=new DataView(new ArrayBuffer(1)); d.getInt8(Symbol())
+var d=new DataView(new ArrayBuffer(1)); d.getInt8(1n)
+var d=new DataView(new ArrayBuffer(8)); d.setBigInt64(0, 1n)+''
+var d=new DataView(new ArrayBuffer(8)); d.setBigInt64(0, '0x123'); d.getBigInt64(0)
+var d=new DataView(new ArrayBuffer(8)); d.setBigInt64(0, true); d.getBigInt64(0)
+var d=new DataView(new ArrayBuffer(8)); d.setBigInt64(0, 'x')
+var d=new DataView(new ArrayBuffer(8)); d.setBigInt64(0, Symbol())
+var d=new DataView(new ArrayBuffer(8)); d.setBigInt64(0, 1.5)
+var d=new DataView(new ArrayBuffer(8)); d.setInt8(0, 1n)
+new DataView(new ArrayBuffer(1), 0, undefined).byteLength
+new DataView(new ArrayBuffer(4), 1, null).byteLength
+new DataView(new ArrayBuffer(4), 4, 0).byteLength
+new DataView(new ArrayBuffer(4), -0.9).byteOffset
+new DataView(new ArrayBuffer(4), Infinity)
+new DataView(new ArrayBuffer(4), 0, Infinity)
+new DataView(new ArrayBuffer(4), 0, -Infinity)
+new DataView(new ArrayBuffer(4), Symbol())
+new DataView(new ArrayBuffer(4), 0, 1n)
+new DataView(new ArrayBuffer(4), 5, Symbol())
+var d=new DataView(new ArrayBuffer(4)); d.getInt8(4, Symbol())
+var d=new DataView(new ArrayBuffer(4)); d.getInt8(0, Symbol())
+DataView.length+','+DataView.name+','+DataView.BYTES_PER_ELEMENT
+Object.getOwnPropertyNames(DataView).join()
+DataView.prototype[Symbol.toStringTag]
+ArrayBuffer.isView(new DataView(new ArrayBuffer(1)))
+var d=new DataView(new ArrayBuffer(1)); Object.getOwnPropertyNames(d).length+','+Object.isExtensible(d)
+var d=new DataView(new ArrayBuffer(1)); d[0]=5; d[0]
+class D extends DataView{}; var d=new D(new ArrayBuffer(2)); (d instanceof D)+','+d.byteLength
+class D extends DataView{constructor(){super(1)}}; new D()
+var s=''; var d=new DataView(new ArrayBuffer(8)); d.setFloat16(0, 1.00048828125); s+=d.getUint16(0)+','; d.setFloat16(0, 65520); s+=d.getUint16(0)+','; d.setFloat16(0, NaN); s+=d.getUint16(0)+','; d.setFloat16(0,-0); s+=d.getUint16(0)+','; d.setUint16(0,0x7c01); s+=d.getFloat16(0)+','; d.setUint16(0, 0x0001); s+=d.getFloat16(0); s
+var d=new DataView(new ArrayBuffer(8)); d.setFloat32(0, NaN); d.getUint32(0).toString(16)
+var d=new DataView(new ArrayBuffer(8)); d.setFloat64(0, NaN); d.getUint32(0).toString(16)+','+d.getUint32(4).toString(16)
+var d=new DataView(new ArrayBuffer(8)); d.setUint32(0, 0xFFF80001); d.setUint32(4, 0x12345678); var x=d.getFloat64(0); d.setFloat64(0,x); d.getUint32(0).toString(16)+','+d.getUint32(4).toString(16)
+var d=new DataView(new ArrayBuffer(8)); d.setUint32(0, 0x7f800001); var x=d.getFloat32(0); d.setFloat32(0,x); d.getUint32(0).toString(16)
+var d=new DataView(new ArrayBuffer(8)); d.setFloat16(0, NaN, true); d.getUint16(0, true).toString(16)
+var d=new DataView(new ArrayBuffer(8)); d.setInt16(0, 0x0102); [d.getUint8(0), d.getUint8(1), d.getInt16(0), d.getInt16(0, true)].join()
+var d=new DataView(new ArrayBuffer(8)); d.setInt16(0, 0x0102, true); [d.getUint8(0), d.getUint8(1), d.getInt16(0, 1), d.getInt16(0, 'x')].join()
+var d=new DataView(new ArrayBuffer(8)); d.setUint32(0, 0x01020304); [d.getUint8(0), d.getUint8(3), d.getUint32(0, true).toString(16), d.getInt32(0)].join()
+var d=new DataView(new ArrayBuffer(8)); d.setInt32(0, -2, true); [d.getUint32(0, true), d.getInt32(0, true), d.getUint16(0), d.getInt8(0)].join()
+var d=new DataView(new ArrayBuffer(8)); d.setFloat64(0, Math.PI); [d.getUint8(0), d.getUint8(7), d.getFloat64(0), d.getFloat64(0, true)].join()
+var d=new DataView(new ArrayBuffer(8)); d.setFloat64(0, Math.PI, true); [d.getUint8(0), d.getUint8(7), d.getFloat64(0, true)].join()
+var d=new DataView(new ArrayBuffer(8)); d.setFloat32(1, 1.1); [d.getFloat32(1), d.getUint8(1), d.getFloat32(1, true)].join()
+var d=new DataView(new ArrayBuffer(8)); d.setFloat16(3, 0.1); [d.getFloat16(3), d.getUint16(3).toString(16), d.getFloat16(3, true)].join()
+var d=new DataView(new ArrayBuffer(8)); d.setFloat16(0, 65519.99); d.setFloat16(2, -6e-8, true); [d.getFloat16(0), d.getFloat16(2, true), d.getFloat16(2)].join()
+var d=new DataView(new ArrayBuffer(16)); d.setBigInt64(0, -1n); d.setBigUint64(8, 2n**64n-2n, true); [d.getBigInt64(0), d.getBigUint64(0), d.getBigUint64(8, true), d.getBigInt64(8, true), d.getBigInt64(8)].join()
+var d=new DataView(new ArrayBuffer(16)); d.setBigInt64(3, 0x0102030405060708n); [d.getUint8(3), d.getUint8(10), d.getBigInt64(3, true).toString(16)].join()
+var d=new DataView(new ArrayBuffer(16)); d.setBigUint64(0, 2n**64n + 5n); d.getBigUint64(0)
+var d=new DataView(new ArrayBuffer(4)); d.setInt8(0, 300); d.setUint8(1, -1); d.setInt8(2, 1e10); d.setUint16(2, 65537.9); [d.getInt8(0), d.getUint8(1), d.getUint16(2), d.getInt8(1)].join()
+var d=new DataView(new ArrayBuffer(4)); d.setUint32(0, -1.5); d.getUint32(0)
+var d=new DataView(new ArrayBuffer(4)); d.setInt32(0, 2**31); d.getInt32(0)
+var d=new DataView(new ArrayBuffer(4)); d.setInt32(0, NaN); d.setInt8(0, Infinity); d.getInt32(0)
+var d=new DataView(new ArrayBuffer(4)); d.setUint8(0, '12'); d.setUint8(1, true); d.setUint8(2, null); d.setUint8(3, undefined); [d.getUint8(0), d.getUint8(1), d.getUint8(2), d.getUint8(3)].join()
+var d=new DataView(new ArrayBuffer(4)); d.setUint8('2', 7); [d.getUint8('2'), d.getUint8(2.9), d.getUint8(-0.5), d.getUint8(null)].join()
+var d=new DataView(new ArrayBuffer(8), 2, 4); d.setInt16(2, 0x7fff); [d.byteOffset, d.byteLength, new Uint8Array(d.buffer).join()].join(';')
+var d=new DataView(new ArrayBuffer(8), 2, 4); d.setInt16(3, 1)
+var d=new DataView(new ArrayBuffer(8), 8); d.getInt8(0)
+var d=new DataView(new ArrayBuffer(0)); d.byteLength + ',' + d.byteOffset
+var b=new ArrayBuffer(4,{maxByteLength:8}); var d=new DataView(b); b.resize(8); d.setFloat64(0, 2.5); [d.byteLength, d.getFloat64(0)].join()
+var b=new ArrayBuffer(4,{maxByteLength:8}); var d=new DataView(b, 0, 4); b.resize(8); d.getInt8(4)
+var b=new ArrayBuffer(4,{maxByteLength:8}); var d=new DataView(b); b.resize(0); d.byteLength + ',' + d.byteOffset
+var b=new ArrayBuffer(4,{maxByteLength:8}); var d=new DataView(b, 1); b.resize(0); d.getInt8(0)
+var b=new ArrayBuffer(8,{maxByteLength:16}); var d=new DataView(b); d.setFloat64(0, 1, {valueOf: function(){b.resize(2); return 1}})
+var b=new ArrayBuffer(8); var d=new DataView(b); d.setBigInt64(0, {valueOf: function(){b.transfer(); return 1n}})
+var b=new ArrayBuffer(8); var d=new DataView(b); d.setBigInt64(0, {valueOf: function(){return 7n}}); d.getBigInt64(0)
+var b=new ArrayBuffer(8,{maxByteLength:16}); var d=new DataView(b); d.setFloat64({valueOf: function(){b.resize(16); return 8}}, 3); d.getFloat64(8)
+var log=[]; var d=new DataView(new ArrayBuffer(8)); d.setFloat64({valueOf: function(){log.push('i'); return 0}}, {valueOf: function(){log.push('v'); return 1}}, {valueOf: function(){log.push('le'); return 0}}); log.join()
+var d=new DataView(new SharedArrayBuffer(8)); d.setInt32(4, 99); d.getInt32(4) + ',' + Object.prototype.toString.call(d.buffer)
+Object.getOwnPropertyNames(DataView.prototype).join()
+DataView.prototype.getBigUint64.name + ',' + DataView.prototype.setBigUint64.length
+Object.getOwnPropertyDescriptor(DataView.prototype, 'buffer').get.name
+DataView.prototype.setInt8.call(new Uint8Array(2), 0, 0)
+new DataView(new ArrayBuffer(2)).getUint16.call(new DataView(new ArrayBuffer(4), 2), 0)
+Reflect.construct(DataView, [new ArrayBuffer(2)], Object).constructor === Object
+var d=new DataView(new ArrayBuffer(4)); Object.freeze(d); Object.isFrozen(d) + ',' + (d.setInt8(0, 3), d.getInt8(0))

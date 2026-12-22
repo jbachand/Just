@@ -1,0 +1,947 @@
+new Date(0).toISOString()	1970-01-01T00:00:00.000Z
+new Date(0).toUTCString()	Thu, 01 Jan 1970 00:00:00 GMT
+new Date(0).toString()	Wed Dec 31 1969 19:00:00 GMT-0500 (Eastern Standard Time)	L
+new Date(0).toDateString()	Wed Dec 31 1969	L
+new Date(0).toTimeString()	19:00:00 GMT-0500 (Eastern Standard Time)	L
+new Date(0).toJSON()	1970-01-01T00:00:00.000Z
+new Date(0).getTimezoneOffset()	300	L
+new Date(0).getFullYear()	1969	L
+new Date(0).getUTCFullYear()	1970
+new Date(0).getMonth()	11	L
+new Date(0).getUTCMonth()	0
+new Date(0).getDate()	31	L
+new Date(0).getUTCDate()	1
+new Date(0).getDay()	3	L
+new Date(0).getUTCDay()	4
+new Date(0).getHours()	19	L
+new Date(0).getUTCHours()	0
+new Date(0).getMinutes()	0
+new Date(0).getUTCMinutes()	0
+new Date(0).getSeconds()	0
+new Date(0).getUTCSeconds()	0
+new Date(0).getMilliseconds()	0
+new Date(0).getUTCMilliseconds()	0
+new Date(0).getYear()	69	L
+new Date(0).valueOf()	0
+new Date(0).getTime()	0
+new Date(0).toGMTString()	Thu, 01 Jan 1970 00:00:00 GMT
+new Date(-1).toISOString()	1969-12-31T23:59:59.999Z
+new Date(-1).toUTCString()	Wed, 31 Dec 1969 23:59:59 GMT
+new Date(-1).toString()	Wed Dec 31 1969 18:59:59 GMT-0500 (Eastern Standard Time)	L
+new Date(-1).toDateString()	Wed Dec 31 1969
+new Date(-1).toTimeString()	18:59:59 GMT-0500 (Eastern Standard Time)	L
+new Date(-1).toJSON()	1969-12-31T23:59:59.999Z
+new Date(-1).getTimezoneOffset()	300	L
+new Date(-1).getFullYear()	1969
+new Date(-1).getUTCFullYear()	1969
+new Date(-1).getMonth()	11
+new Date(-1).getUTCMonth()	11
+new Date(-1).getDate()	31
+new Date(-1).getUTCDate()	31
+new Date(-1).getDay()	3
+new Date(-1).getUTCDay()	3
+new Date(-1).getHours()	18	L
+new Date(-1).getUTCHours()	23
+new Date(-1).getMinutes()	59
+new Date(-1).getUTCMinutes()	59
+new Date(-1).getSeconds()	59
+new Date(-1).getUTCSeconds()	59
+new Date(-1).getMilliseconds()	999
+new Date(-1).getUTCMilliseconds()	999
+new Date(-1).getYear()	69
+new Date(-1).valueOf()	-1
+new Date(-1).getTime()	-1
+new Date(-1).toGMTString()	Wed, 31 Dec 1969 23:59:59 GMT
+new Date(1).toISOString()	1970-01-01T00:00:00.001Z
+new Date(1).toUTCString()	Thu, 01 Jan 1970 00:00:00 GMT
+new Date(1).toString()	Wed Dec 31 1969 19:00:00 GMT-0500 (Eastern Standard Time)	L
+new Date(1).toDateString()	Wed Dec 31 1969	L
+new Date(1).toTimeString()	19:00:00 GMT-0500 (Eastern Standard Time)	L
+new Date(1).toJSON()	1970-01-01T00:00:00.001Z
+new Date(1).getTimezoneOffset()	300	L
+new Date(1).getFullYear()	1969	L
+new Date(1).getUTCFullYear()	1970
+new Date(1).getMonth()	11	L
+new Date(1).getUTCMonth()	0
+new Date(1).getDate()	31	L
+new Date(1).getUTCDate()	1
+new Date(1).getDay()	3	L
+new Date(1).getUTCDay()	4
+new Date(1).getHours()	19	L
+new Date(1).getUTCHours()	0
+new Date(1).getMinutes()	0
+new Date(1).getUTCMinutes()	0
+new Date(1).getSeconds()	0
+new Date(1).getUTCSeconds()	0
+new Date(1).getMilliseconds()	1
+new Date(1).getUTCMilliseconds()	1
+new Date(1).getYear()	69	L
+new Date(1).valueOf()	1
+new Date(1).getTime()	1
+new Date(1).toGMTString()	Thu, 01 Jan 1970 00:00:00 GMT
+new Date(86399999).toISOString()	1970-01-01T23:59:59.999Z
+new Date(86399999).toUTCString()	Thu, 01 Jan 1970 23:59:59 GMT
+new Date(86399999).toString()	Thu Jan 01 1970 18:59:59 GMT-0500 (Eastern Standard Time)	L
+new Date(86399999).toDateString()	Thu Jan 01 1970
+new Date(86399999).toTimeString()	18:59:59 GMT-0500 (Eastern Standard Time)	L
+new Date(86399999).toJSON()	1970-01-01T23:59:59.999Z
+new Date(86399999).getTimezoneOffset()	300	L
+new Date(86399999).getFullYear()	1970
+new Date(86399999).getUTCFullYear()	1970
+new Date(86399999).getMonth()	0
+new Date(86399999).getUTCMonth()	0
+new Date(86399999).getDate()	1
+new Date(86399999).getUTCDate()	1
+new Date(86399999).getDay()	4
+new Date(86399999).getUTCDay()	4
+new Date(86399999).getHours()	18	L
+new Date(86399999).getUTCHours()	23
+new Date(86399999).getMinutes()	59
+new Date(86399999).getUTCMinutes()	59
+new Date(86399999).getSeconds()	59
+new Date(86399999).getUTCSeconds()	59
+new Date(86399999).getMilliseconds()	999
+new Date(86399999).getUTCMilliseconds()	999
+new Date(86399999).getYear()	70
+new Date(86399999).valueOf()	86399999
+new Date(86399999).getTime()	86399999
+new Date(86399999).toGMTString()	Thu, 01 Jan 1970 23:59:59 GMT
+new Date(951782400000).toISOString()	2000-02-29T00:00:00.000Z
+new Date(951782400000).toUTCString()	Tue, 29 Feb 2000 00:00:00 GMT
+new Date(951782400000).toString()	Mon Feb 28 2000 19:00:00 GMT-0500 (Eastern Standard Time)	L
+new Date(951782400000).toDateString()	Mon Feb 28 2000	L
+new Date(951782400000).toTimeString()	19:00:00 GMT-0500 (Eastern Standard Time)	L
+new Date(951782400000).toJSON()	2000-02-29T00:00:00.000Z
+new Date(951782400000).getTimezoneOffset()	300	L
+new Date(951782400000).getFullYear()	2000
+new Date(951782400000).getUTCFullYear()	2000
+new Date(951782400000).getMonth()	1
+new Date(951782400000).getUTCMonth()	1
+new Date(951782400000).getDate()	28	L
+new Date(951782400000).getUTCDate()	29
+new Date(951782400000).getDay()	1	L
+new Date(951782400000).getUTCDay()	2
+new Date(951782400000).getHours()	19	L
+new Date(951782400000).getUTCHours()	0
+new Date(951782400000).getMinutes()	0
+new Date(951782400000).getUTCMinutes()	0
+new Date(951782400000).getSeconds()	0
+new Date(951782400000).getUTCSeconds()	0
+new Date(951782400000).getMilliseconds()	0
+new Date(951782400000).getUTCMilliseconds()	0
+new Date(951782400000).getYear()	100
+new Date(951782400000).valueOf()	951782400000
+new Date(951782400000).getTime()	951782400000
+new Date(951782400000).toGMTString()	Tue, 29 Feb 2000 00:00:00 GMT
+new Date(1583649000000).toISOString()	2020-03-08T06:30:00.000Z
+new Date(1583649000000).toUTCString()	Sun, 08 Mar 2020 06:30:00 GMT
+new Date(1583649000000).toString()	Sun Mar 08 2020 01:30:00 GMT-0500 (Eastern Standard Time)	L
+new Date(1583649000000).toDateString()	Sun Mar 08 2020
+new Date(1583649000000).toTimeString()	01:30:00 GMT-0500 (Eastern Standard Time)	L
+new Date(1583649000000).toJSON()	2020-03-08T06:30:00.000Z
+new Date(1583649000000).getTimezoneOffset()	300	L
+new Date(1583649000000).getFullYear()	2020
+new Date(1583649000000).getUTCFullYear()	2020
+new Date(1583649000000).getMonth()	2
+new Date(1583649000000).getUTCMonth()	2
+new Date(1583649000000).getDate()	8
+new Date(1583649000000).getUTCDate()	8
+new Date(1583649000000).getDay()	0
+new Date(1583649000000).getUTCDay()	0
+new Date(1583649000000).getHours()	1	L
+new Date(1583649000000).getUTCHours()	6
+new Date(1583649000000).getMinutes()	30
+new Date(1583649000000).getUTCMinutes()	30
+new Date(1583649000000).getSeconds()	0
+new Date(1583649000000).getUTCSeconds()	0
+new Date(1583649000000).getMilliseconds()	0
+new Date(1583649000000).getUTCMilliseconds()	0
+new Date(1583649000000).getYear()	120
+new Date(1583649000000).valueOf()	1583649000000
+new Date(1583649000000).getTime()	1583649000000
+new Date(1583649000000).toGMTString()	Sun, 08 Mar 2020 06:30:00 GMT
+new Date(1604208600000).toISOString()	2020-11-01T05:30:00.000Z
+new Date(1604208600000).toUTCString()	Sun, 01 Nov 2020 05:30:00 GMT
+new Date(1604208600000).toString()	Sun Nov 01 2020 01:30:00 GMT-0400 (Eastern Daylight Time)	L
+new Date(1604208600000).toDateString()	Sun Nov 01 2020
+new Date(1604208600000).toTimeString()	01:30:00 GMT-0400 (Eastern Daylight Time)	L
+new Date(1604208600000).toJSON()	2020-11-01T05:30:00.000Z
+new Date(1604208600000).getTimezoneOffset()	240	L
+new Date(1604208600000).getFullYear()	2020
+new Date(1604208600000).getUTCFullYear()	2020
+new Date(1604208600000).getMonth()	10
+new Date(1604208600000).getUTCMonth()	10
+new Date(1604208600000).getDate()	1
+new Date(1604208600000).getUTCDate()	1
+new Date(1604208600000).getDay()	0
+new Date(1604208600000).getUTCDay()	0
+new Date(1604208600000).getHours()	1	L
+new Date(1604208600000).getUTCHours()	5
+new Date(1604208600000).getMinutes()	30
+new Date(1604208600000).getUTCMinutes()	30
+new Date(1604208600000).getSeconds()	0
+new Date(1604208600000).getUTCSeconds()	0
+new Date(1604208600000).getMilliseconds()	0
+new Date(1604208600000).getUTCMilliseconds()	0
+new Date(1604208600000).getYear()	120
+new Date(1604208600000).valueOf()	1604208600000
+new Date(1604208600000).getTime()	1604208600000
+new Date(1604208600000).toGMTString()	Sun, 01 Nov 2020 05:30:00 GMT
+new Date(1700000000123).toISOString()	2023-11-14T22:13:20.123Z
+new Date(1700000000123).toUTCString()	Tue, 14 Nov 2023 22:13:20 GMT
+new Date(1700000000123).toString()	Tue Nov 14 2023 17:13:20 GMT-0500 (Eastern Standard Time)	L
+new Date(1700000000123).toDateString()	Tue Nov 14 2023
+new Date(1700000000123).toTimeString()	17:13:20 GMT-0500 (Eastern Standard Time)	L
+new Date(1700000000123).toJSON()	2023-11-14T22:13:20.123Z
+new Date(1700000000123).getTimezoneOffset()	300	L
+new Date(1700000000123).getFullYear()	2023
+new Date(1700000000123).getUTCFullYear()	2023
+new Date(1700000000123).getMonth()	10
+new Date(1700000000123).getUTCMonth()	10
+new Date(1700000000123).getDate()	14
+new Date(1700000000123).getUTCDate()	14
+new Date(1700000000123).getDay()	2
+new Date(1700000000123).getUTCDay()	2
+new Date(1700000000123).getHours()	17	L
+new Date(1700000000123).getUTCHours()	22
+new Date(1700000000123).getMinutes()	13
+new Date(1700000000123).getUTCMinutes()	13
+new Date(1700000000123).getSeconds()	20
+new Date(1700000000123).getUTCSeconds()	20
+new Date(1700000000123).getMilliseconds()	123
+new Date(1700000000123).getUTCMilliseconds()	123
+new Date(1700000000123).getYear()	123
+new Date(1700000000123).valueOf()	1700000000123
+new Date(1700000000123).getTime()	1700000000123
+new Date(1700000000123).toGMTString()	Tue, 14 Nov 2023 22:13:20 GMT
+new Date(-62198755200000).toISOString()	-000001-01-01T00:00:00.000Z
+new Date(-62198755200000).toUTCString()	Fri, 01 Jan -0001 00:00:00 GMT
+new Date(-62198755200000).toString()	Thu Dec 31 -0002 19:03:58 GMT-0456 (Eastern Standard Time)	L
+new Date(-62198755200000).toDateString()	Thu Dec 31 -0002	L
+new Date(-62198755200000).toTimeString()	19:03:58 GMT-0456 (Eastern Standard Time)	L
+new Date(-62198755200000).toJSON()	-000001-01-01T00:00:00.000Z
+new Date(-62198755200000).getTimezoneOffset()	296	L
+new Date(-62198755200000).getFullYear()	-2	L
+new Date(-62198755200000).getUTCFullYear()	-1
+new Date(-62198755200000).getMonth()	11	L
+new Date(-62198755200000).getUTCMonth()	0
+new Date(-62198755200000).getDate()	31	L
+new Date(-62198755200000).getUTCDate()	1
+new Date(-62198755200000).getDay()	4	L
+new Date(-62198755200000).getUTCDay()	5
+new Date(-62198755200000).getHours()	19	L
+new Date(-62198755200000).getUTCHours()	0
+new Date(-62198755200000).getMinutes()	3	L
+new Date(-62198755200000).getUTCMinutes()	0
+new Date(-62198755200000).getSeconds()	58	L
+new Date(-62198755200000).getUTCSeconds()	0
+new Date(-62198755200000).getMilliseconds()	0
+new Date(-62198755200000).getUTCMilliseconds()	0
+new Date(-62198755200000).getYear()	-1902	L
+new Date(-62198755200000).valueOf()	-62198755200000
+new Date(-62198755200000).getTime()	-62198755200000
+new Date(-62198755200000).toGMTString()	Fri, 01 Jan -0001 00:00:00 GMT
+new Date(-2208988800000).toISOString()	1900-01-01T00:00:00.000Z
+new Date(-2208988800000).toUTCString()	Mon, 01 Jan 1900 00:00:00 GMT
+new Date(-2208988800000).toString()	Sun Dec 31 1899 19:00:00 GMT-0500 (Eastern Standard Time)	L
+new Date(-2208988800000).toDateString()	Sun Dec 31 1899	L
+new Date(-2208988800000).toTimeString()	19:00:00 GMT-0500 (Eastern Standard Time)	L
+new Date(-2208988800000).toJSON()	1900-01-01T00:00:00.000Z
+new Date(-2208988800000).getTimezoneOffset()	300	L
+new Date(-2208988800000).getFullYear()	1899	L
+new Date(-2208988800000).getUTCFullYear()	1900
+new Date(-2208988800000).getMonth()	11	L
+new Date(-2208988800000).getUTCMonth()	0
+new Date(-2208988800000).getDate()	31	L
+new Date(-2208988800000).getUTCDate()	1
+new Date(-2208988800000).getDay()	0	L
+new Date(-2208988800000).getUTCDay()	1
+new Date(-2208988800000).getHours()	19	L
+new Date(-2208988800000).getUTCHours()	0
+new Date(-2208988800000).getMinutes()	0
+new Date(-2208988800000).getUTCMinutes()	0
+new Date(-2208988800000).getSeconds()	0
+new Date(-2208988800000).getUTCSeconds()	0
+new Date(-2208988800000).getMilliseconds()	0
+new Date(-2208988800000).getUTCMilliseconds()	0
+new Date(-2208988800000).getYear()	-1	L
+new Date(-2208988800000).valueOf()	-2208988800000
+new Date(-2208988800000).getTime()	-2208988800000
+new Date(-2208988800000).toGMTString()	Mon, 01 Jan 1900 00:00:00 GMT
+new Date(253402300799999).toISOString()	9999-12-31T23:59:59.999Z
+new Date(253402300799999).toUTCString()	Fri, 31 Dec 9999 23:59:59 GMT
+new Date(253402300799999).toString()	Fri Dec 31 9999 18:59:59 GMT-0500 (Eastern Standard Time)	L
+new Date(253402300799999).toDateString()	Fri Dec 31 9999
+new Date(253402300799999).toTimeString()	18:59:59 GMT-0500 (Eastern Standard Time)	L
+new Date(253402300799999).toJSON()	9999-12-31T23:59:59.999Z
+new Date(253402300799999).getTimezoneOffset()	300	L
+new Date(253402300799999).getFullYear()	9999
+new Date(253402300799999).getUTCFullYear()	9999
+new Date(253402300799999).getMonth()	11
+new Date(253402300799999).getUTCMonth()	11
+new Date(253402300799999).getDate()	31
+new Date(253402300799999).getUTCDate()	31
+new Date(253402300799999).getDay()	5
+new Date(253402300799999).getUTCDay()	5
+new Date(253402300799999).getHours()	18	L
+new Date(253402300799999).getUTCHours()	23
+new Date(253402300799999).getMinutes()	59
+new Date(253402300799999).getUTCMinutes()	59
+new Date(253402300799999).getSeconds()	59
+new Date(253402300799999).getUTCSeconds()	59
+new Date(253402300799999).getMilliseconds()	999
+new Date(253402300799999).getUTCMilliseconds()	999
+new Date(253402300799999).getYear()	8099
+new Date(253402300799999).valueOf()	253402300799999
+new Date(253402300799999).getTime()	253402300799999
+new Date(253402300799999).toGMTString()	Fri, 31 Dec 9999 23:59:59 GMT
+new Date(8640000000000000).toISOString()	+275760-09-13T00:00:00.000Z
+new Date(8640000000000000).toUTCString()	Sat, 13 Sep 275760 00:00:00 GMT
+new Date(8640000000000000).toString()	Fri Sep 12 275760 20:00:00 GMT-0400 (Eastern Daylight Time)	L
+new Date(8640000000000000).toDateString()	Fri Sep 12 275760	L
+new Date(8640000000000000).toTimeString()	20:00:00 GMT-0400 (Eastern Daylight Time)	L
+new Date(8640000000000000).toJSON()	+275760-09-13T00:00:00.000Z
+new Date(8640000000000000).getTimezoneOffset()	240	L
+new Date(8640000000000000).getFullYear()	275760
+new Date(8640000000000000).getUTCFullYear()	275760
+new Date(8640000000000000).getMonth()	8
+new Date(8640000000000000).getUTCMonth()	8
+new Date(8640000000000000).getDate()	12	L
+new Date(8640000000000000).getUTCDate()	13
+new Date(8640000000000000).getDay()	5	L
+new Date(8640000000000000).getUTCDay()	6
+new Date(8640000000000000).getHours()	20	L
+new Date(8640000000000000).getUTCHours()	0
+new Date(8640000000000000).getMinutes()	0
+new Date(8640000000000000).getUTCMinutes()	0
+new Date(8640000000000000).getSeconds()	0
+new Date(8640000000000000).getUTCSeconds()	0
+new Date(8640000000000000).getMilliseconds()	0
+new Date(8640000000000000).getUTCMilliseconds()	0
+new Date(8640000000000000).getYear()	273860
+new Date(8640000000000000).valueOf()	8640000000000000
+new Date(8640000000000000).getTime()	8640000000000000
+new Date(8640000000000000).toGMTString()	Sat, 13 Sep 275760 00:00:00 GMT
+new Date(-8640000000000000).toISOString()	-271821-04-20T00:00:00.000Z
+new Date(-8640000000000000).toUTCString()	Tue, 20 Apr -271821 00:00:00 GMT
+new Date(-8640000000000000).toString()	Mon Apr 19 -271821 19:03:58 GMT-0456 (Eastern Standard Time)	L
+new Date(-8640000000000000).toDateString()	Mon Apr 19 -271821	L
+new Date(-8640000000000000).toTimeString()	19:03:58 GMT-0456 (Eastern Standard Time)	L
+new Date(-8640000000000000).toJSON()	-271821-04-20T00:00:00.000Z
+new Date(-8640000000000000).getTimezoneOffset()	296	L
+new Date(-8640000000000000).getFullYear()	-271821
+new Date(-8640000000000000).getUTCFullYear()	-271821
+new Date(-8640000000000000).getMonth()	3
+new Date(-8640000000000000).getUTCMonth()	3
+new Date(-8640000000000000).getDate()	19	L
+new Date(-8640000000000000).getUTCDate()	20
+new Date(-8640000000000000).getDay()	1	L
+new Date(-8640000000000000).getUTCDay()	2
+new Date(-8640000000000000).getHours()	19	L
+new Date(-8640000000000000).getUTCHours()	0
+new Date(-8640000000000000).getMinutes()	3	L
+new Date(-8640000000000000).getUTCMinutes()	0
+new Date(-8640000000000000).getSeconds()	58	L
+new Date(-8640000000000000).getUTCSeconds()	0
+new Date(-8640000000000000).getMilliseconds()	0
+new Date(-8640000000000000).getUTCMilliseconds()	0
+new Date(-8640000000000000).getYear()	-273721
+new Date(-8640000000000000).valueOf()	-8640000000000000
+new Date(-8640000000000000).getTime()	-8640000000000000
+new Date(-8640000000000000).toGMTString()	Tue, 20 Apr -271821 00:00:00 GMT
+new Date(-62135596800001).toISOString()	0000-12-31T23:59:59.999Z
+new Date(-62135596800001).toUTCString()	Sun, 31 Dec 0000 23:59:59 GMT
+new Date(-62135596800001).toString()	Sun Dec 31 0000 19:03:57 GMT-0456 (Eastern Standard Time)	L
+new Date(-62135596800001).toDateString()	Sun Dec 31 0000
+new Date(-62135596800001).toTimeString()	19:03:57 GMT-0456 (Eastern Standard Time)	L
+new Date(-62135596800001).toJSON()	0000-12-31T23:59:59.999Z
+new Date(-62135596800001).getTimezoneOffset()	296	L
+new Date(-62135596800001).getFullYear()	0
+new Date(-62135596800001).getUTCFullYear()	0
+new Date(-62135596800001).getMonth()	11
+new Date(-62135596800001).getUTCMonth()	11
+new Date(-62135596800001).getDate()	31
+new Date(-62135596800001).getUTCDate()	31
+new Date(-62135596800001).getDay()	0
+new Date(-62135596800001).getUTCDay()	0
+new Date(-62135596800001).getHours()	19	L
+new Date(-62135596800001).getUTCHours()	23
+new Date(-62135596800001).getMinutes()	3	L
+new Date(-62135596800001).getUTCMinutes()	59
+new Date(-62135596800001).getSeconds()	57	L
+new Date(-62135596800001).getUTCSeconds()	59
+new Date(-62135596800001).getMilliseconds()	999
+new Date(-62135596800001).getUTCMilliseconds()	999
+new Date(-62135596800001).getYear()	-1900
+new Date(-62135596800001).valueOf()	-62135596800001
+new Date(-62135596800001).getTime()	-62135596800001
+new Date(-62135596800001).toGMTString()	Sun, 31 Dec 0000 23:59:59 GMT
+new Date(NaN).toISOString()	THROW RangeError: Invalid Date
+new Date(NaN).toUTCString()	Invalid Date
+new Date(NaN).toString()	Invalid Date
+new Date(NaN).toJSON()	null
+new Date(NaN).getTimezoneOffset()	NaN
+new Date(NaN).getFullYear()	NaN
+new Date(NaN).getUTCDay()	NaN
+new Date(NaN).getYear()	NaN
+new Date(NaN).toLocaleString()	Invalid Date
+new Date(NaN).toDateString()	Invalid Date
+var d=new Date(0); d.setMilliseconds(5)	5
+var d=new Date(0); d.setMilliseconds(5); d.getTime()	5
+var d=new Date(0); d.setMilliseconds(1001)	1001
+var d=new Date(0); d.setMilliseconds(1001); d.getTime()	1001
+var d=new Date(0); d.setMilliseconds(-1)	-1
+var d=new Date(0); d.setMilliseconds(-1); d.getTime()	-1
+var d=new Date(0); d.setMilliseconds(NaN)	NaN
+var d=new Date(0); d.setMilliseconds(NaN); d.getTime()	NaN
+var d=new Date(0); d.setMilliseconds()	NaN
+var d=new Date(0); d.setMilliseconds(); d.getTime()	NaN
+var d=new Date(0); d.setUTCMilliseconds(5)	5
+var d=new Date(0); d.setUTCMilliseconds(5); d.getTime()	5
+var d=new Date(0); d.setUTCMilliseconds(1000)	1000
+var d=new Date(0); d.setUTCMilliseconds(1000); d.getTime()	1000
+var d=new Date(0); d.setSeconds(5)	5000
+var d=new Date(0); d.setSeconds(5); d.getTime()	5000
+var d=new Date(0); d.setSeconds(5,6)	5006
+var d=new Date(0); d.setSeconds(5,6); d.getTime()	5006
+var d=new Date(0); d.setSeconds(61,1001)	62001
+var d=new Date(0); d.setSeconds(61,1001); d.getTime()	62001
+var d=new Date(0); d.setSeconds()	NaN
+var d=new Date(0); d.setSeconds(); d.getTime()	NaN
+var d=new Date(0); d.setUTCSeconds(5,6)	5006
+var d=new Date(0); d.setUTCSeconds(5,6); d.getTime()	5006
+var d=new Date(0); d.setUTCSeconds(-1)	-1000
+var d=new Date(0); d.setUTCSeconds(-1); d.getTime()	-1000
+var d=new Date(0); d.setMinutes(5)	300000
+var d=new Date(0); d.setMinutes(5); d.getTime()	300000
+var d=new Date(0); d.setMinutes(5,6)	306000
+var d=new Date(0); d.setMinutes(5,6); d.getTime()	306000
+var d=new Date(0); d.setMinutes(5,6,7)	306007
+var d=new Date(0); d.setMinutes(5,6,7); d.getTime()	306007
+var d=new Date(0); d.setMinutes(1000000000)	59999996400000	L
+var d=new Date(0); d.setMinutes(1000000000); d.getTime()	59999996400000	L
+var d=new Date(0); d.setUTCMinutes(5,6,7)	306007
+var d=new Date(0); d.setUTCMinutes(5,6,7); d.getTime()	306007
+var d=new Date(0); d.setUTCMinutes(NaN,1)	NaN
+var d=new Date(0); d.setUTCMinutes(NaN,1); d.getTime()	NaN
+var d=new Date(0); d.setHours(1.5)	-64800000	L
+var d=new Date(0); d.setHours(1.5); d.getTime()	-64800000	L
+var d=new Date(0); d.setHours(25,61,61,1001)	25322001	L
+var d=new Date(0); d.setHours(25,61,61,1001); d.getTime()	25322001	L
+var d=new Date(0); d.setHours(0,0,0,0,99)	-68400000	L
+var d=new Date(0); d.setHours(0,0,0,0,99); d.getTime()	-68400000	L
+var d=new Date(0); d.setUTCHours(25,61,61,1001)	93722001
+var d=new Date(0); d.setUTCHours(25,61,61,1001); d.getTime()	93722001
+var d=new Date(0); d.setUTCHours(-24)	-86400000
+var d=new Date(0); d.setUTCHours(-24); d.getTime()	-86400000
+var d=new Date(0); d.setDate(0)	-2678400000	L
+var d=new Date(0); d.setDate(0); d.getTime()	-2678400000	L
+var d=new Date(0); d.setDate(31)	0	L
+var d=new Date(0); d.setDate(31); d.getTime()	0	L
+var d=new Date(0); d.setDate(400)	31881600000	L
+var d=new Date(0); d.setDate(400); d.getTime()	31881600000	L
+var d=new Date(0); d.setUTCDate(29)	2419200000
+var d=new Date(0); d.setUTCDate(29); d.getTime()	2419200000
+var d=new Date(0); d.setUTCDate(-1)	-172800000
+var d=new Date(0); d.setUTCDate(-1); d.getTime()	-172800000
+var d=new Date(0); d.setMonth(0)	-28857600000	L
+var d=new Date(0); d.setMonth(0); d.getTime()	-28857600000	L
+var d=new Date(0); d.setMonth(11,31)	0	L
+var d=new Date(0); d.setMonth(11,31); d.getTime()	0	L
+var d=new Date(0); d.setMonth(13)	5356800000	L
+var d=new Date(0); d.setMonth(13); d.getTime()	5356800000	L
+var d=new Date(0); d.setMonth(-1,1)	-34128000000	L
+var d=new Date(0); d.setMonth(-1,1); d.getTime()	-34128000000	L
+var d=new Date(0); d.setUTCMonth(1,29)	5097600000
+var d=new Date(0); d.setUTCMonth(1,29); d.getTime()	5097600000
+var d=new Date(0); d.setUTCMonth(NaN)	NaN
+var d=new Date(0); d.setUTCMonth(NaN); d.getTime()	NaN
+var d=new Date(0); d.setFullYear(2000)	978307200000	L
+var d=new Date(0); d.setFullYear(2000); d.getTime()	978307200000	L
+var d=new Date(0); d.setFullYear(2000,1)	952041600000	L
+var d=new Date(0); d.setFullYear(2000,1); d.getTime()	952041600000	L
+var d=new Date(0); d.setFullYear(2000,1,29)	951868800000	L
+var d=new Date(0); d.setFullYear(2000,1,29); d.getTime()	951868800000	L
+var d=new Date(0); d.setFullYear(99)	-59011459438000	L
+var d=new Date(0); d.setFullYear(99); d.getTime()	-59011459438000	L
+var d=new Date(0); d.setFullYear(275760,8,14)	NaN
+var d=new Date(0); d.setFullYear(275760,8,14); d.getTime()	NaN
+var d=new Date(0); d.setFullYear(-1)	-62167219438000	L
+var d=new Date(0); d.setFullYear(-1); d.getTime()	-62167219438000	L
+var d=new Date(0); d.setUTCFullYear(2000,1,29)	951782400000
+var d=new Date(0); d.setUTCFullYear(2000,1,29); d.getTime()	951782400000
+var d=new Date(0); d.setUTCFullYear(1000000)	NaN
+var d=new Date(0); d.setUTCFullYear(1000000); d.getTime()	NaN
+var d=new Date(0); d.setYear(99)	946684800000	L
+var d=new Date(0); d.setYear(99); d.getTime()	946684800000	L
+var d=new Date(0); d.setYear(0)	-2177452800000	L
+var d=new Date(0); d.setYear(0); d.getTime()	-2177452800000	L
+var d=new Date(0); d.setYear(100)	-58979923438000	L
+var d=new Date(0); d.setYear(100); d.getTime()	-58979923438000	L
+var d=new Date(0); d.setYear(2000)	978307200000	L
+var d=new Date(0); d.setYear(2000); d.getTime()	978307200000	L
+var d=new Date(0); d.setYear(NaN)	NaN
+var d=new Date(0); d.setYear(NaN); d.getTime()	NaN
+var d=new Date(0); d.setYear(-1)	-62167219438000	L
+var d=new Date(0); d.setYear(-1); d.getTime()	-62167219438000	L
+var d=new Date(0); d.setYear(99.9)	946684800000	L
+var d=new Date(0); d.setYear(99.9); d.getTime()	946684800000	L
+var d=new Date(0); d.setTime(5)	5
+var d=new Date(0); d.setTime(5); d.getTime()	5
+var d=new Date(0); d.setTime(7)	7
+var d=new Date(0); d.setTime(7); d.getTime()	7
+var d=new Date(0); d.setTime()	NaN
+var d=new Date(0); d.setTime(); d.getTime()	NaN
+var d=new Date(0); d.setTime(8640000000000001)	NaN
+var d=new Date(0); d.setTime(8640000000000001); d.getTime()	NaN
+var d=new Date(0); d.setTime(-0.5)	0
+var d=new Date(0); d.setTime(-0.5); d.getTime()	0
+var d=new Date(951782400000); d.setMilliseconds(5)	951782400005
+var d=new Date(951782400000); d.setMilliseconds(5); d.getTime()	951782400005
+var d=new Date(951782400000); d.setMilliseconds(1001)	951782401001
+var d=new Date(951782400000); d.setMilliseconds(1001); d.getTime()	951782401001
+var d=new Date(951782400000); d.setMilliseconds(-1)	951782399999
+var d=new Date(951782400000); d.setMilliseconds(-1); d.getTime()	951782399999
+var d=new Date(951782400000); d.setMilliseconds(NaN)	NaN
+var d=new Date(951782400000); d.setMilliseconds(NaN); d.getTime()	NaN
+var d=new Date(951782400000); d.setMilliseconds()	NaN
+var d=new Date(951782400000); d.setMilliseconds(); d.getTime()	NaN
+var d=new Date(951782400000); d.setUTCMilliseconds(5)	951782400005
+var d=new Date(951782400000); d.setUTCMilliseconds(5); d.getTime()	951782400005
+var d=new Date(951782400000); d.setUTCMilliseconds(1000)	951782401000
+var d=new Date(951782400000); d.setUTCMilliseconds(1000); d.getTime()	951782401000
+var d=new Date(951782400000); d.setSeconds(5)	951782405000
+var d=new Date(951782400000); d.setSeconds(5); d.getTime()	951782405000
+var d=new Date(951782400000); d.setSeconds(5,6)	951782405006
+var d=new Date(951782400000); d.setSeconds(5,6); d.getTime()	951782405006
+var d=new Date(951782400000); d.setSeconds(61,1001)	951782462001
+var d=new Date(951782400000); d.setSeconds(61,1001); d.getTime()	951782462001
+var d=new Date(951782400000); d.setSeconds()	NaN
+var d=new Date(951782400000); d.setSeconds(); d.getTime()	NaN
+var d=new Date(951782400000); d.setUTCSeconds(5,6)	951782405006
+var d=new Date(951782400000); d.setUTCSeconds(5,6); d.getTime()	951782405006
+var d=new Date(951782400000); d.setUTCSeconds(-1)	951782399000
+var d=new Date(951782400000); d.setUTCSeconds(-1); d.getTime()	951782399000
+var d=new Date(951782400000); d.setMinutes(5)	951782700000
+var d=new Date(951782400000); d.setMinutes(5); d.getTime()	951782700000
+var d=new Date(951782400000); d.setMinutes(5,6)	951782706000
+var d=new Date(951782400000); d.setMinutes(5,6); d.getTime()	951782706000
+var d=new Date(951782400000); d.setMinutes(5,6,7)	951782706007
+var d=new Date(951782400000); d.setMinutes(5,6,7); d.getTime()	951782706007
+var d=new Date(951782400000); d.setMinutes(1000000000)	60951778800000	L
+var d=new Date(951782400000); d.setMinutes(1000000000); d.getTime()	60951778800000	L
+var d=new Date(951782400000); d.setUTCMinutes(5,6,7)	951782706007
+var d=new Date(951782400000); d.setUTCMinutes(5,6,7); d.getTime()	951782706007
+var d=new Date(951782400000); d.setUTCMinutes(NaN,1)	NaN
+var d=new Date(951782400000); d.setUTCMinutes(NaN,1); d.getTime()	NaN
+var d=new Date(951782400000); d.setHours(1.5)	951717600000	L
+var d=new Date(951782400000); d.setHours(1.5); d.getTime()	951717600000	L
+var d=new Date(951782400000); d.setHours(25,61,61,1001)	951807722001	L
+var d=new Date(951782400000); d.setHours(25,61,61,1001); d.getTime()	951807722001	L
+var d=new Date(951782400000); d.setHours(0,0,0,0,99)	951714000000	L
+var d=new Date(951782400000); d.setHours(0,0,0,0,99); d.getTime()	951714000000	L
+var d=new Date(951782400000); d.setUTCHours(25,61,61,1001)	951876122001
+var d=new Date(951782400000); d.setUTCHours(25,61,61,1001); d.getTime()	951876122001
+var d=new Date(951782400000); d.setUTCHours(-24)	951696000000
+var d=new Date(951782400000); d.setUTCHours(-24); d.getTime()	951696000000
+var d=new Date(951782400000); d.setDate(0)	949363200000	L
+var d=new Date(951782400000); d.setDate(0); d.getTime()	949363200000	L
+var d=new Date(951782400000); d.setDate(31)	952041600000	L
+var d=new Date(951782400000); d.setDate(31); d.getTime()	952041600000	L
+var d=new Date(951782400000); d.setDate(400)	983923200000	L
+var d=new Date(951782400000); d.setDate(400); d.getTime()	983923200000	L
+var d=new Date(951782400000); d.setUTCDate(29)	951782400000
+var d=new Date(951782400000); d.setUTCDate(29); d.getTime()	951782400000
+var d=new Date(951782400000); d.setUTCDate(-1)	949190400000
+var d=new Date(951782400000); d.setUTCDate(-1); d.getTime()	949190400000
+var d=new Date(951782400000); d.setMonth(0)	949104000000
+var d=new Date(951782400000); d.setMonth(0); d.getTime()	949104000000
+var d=new Date(951782400000); d.setMonth(11,31)	978307200000	L
+var d=new Date(951782400000); d.setMonth(11,31); d.getTime()	978307200000	L
+var d=new Date(951782400000); d.setMonth(13)	983404800000
+var d=new Date(951782400000); d.setMonth(13); d.getTime()	983404800000
+var d=new Date(951782400000); d.setMonth(-1,1)	944092800000	L
+var d=new Date(951782400000); d.setMonth(-1,1); d.getTime()	944092800000	L
+var d=new Date(951782400000); d.setUTCMonth(1,29)	951782400000
+var d=new Date(951782400000); d.setUTCMonth(1,29); d.getTime()	951782400000
+var d=new Date(951782400000); d.setUTCMonth(NaN)	NaN
+var d=new Date(951782400000); d.setUTCMonth(NaN); d.getTime()	NaN
+var d=new Date(951782400000); d.setFullYear(2000)	951782400000
+var d=new Date(951782400000); d.setFullYear(2000); d.getTime()	951782400000
+var d=new Date(951782400000); d.setFullYear(2000,1)	951782400000
+var d=new Date(951782400000); d.setFullYear(2000,1); d.getTime()	951782400000
+var d=new Date(951782400000); d.setFullYear(2000,1,29)	951868800000	L
+var d=new Date(951782400000); d.setFullYear(2000,1,29); d.getTime()	951868800000	L
+var d=new Date(951782400000); d.setFullYear(99)	-59037897838000	L
+var d=new Date(951782400000); d.setFullYear(99); d.getTime()	-59037897838000	L
+var d=new Date(951782400000); d.setFullYear(275760,8,14)	NaN
+var d=new Date(951782400000); d.setFullYear(275760,8,14); d.getTime()	NaN
+var d=new Date(951782400000); d.setFullYear(-1)	-62193657838000	L
+var d=new Date(951782400000); d.setFullYear(-1); d.getTime()	-62193657838000	L
+var d=new Date(951782400000); d.setUTCFullYear(2000,1,29)	951782400000
+var d=new Date(951782400000); d.setUTCFullYear(2000,1,29); d.getTime()	951782400000
+var d=new Date(951782400000); d.setUTCFullYear(1000000)	NaN
+var d=new Date(951782400000); d.setUTCFullYear(1000000); d.getTime()	NaN
+var d=new Date(951782400000); d.setYear(99)	920246400000
+var d=new Date(951782400000); d.setYear(99); d.getTime()	920246400000
+var d=new Date(951782400000); d.setYear(0)	-2203891200000
+var d=new Date(951782400000); d.setYear(0); d.getTime()	-2203891200000
+var d=new Date(951782400000); d.setYear(100)	-59006361838000	L
+var d=new Date(951782400000); d.setYear(100); d.getTime()	-59006361838000	L
+var d=new Date(951782400000); d.setYear(2000)	951782400000
+var d=new Date(951782400000); d.setYear(2000); d.getTime()	951782400000
+var d=new Date(951782400000); d.setYear(NaN)	NaN
+var d=new Date(951782400000); d.setYear(NaN); d.getTime()	NaN
+var d=new Date(951782400000); d.setYear(-1)	-62193657838000	L
+var d=new Date(951782400000); d.setYear(-1); d.getTime()	-62193657838000	L
+var d=new Date(951782400000); d.setYear(99.9)	920246400000
+var d=new Date(951782400000); d.setYear(99.9); d.getTime()	920246400000
+var d=new Date(951782400000); d.setTime(5)	5
+var d=new Date(951782400000); d.setTime(5); d.getTime()	5
+var d=new Date(951782400000); d.setTime(7)	7
+var d=new Date(951782400000); d.setTime(7); d.getTime()	7
+var d=new Date(951782400000); d.setTime()	NaN
+var d=new Date(951782400000); d.setTime(); d.getTime()	NaN
+var d=new Date(951782400000); d.setTime(8640000000000001)	NaN
+var d=new Date(951782400000); d.setTime(8640000000000001); d.getTime()	NaN
+var d=new Date(951782400000); d.setTime(-0.5)	0
+var d=new Date(951782400000); d.setTime(-0.5); d.getTime()	0
+var d=new Date(1583649000000); d.setMilliseconds(5)	1583649000005
+var d=new Date(1583649000000); d.setMilliseconds(5); d.getTime()	1583649000005
+var d=new Date(1583649000000); d.setMilliseconds(1001)	1583649001001
+var d=new Date(1583649000000); d.setMilliseconds(1001); d.getTime()	1583649001001
+var d=new Date(1583649000000); d.setMilliseconds(-1)	1583648999999
+var d=new Date(1583649000000); d.setMilliseconds(-1); d.getTime()	1583648999999
+var d=new Date(1583649000000); d.setMilliseconds(NaN)	NaN
+var d=new Date(1583649000000); d.setMilliseconds(NaN); d.getTime()	NaN
+var d=new Date(1583649000000); d.setMilliseconds()	NaN
+var d=new Date(1583649000000); d.setMilliseconds(); d.getTime()	NaN
+var d=new Date(1583649000000); d.setUTCMilliseconds(5)	1583649000005
+var d=new Date(1583649000000); d.setUTCMilliseconds(5); d.getTime()	1583649000005
+var d=new Date(1583649000000); d.setUTCMilliseconds(1000)	1583649001000
+var d=new Date(1583649000000); d.setUTCMilliseconds(1000); d.getTime()	1583649001000
+var d=new Date(1583649000000); d.setSeconds(5)	1583649005000
+var d=new Date(1583649000000); d.setSeconds(5); d.getTime()	1583649005000
+var d=new Date(1583649000000); d.setSeconds(5,6)	1583649005006
+var d=new Date(1583649000000); d.setSeconds(5,6); d.getTime()	1583649005006
+var d=new Date(1583649000000); d.setSeconds(61,1001)	1583649062001
+var d=new Date(1583649000000); d.setSeconds(61,1001); d.getTime()	1583649062001
+var d=new Date(1583649000000); d.setSeconds()	NaN
+var d=new Date(1583649000000); d.setSeconds(); d.getTime()	NaN
+var d=new Date(1583649000000); d.setUTCSeconds(5,6)	1583649005006
+var d=new Date(1583649000000); d.setUTCSeconds(5,6); d.getTime()	1583649005006
+var d=new Date(1583649000000); d.setUTCSeconds(-1)	1583648999000
+var d=new Date(1583649000000); d.setUTCSeconds(-1); d.getTime()	1583648999000
+var d=new Date(1583649000000); d.setMinutes(5)	1583647500000
+var d=new Date(1583649000000); d.setMinutes(5); d.getTime()	1583647500000
+var d=new Date(1583649000000); d.setMinutes(5,6)	1583647506000
+var d=new Date(1583649000000); d.setMinutes(5,6); d.getTime()	1583647506000
+var d=new Date(1583649000000); d.setMinutes(5,6,7)	1583647506007
+var d=new Date(1583649000000); d.setMinutes(5,6,7); d.getTime()	1583647506007
+var d=new Date(1583649000000); d.setMinutes(1000000000)	61583643600000	L
+var d=new Date(1583649000000); d.setMinutes(1000000000); d.getTime()	61583643600000	L
+var d=new Date(1583649000000); d.setUTCMinutes(5,6,7)	1583647506007
+var d=new Date(1583649000000); d.setUTCMinutes(5,6,7); d.getTime()	1583647506007
+var d=new Date(1583649000000); d.setUTCMinutes(NaN,1)	NaN
+var d=new Date(1583649000000); d.setUTCMinutes(NaN,1); d.getTime()	NaN
+var d=new Date(1583649000000); d.setHours(1.5)	1583649000000	L
+var d=new Date(1583649000000); d.setHours(1.5); d.getTime()	1583649000000	L
+var d=new Date(1583649000000); d.setHours(25,61,61,1001)	1583733722001	L
+var d=new Date(1583649000000); d.setHours(25,61,61,1001); d.getTime()	1583733722001	L
+var d=new Date(1583649000000); d.setHours(0,0,0,0,99)	1583643600000	L
+var d=new Date(1583649000000); d.setHours(0,0,0,0,99); d.getTime()	1583643600000	L
+var d=new Date(1583649000000); d.setUTCHours(25,61,61,1001)	1583719322001
+var d=new Date(1583649000000); d.setUTCHours(25,61,61,1001); d.getTime()	1583719322001
+var d=new Date(1583649000000); d.setUTCHours(-24)	1583541000000
+var d=new Date(1583649000000); d.setUTCHours(-24); d.getTime()	1583541000000
+var d=new Date(1583649000000); d.setDate(0)	1582957800000
+var d=new Date(1583649000000); d.setDate(0); d.getTime()	1582957800000
+var d=new Date(1583649000000); d.setDate(31)	1585632600000	L
+var d=new Date(1583649000000); d.setDate(31); d.getTime()	1585632600000	L
+var d=new Date(1583649000000); d.setDate(400)	1617514200000	L
+var d=new Date(1583649000000); d.setDate(400); d.getTime()	1617514200000	L
+var d=new Date(1583649000000); d.setUTCDate(29)	1585463400000
+var d=new Date(1583649000000); d.setUTCDate(29); d.getTime()	1585463400000
+var d=new Date(1583649000000); d.setUTCDate(-1)	1582871400000
+var d=new Date(1583649000000); d.setUTCDate(-1); d.getTime()	1582871400000
+var d=new Date(1583649000000); d.setMonth(0)	1578465000000
+var d=new Date(1583649000000); d.setMonth(0); d.getTime()	1578465000000
+var d=new Date(1583649000000); d.setMonth(11,31)	1609396200000
+var d=new Date(1583649000000); d.setMonth(11,31); d.getTime()	1609396200000
+var d=new Date(1583649000000); d.setMonth(13)	1612765800000
+var d=new Date(1583649000000); d.setMonth(13); d.getTime()	1612765800000
+var d=new Date(1583649000000); d.setMonth(-1,1)	1575181800000
+var d=new Date(1583649000000); d.setMonth(-1,1); d.getTime()	1575181800000
+var d=new Date(1583649000000); d.setUTCMonth(1,29)	1582957800000
+var d=new Date(1583649000000); d.setUTCMonth(1,29); d.getTime()	1582957800000
+var d=new Date(1583649000000); d.setUTCMonth(NaN)	NaN
+var d=new Date(1583649000000); d.setUTCMonth(NaN); d.getTime()	NaN
+var d=new Date(1583649000000); d.setFullYear(2000)	952497000000
+var d=new Date(1583649000000); d.setFullYear(2000); d.getTime()	952497000000
+var d=new Date(1583649000000); d.setFullYear(2000,1)	949991400000
+var d=new Date(1583649000000); d.setFullYear(2000,1); d.getTime()	949991400000
+var d=new Date(1583649000000); d.setFullYear(2000,1,29)	951805800000
+var d=new Date(1583649000000); d.setFullYear(2000,1,29); d.getTime()	951805800000
+var d=new Date(1583649000000); d.setFullYear(99)	-59037269638000	L
+var d=new Date(1583649000000); d.setFullYear(99); d.getTime()	-59037269638000	L
+var d=new Date(1583649000000); d.setFullYear(275760,8,14)	NaN
+var d=new Date(1583649000000); d.setFullYear(275760,8,14); d.getTime()	NaN
+var d=new Date(1583649000000); d.setFullYear(-1)	-62193029638000	L
+var d=new Date(1583649000000); d.setFullYear(-1); d.getTime()	-62193029638000	L
+var d=new Date(1583649000000); d.setUTCFullYear(2000,1,29)	951805800000
+var d=new Date(1583649000000); d.setUTCFullYear(2000,1,29); d.getTime()	951805800000
+var d=new Date(1583649000000); d.setUTCFullYear(1000000)	NaN
+var d=new Date(1583649000000); d.setUTCFullYear(1000000); d.getTime()	NaN
+var d=new Date(1583649000000); d.setYear(99)	920874600000
+var d=new Date(1583649000000); d.setYear(99); d.getTime()	920874600000
+var d=new Date(1583649000000); d.setYear(0)	-2203263000000
+var d=new Date(1583649000000); d.setYear(0); d.getTime()	-2203263000000
+var d=new Date(1583649000000); d.setYear(100)	-59005733638000	L
+var d=new Date(1583649000000); d.setYear(100); d.getTime()	-59005733638000	L
+var d=new Date(1583649000000); d.setYear(2000)	952497000000
+var d=new Date(1583649000000); d.setYear(2000); d.getTime()	952497000000
+var d=new Date(1583649000000); d.setYear(NaN)	NaN
+var d=new Date(1583649000000); d.setYear(NaN); d.getTime()	NaN
+var d=new Date(1583649000000); d.setYear(-1)	-62193029638000	L
+var d=new Date(1583649000000); d.setYear(-1); d.getTime()	-62193029638000	L
+var d=new Date(1583649000000); d.setYear(99.9)	920874600000
+var d=new Date(1583649000000); d.setYear(99.9); d.getTime()	920874600000
+var d=new Date(1583649000000); d.setTime(5)	5
+var d=new Date(1583649000000); d.setTime(5); d.getTime()	5
+var d=new Date(1583649000000); d.setTime(7)	7
+var d=new Date(1583649000000); d.setTime(7); d.getTime()	7
+var d=new Date(1583649000000); d.setTime()	NaN
+var d=new Date(1583649000000); d.setTime(); d.getTime()	NaN
+var d=new Date(1583649000000); d.setTime(8640000000000001)	NaN
+var d=new Date(1583649000000); d.setTime(8640000000000001); d.getTime()	NaN
+var d=new Date(1583649000000); d.setTime(-0.5)	0
+var d=new Date(1583649000000); d.setTime(-0.5); d.getTime()	0
+var d=new Date(NaN); d.setMilliseconds(5)	NaN
+var d=new Date(NaN); d.setMilliseconds(5); d.getTime()	NaN
+var d=new Date(NaN); d.setMilliseconds(1001)	NaN
+var d=new Date(NaN); d.setMilliseconds(1001); d.getTime()	NaN
+var d=new Date(NaN); d.setMilliseconds(-1)	NaN
+var d=new Date(NaN); d.setMilliseconds(-1); d.getTime()	NaN
+var d=new Date(NaN); d.setMilliseconds(NaN)	NaN
+var d=new Date(NaN); d.setMilliseconds(NaN); d.getTime()	NaN
+var d=new Date(NaN); d.setMilliseconds()	NaN
+var d=new Date(NaN); d.setMilliseconds(); d.getTime()	NaN
+var d=new Date(NaN); d.setUTCMilliseconds(5)	NaN
+var d=new Date(NaN); d.setUTCMilliseconds(5); d.getTime()	NaN
+var d=new Date(NaN); d.setUTCMilliseconds(1000)	NaN
+var d=new Date(NaN); d.setUTCMilliseconds(1000); d.getTime()	NaN
+var d=new Date(NaN); d.setSeconds(5)	NaN
+var d=new Date(NaN); d.setSeconds(5); d.getTime()	NaN
+var d=new Date(NaN); d.setSeconds(5,6)	NaN
+var d=new Date(NaN); d.setSeconds(5,6); d.getTime()	NaN
+var d=new Date(NaN); d.setSeconds(61,1001)	NaN
+var d=new Date(NaN); d.setSeconds(61,1001); d.getTime()	NaN
+var d=new Date(NaN); d.setSeconds()	NaN
+var d=new Date(NaN); d.setSeconds(); d.getTime()	NaN
+var d=new Date(NaN); d.setUTCSeconds(5,6)	NaN
+var d=new Date(NaN); d.setUTCSeconds(5,6); d.getTime()	NaN
+var d=new Date(NaN); d.setUTCSeconds(-1)	NaN
+var d=new Date(NaN); d.setUTCSeconds(-1); d.getTime()	NaN
+var d=new Date(NaN); d.setMinutes(5)	NaN
+var d=new Date(NaN); d.setMinutes(5); d.getTime()	NaN
+var d=new Date(NaN); d.setMinutes(5,6)	NaN
+var d=new Date(NaN); d.setMinutes(5,6); d.getTime()	NaN
+var d=new Date(NaN); d.setMinutes(5,6,7)	NaN
+var d=new Date(NaN); d.setMinutes(5,6,7); d.getTime()	NaN
+var d=new Date(NaN); d.setMinutes(1000000000)	NaN
+var d=new Date(NaN); d.setMinutes(1000000000); d.getTime()	NaN
+var d=new Date(NaN); d.setUTCMinutes(5,6,7)	NaN
+var d=new Date(NaN); d.setUTCMinutes(5,6,7); d.getTime()	NaN
+var d=new Date(NaN); d.setUTCMinutes(NaN,1)	NaN
+var d=new Date(NaN); d.setUTCMinutes(NaN,1); d.getTime()	NaN
+var d=new Date(NaN); d.setHours(1.5)	NaN
+var d=new Date(NaN); d.setHours(1.5); d.getTime()	NaN
+var d=new Date(NaN); d.setHours(25,61,61,1001)	NaN
+var d=new Date(NaN); d.setHours(25,61,61,1001); d.getTime()	NaN
+var d=new Date(NaN); d.setHours(0,0,0,0,99)	NaN
+var d=new Date(NaN); d.setHours(0,0,0,0,99); d.getTime()	NaN
+var d=new Date(NaN); d.setUTCHours(25,61,61,1001)	NaN
+var d=new Date(NaN); d.setUTCHours(25,61,61,1001); d.getTime()	NaN
+var d=new Date(NaN); d.setUTCHours(-24)	NaN
+var d=new Date(NaN); d.setUTCHours(-24); d.getTime()	NaN
+var d=new Date(NaN); d.setDate(0)	NaN
+var d=new Date(NaN); d.setDate(0); d.getTime()	NaN
+var d=new Date(NaN); d.setDate(31)	NaN
+var d=new Date(NaN); d.setDate(31); d.getTime()	NaN
+var d=new Date(NaN); d.setDate(400)	NaN
+var d=new Date(NaN); d.setDate(400); d.getTime()	NaN
+var d=new Date(NaN); d.setUTCDate(29)	NaN
+var d=new Date(NaN); d.setUTCDate(29); d.getTime()	NaN
+var d=new Date(NaN); d.setUTCDate(-1)	NaN
+var d=new Date(NaN); d.setUTCDate(-1); d.getTime()	NaN
+var d=new Date(NaN); d.setMonth(0)	NaN
+var d=new Date(NaN); d.setMonth(0); d.getTime()	NaN
+var d=new Date(NaN); d.setMonth(11,31)	NaN
+var d=new Date(NaN); d.setMonth(11,31); d.getTime()	NaN
+var d=new Date(NaN); d.setMonth(13)	NaN
+var d=new Date(NaN); d.setMonth(13); d.getTime()	NaN
+var d=new Date(NaN); d.setMonth(-1,1)	NaN
+var d=new Date(NaN); d.setMonth(-1,1); d.getTime()	NaN
+var d=new Date(NaN); d.setUTCMonth(1,29)	NaN
+var d=new Date(NaN); d.setUTCMonth(1,29); d.getTime()	NaN
+var d=new Date(NaN); d.setUTCMonth(NaN)	NaN
+var d=new Date(NaN); d.setUTCMonth(NaN); d.getTime()	NaN
+var d=new Date(NaN); d.setFullYear(2000)	946702800000	L
+var d=new Date(NaN); d.setFullYear(2000); d.getTime()	946702800000	L
+var d=new Date(NaN); d.setFullYear(2000,1)	949381200000	L
+var d=new Date(NaN); d.setFullYear(2000,1); d.getTime()	949381200000	L
+var d=new Date(NaN); d.setFullYear(2000,1,29)	951800400000	L
+var d=new Date(NaN); d.setFullYear(2000,1,29); d.getTime()	951800400000	L
+var d=new Date(NaN); d.setFullYear(99)	-59042977438000	L
+var d=new Date(NaN); d.setFullYear(99); d.getTime()	-59042977438000	L
+var d=new Date(NaN); d.setFullYear(275760,8,14)	NaN
+var d=new Date(NaN); d.setFullYear(275760,8,14); d.getTime()	NaN
+var d=new Date(NaN); d.setFullYear(-1)	-62198737438000	L
+var d=new Date(NaN); d.setFullYear(-1); d.getTime()	-62198737438000	L
+var d=new Date(NaN); d.setUTCFullYear(2000,1,29)	951782400000
+var d=new Date(NaN); d.setUTCFullYear(2000,1,29); d.getTime()	951782400000
+var d=new Date(NaN); d.setUTCFullYear(1000000)	NaN
+var d=new Date(NaN); d.setUTCFullYear(1000000); d.getTime()	NaN
+var d=new Date(NaN); d.setYear(99)	915166800000	L
+var d=new Date(NaN); d.setYear(99); d.getTime()	915166800000	L
+var d=new Date(NaN); d.setYear(0)	-2208970800000	L
+var d=new Date(NaN); d.setYear(0); d.getTime()	-2208970800000	L
+var d=new Date(NaN); d.setYear(100)	-59011441438000	L
+var d=new Date(NaN); d.setYear(100); d.getTime()	-59011441438000	L
+var d=new Date(NaN); d.setYear(2000)	946702800000	L
+var d=new Date(NaN); d.setYear(2000); d.getTime()	946702800000	L
+var d=new Date(NaN); d.setYear(NaN)	NaN
+var d=new Date(NaN); d.setYear(NaN); d.getTime()	NaN
+var d=new Date(NaN); d.setYear(-1)	-62198737438000	L
+var d=new Date(NaN); d.setYear(-1); d.getTime()	-62198737438000	L
+var d=new Date(NaN); d.setYear(99.9)	915166800000	L
+var d=new Date(NaN); d.setYear(99.9); d.getTime()	915166800000	L
+var d=new Date(NaN); d.setTime(5)	5
+var d=new Date(NaN); d.setTime(5); d.getTime()	5
+var d=new Date(NaN); d.setTime(7)	7
+var d=new Date(NaN); d.setTime(7); d.getTime()	7
+var d=new Date(NaN); d.setTime()	NaN
+var d=new Date(NaN); d.setTime(); d.getTime()	NaN
+var d=new Date(NaN); d.setTime(8640000000000001)	NaN
+var d=new Date(NaN); d.setTime(8640000000000001); d.getTime()	NaN
+var d=new Date(NaN); d.setTime(-0.5)	0
+var d=new Date(NaN); d.setTime(-0.5); d.getTime()	0
+new Date(2020,0).getTime()	1577854800000	L
+new Date(2020,0,31,25,61,61,1001).getTime()	1580540522001	L
+new Date(99,1).getFullYear()	1999
+new Date(100,1).getFullYear()	100
+new Date(-1,1).getFullYear()	-1
+new Date(2020,0,1,0,0,0,0,99).getTime()	1577854800000	L
+new Date(1e81).getTime()	NaN
+new Date(8.64e15+1).getTime()	NaN
+1/new Date(-0).getTime()	Infinity
+new Date(1.9).getTime()	1
+new Date(-1.9).getTime()	-1
+new Date('x').getTime()	NaN
+new Date(true).getTime()	1
+new Date(null).getTime()	0
+new Date(undefined).getTime()	NaN
+new Date({valueOf(){return 7}, toString(){return '2020'}}).getTime()	7
+new Date({[Symbol.toPrimitive](){return '2020'}}).getTime()	1577836800000
+new Date(new Date(5)).getTime()	5
+new Date(Infinity,0).getTime()	NaN
+new Date(275760,8,13).getTime()	NaN	L
+new Date(2019,1,29,25).getDate()	2
+new Date('2020-01-01').getTime()	1577836800000
+new Date('2020-01-01T00:00').getTime()	1577854800000	L
+new Date('2020-03-08T02:30:00').toString()	Sun Mar 08 2020 03:30:00 GMT-0400 (Eastern Daylight Time)	L
+new Date('2020-11-01T01:30:00').toString()	Sun Nov 01 2020 01:30:00 GMT-0400 (Eastern Daylight Time)	L
+new Date('Thu, 01 Jan 1970 00:00:00 GMT+0100').getTime()	-3600000
+new Date(Symbol())	THROW TypeError: Cannot convert a symbol to a number
+new Date(1n)	THROW TypeError: Conversion from 'BigInt' to 'number' is not allowed.
+typeof Date()	string
+typeof Date(1,2,3)	string
+Date().length > 20	true
+Date.UTC()	NaN
+Date.UTC(2020)	1577836800000
+Date.UTC(99,1)	917827200000
+Date.UTC(1e20)	NaN
+Date.UTC(275760,8,13)	8640000000000000
+Date.UTC(275760,8,13,0,0,0,1)	NaN
+Date.UTC(-0.5)	-2208988800000
+Date.UTC(99.9)	915148800000
+Date.UTC(-1)	-62198755200000
+Date.UTC(2020,1,29,12,30,15,500)	1582979415500
+Date.UTC(2020,NaN)	NaN
+Date.parse()	NaN
+Date.parse(Symbol())	THROW TypeError: Cannot convert a symbol to a string
+Date.parse('2000-01-01T00:00:00Z')	946684800000
+Date.parse('2000-01-01T00:00:00')	946702800000	L
+Date.parse('Sat Jan 01 2000 00:00:00 GMT-0500 (Eastern Standard Time)')	946702800000
+Date.parse(new Date(1234567890000).toString())	1234567890000
+Date.parse(new Date(1234567890000).toUTCString())	1234567890000
+Date.parse(new Date(1234567890123).toISOString())	1234567890123
+Date.parse('+275760-09-13T00:00:00.000Z')	8640000000000000
+Date.parse('+275760-09-13T00:00:00.001Z')	NaN
+Date.parse('-000000-01-01T00:00:00Z')	NaN
+Date.now() % 1	0
+typeof Date.now()	number
+Date.length	7
+Date.name	Date
+Date.UTC.length	7
+Date.parse.length	1
+Date.prototype.constructor === Date	true
+Object.prototype.toString.call(new Date(0))	[object Date]
+Object.prototype.toString.call(Date.prototype)	[object Object]
+Date.prototype.toGMTString === Date.prototype.toUTCString	true
+Date.prototype[Symbol.toPrimitive].name	[Symbol.toPrimitive]
+Date.prototype[Symbol.toPrimitive].length	1
+Object.getOwnPropertyDescriptor(Date.prototype, Symbol.toPrimitive).writable	false
+Date.prototype.setHours.length	4
+Date.prototype.toJSON.length	1
+new Date(5) + 1 === new Date(5).toString() + '1'	true
+new Date(5) - 1	4
++new Date(5)	5
+`${new Date(5)}` === new Date(5).toString()	true
+JSON.stringify(new Date(0))	"1970-01-01T00:00:00.000Z"
+JSON.stringify({d:new Date(NaN)})	{"d":null}
+Date.prototype[Symbol.toPrimitive].call(new Date,'x')	THROW TypeError: Expected primitive hint to match one of 'default', 'number', 'string'.
+Date.prototype[Symbol.toPrimitive].call(1,'number')	THROW TypeError: Date.prototype[Symbol.toPrimitive] expected |this| to be an object.
+Date.prototype[Symbol.toPrimitive].call(new Date)	THROW TypeError: Date.prototype[Symbol.toPrimitive] expected a first argument.
+Date.prototype[Symbol.toPrimitive].call(new Date, undefined)	THROW TypeError: Primitive hint is not a string.
+Date.prototype[Symbol.toPrimitive].call(new Date(5),'number')	5
+Date.prototype[Symbol.toPrimitive].call(new Date(5),'default') === new Date(5).toString()	true
+Date.prototype[Symbol.toPrimitive].call({toString(){return 3}}, 'string')	3
+Date.prototype[Symbol.toPrimitive].call({valueOf(){return {}}, toString(){return {}}},'default')	THROW TypeError: No default value
+Date.prototype.toJSON.call({toISOString:1})	THROW TypeError: toISOString is not a function
+Date.prototype.toJSON.call(null)	THROW TypeError: null is not an object (evaluating 'Date.prototype.toJSON.call(null)')
+Date.prototype.toJSON.call(5)	THROW TypeError: toISOString is not a function
+Date.prototype.toJSON.call({valueOf(){return Infinity}, toISOString(){return 1}})	null
+Date.prototype.toJSON.call({toISOString(){return 7}})	7
+Date.prototype.getTime.call({})	THROW TypeError: Type error
+Date.prototype.getTime.call(1)	THROW TypeError: Type error
+Date.prototype.setTime.call({},1)	THROW TypeError: Type error
+Date.prototype.toString.call(Date.prototype)	THROW TypeError: Type error
+Date.prototype.toLocaleString.call({})	THROW TypeError: Type error
+Date.prototype.getYear.call({})	THROW TypeError: Type error
+var d=new Date(NaN); try { d.setHours({valueOf(){throw new RangeError('v')}}) } catch(e) { e.message }	v
+var log=[]; var d=new Date(0); d.setHours({valueOf(){log.push('a');return 1}},{valueOf(){log.push('b');return 2}}); log.join()	a,b
+var log=[]; new Date({valueOf(){log.push('a');return 1}},{valueOf(){log.push('b');return 2}}); log.join()	a,b
+class D extends Date {}; var d = new D(5); [d.getTime(), d instanceof D, Object.prototype.toString.call(d)].join()	5,true,[object Date]
+Reflect.construct(Date, [5], Object).getTime	undefined
+Object.getPrototypeOf(Reflect.construct(Date, [5], Object)) === Object.prototype	true
+new Date(0).toLocaleString('de-DE', {timeZone:'UTC'})	1.1.1970, 00:00:00
+new Date(0).toLocaleDateString('en-US', {timeZone:'UTC', dateStyle:'full'})	Thursday, January 1, 1970
+new Date(0).toLocaleString('xx_')	THROW RangeError: invalid language tag: xx_
+new Date(0).toLocaleDateString('en', {timeStyle:'short'})	THROW TypeError: timeStyle is specified while formatting date is requested
+new Date(0).toLocaleString([1])	THROW TypeError: locale value must be a string or object
+new Date(0).toLocaleString(null)	THROW TypeError: null is not an object (evaluating 'new Date(0).toLocaleString(null)')
+new Date(0).toLocaleString('en', null)	THROW TypeError: null is not an object (evaluating 'new Date(0).toLocaleString('en', null)')
+new Date(0).toLocaleString(['de','en'], {timeZone:'UTC'})	1.1.1970, 00:00:00
+new Date(0).toLocaleString('en', {timeZone:'Nope/X'})	THROW RangeError: invalid time zone: Nope/X
+new Date(0).toLocaleString('en', {hour12:false, timeZone:'UTC'})	1/1/1970, 00:00:00
+new Date(0).toLocaleString('en', {month:'bogus'})	THROW RangeError: month must be "2-digit", "numeric", "narrow", "short", or "long"
+new Date(0).toLocaleTimeString('en', {timeZone:'UTC', timeZoneName:'short'})	12:00:00 AM UTC
+new Date(0).toLocaleString('en-US', {timeZone:'UTC'})	1/1/1970, 12:00:00 AM
+new Date(0).toLocaleDateString('en-US', {timeZone:'UTC'})	1/1/1970
+new Date(0).toLocaleTimeString('en-US', {timeZone:'UTC'})	12:00:00 AM
+new Date(0).toLocaleString('xx_', {get timeZone(){throw new Error('opt')}})	THROW RangeError: invalid language tag: xx_
+var log=[]; new Date(0).toLocaleString('en', new Proxy({}, {get(t,k){log.push(String(k))}})); log.join()	localeMatcher,calendar,numberingSystem,hour12,hourCycle,timeZone,weekday,era,year,month,day,dayPeriod,hour,minute,second,fractionalSecondDigits,timeZoneName,formatMatcher,dateStyle,timeStyle
+new Date(0).toLocaleString('en-US')	12/31/1969, 7:00:00 PM	L
+new Date(0).toLocaleDateString('en-US')	12/31/1969	L
+new Date(0).toLocaleTimeString('en-US')	7:00:00 PM	L

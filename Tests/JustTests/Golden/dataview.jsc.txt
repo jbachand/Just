@@ -1,0 +1,162 @@
+THROW TypeError: DataView constructor requires at least one argument.
+THROW TypeError: calling DataView constructor without new is invalid
+THROW TypeError: Expected ArrayBuffer for the first argument.
+THROW TypeError: Expected ArrayBuffer for the first argument.
+THROW TypeError: Expected ArrayBuffer for the first argument.
+THROW RangeError: byteOffset cannot be negative
+THROW RangeError: byteOffset larger than (2 ** 53) - 1
+THROW RangeError: byteOffset exceeds source ArrayBuffer byteLength
+THROW RangeError: byteLength cannot be negative
+THROW RangeError: byteLength larger than (2 ** 53) - 1
+THROW RangeError: Length out of range of buffer
+THROW RangeError: Length out of range of buffer
+THROW TypeError: Buffer is already detached
+THROW RangeError: byteOffset exceeds source ArrayBuffer byteLength
+THROW TypeError: Buffer is already detached
+THROW TypeError: Buffer is already detached
+THROW RangeError: byteOffset exceeds source ArrayBuffer byteLength
+THROW RangeError: Length out of range of buffer
+o,byteOffset exceeds source ArrayBuffer byteLength
+THROW TypeError: Receiver of DataView method must be a DataView
+THROW TypeError: Receiver of DataView method must be a DataView
+THROW TypeError: Receiver of DataView method must be a DataView
+THROW RangeError: byteOffset cannot be negative
+THROW RangeError: byteOffset larger than (2 ** 53) - 1
+THROW RangeError: Out of bounds access
+THROW RangeError: Out of bounds access
+THROW RangeError: Out of bounds access
+THROW RangeError: byteOffset cannot be negative
+THROW TypeError: Underlying ArrayBuffer has been detached from the view or out-of-bounds
+THROW TypeError: Underlying ArrayBuffer has been detached from the view or out-of-bounds
+THROW TypeError: Underlying ArrayBuffer has been detached from the view or out-of-bounds
+THROW TypeError: Underlying ArrayBuffer has been detached from the view or out-of-bounds
+true
+THROW TypeError: DataView.prototype.byteLength expects |this| to be a DataView object
+THROW TypeError: DataView.prototype.byteOffset expects |this| to be a DataView object
+THROW TypeError: DataView.prototype.buffer expects |this| to be a DataView object
+THROW TypeError: Underlying ArrayBuffer has been detached from the view or out-of-bounds
+THROW TypeError: Underlying ArrayBuffer has been detached from the view or out-of-bounds
+THROW TypeError: Underlying ArrayBuffer has been detached from the view or out-of-bounds
+THROW TypeError: Underlying ArrayBuffer has been detached from the view or out-of-bounds
+7
+THROW TypeError: Underlying ArrayBuffer has been detached from the view or out-of-bounds
+THROW TypeError: Underlying ArrayBuffer has been detached from the view or out-of-bounds
+THROW TypeError: Underlying ArrayBuffer has been detached from the view or out-of-bounds
+i,v,Out of bounds access
+
+THROW TypeError: Invalid argument type in ToBigInt operation
+THROW TypeError: Invalid argument type in ToBigInt operation
+0
+undefined
+THROW TypeError: DataView.prototype.byteLength expects |this| to be a DataView object
+[object DataView]
+3
+7
+0
+2
+4
+0
+THROW RangeError: byteOffset exceeds source ArrayBuffer byteLength
+THROW RangeError: Length out of range of buffer
+THROW TypeError: Buffer is already detached
+THROW RangeError: byteLength cannot be negative
+THROW RangeError: byteOffset cannot be negative
+THROW TypeError: Buffer is already detached
+THROW TypeError: Buffer is already detached
+o,l,Length out of range of buffer
+o,l,Buffer is already detached
+o,p,l,Length out of range of buffer
+p,Expected ArrayBuffer for the first argument.
+p,Buffer is already detached
+true
+true
+THROW RangeError: byteOffset exceeds source ArrayBuffer byteLength
+2
+THROW TypeError: Underlying ArrayBuffer has been detached from the view or out-of-bounds
+0,4,x
+THROW TypeError: Underlying ArrayBuffer has been detached from the view or out-of-bounds
+0
+0
+THROW RangeError: Out of bounds access
+THROW RangeError: Out of bounds access
+THROW TypeError: Underlying ArrayBuffer has been detached from the view or out-of-bounds
+THROW RangeError: Out of bounds access
+258,8
+THROW RangeError: byteOffset cannot be negative
+THROW TypeError: Cannot convert a symbol to a number
+THROW TypeError: Invalid argument type in ToBigInt operation
+THROW TypeError: Cannot convert a symbol to a number
+THROW TypeError: Cannot convert a symbol to a number
+THROW TypeError: Conversion from 'BigInt' to 'number' is not allowed.
+undefined
+291
+1
+THROW SyntaxError: Failed to parse String to BigInt
+THROW TypeError: Invalid argument type in ToBigInt operation
+THROW TypeError: Invalid argument type in ToBigInt operation
+THROW TypeError: Conversion from 'BigInt' to 'number' is not allowed.
+1
+0
+0
+0
+THROW RangeError: byteOffset larger than (2 ** 53) - 1
+THROW RangeError: byteLength larger than (2 ** 53) - 1
+THROW RangeError: byteLength cannot be negative
+THROW TypeError: Cannot convert a symbol to a number
+THROW TypeError: Conversion from 'BigInt' to 'number' is not allowed.
+THROW RangeError: byteOffset exceeds source ArrayBuffer byteLength
+THROW RangeError: Out of bounds access
+0
+1,DataView,1
+length,name,prototype,BYTES_PER_ELEMENT
+DataView
+true
+0,true
+5
+true,2
+THROW TypeError: Expected ArrayBuffer for the first argument.
+15360,31744,32256,32768,NaN,5.960464477539063e-8
+7fc00000
+7ff80000,0
+7ff80000,0
+7fc00000
+7e00
+1,2,258,513
+2,1,258,258
+1,4,4030201,16909060
+4294967294,-2,65279,-2
+64,24,3.141592653589793,3.207375630676366e-192
+24,64,3.141592653589793
+1.100000023841858,63,-428967904
+0.0999755859375,2e66,1582
+65504,-5.960464477539063e-8,0.00002288818359375
+-1,18446744073709551615,18446744073709551614,-2,-72057594037927937
+1,8,807060504030201
+5
+44,255,1,-1
+4294967295
+-2147483648
+0
+12,1,0,0
+7,7,0,0
+2;4;0,0,0,0,127,255,0,0
+THROW RangeError: Out of bounds access
+THROW RangeError: Out of bounds access
+0,0
+8,2.5
+THROW RangeError: Out of bounds access
+0,0
+THROW TypeError: Underlying ArrayBuffer has been detached from the view or out-of-bounds
+undefined
+THROW TypeError: Underlying ArrayBuffer has been detached from the view or out-of-bounds
+7
+3
+i,v
+99,[object SharedArrayBuffer]
+getInt8,getUint8,getInt16,getUint16,getInt32,getUint32,getFloat16,getFloat32,getFloat64,getBigInt64,getBigUint64,setInt8,setUint8,setInt16,setUint16,setInt32,setUint32,setFloat16,setFloat32,setFloat64,setBigInt64,setBigUint64,buffer,byteOffset,byteLength,constructor
+getBigUint64,2
+get buffer
+THROW TypeError: Receiver of DataView method must be a DataView
+0
+true
+true,3

@@ -1,0 +1,4 @@
+function fmt(x, d) { if (x !== null && typeof x === 'object') return Array.isArray(x) && d < 3 ? 'A' + show(x, d + 1) : 'obj'; if (typeof x === 'function') return 'fn'; if (typeof x === 'symbol') return 'sym'; if (Object.is(x, -0)) return '-0'; return String(x); }
+function show(v, d) { d = d || 0; if (v !== null && typeof v === 'object') { var n = v.length; if (typeof n !== 'number') return 'obj'; var s = ''; for (var i = 0; i < n && i < 40; i++) { if (i) s += ','; s += (i in v) ? fmt(v[i], d) : '_'; } return '[' + s + ']/' + n; } return fmt(v, d); }
+function nx(i) { var r = i.next(); return (r.done ? 'D' : '') + show(r.value); }
+function drain(i) { var s = ''; for (var k = 0; k < 50; k++) { var r = i.next(); if (r.done) return s + '|done'; s += (k ? ';' : '') + show(r.value); } return s; }

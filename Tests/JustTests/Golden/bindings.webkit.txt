@@ -1,0 +1,157 @@
+return Node.prototype.appendChild.call({})	=> TypeError: Can only call Node.appendChild on instances of Node
+return Object.getOwnPropertyDescriptor(Node.prototype,'nodeName').get.call({})	=> TypeError: The Node.nodeName getter can only be used on instances of Node
+return Object.getOwnPropertyDescriptor(Node.prototype,'textContent').set.call({}, 'x')	=> TypeError: The Node.textContent setter can only be used on instances of Node
+return document.body.appendChild()	=> TypeError: Not enough arguments
+return document.body.appendChild(1)	=> TypeError: Argument 1 ('node') to Node.appendChild must be an instance of Node
+return new Node()	=> TypeError: Illegal constructor
+return Event('x')	=> TypeError: Constructor requires 'new' operator
+return new Event()	=> TypeError: Not enough arguments
+return document.body.attachShadow(1)	=> TypeError: Type error
+return document.body.attachShadow({mode:'bad'})	=> TypeError: Type error
+return AbortSignal.timeout(-1)	=> TypeError: Value -1 is outside the range [0, 9007199254740991]
+return AbortSignal.timeout(NaN)	=> TypeError: Value NaN is outside the range [0, 9007199254740991]
+return AbortSignal.timeout(1e300)	=> TypeError: Value 1e+300 is outside the range [0, 9007199254740991]
+return AbortSignal.timeout(Infinity)	=> TypeError: Value Infinity is outside the range [0, 9007199254740991]
+return AbortSignal.timeout(9007199254740992)	=> TypeError: Value 9007199254740992 is outside the range [0, 9007199254740991]
+return new Blob(1)	=> TypeError: Value is not a sequence
+return new Blob({})	=> TypeError: Type error
+return requestAnimationFrame(1)	=> TypeError: Argument 1 ('callback') to Window.requestAnimationFrame must be a function
+return new MutationObserver(1)	=> TypeError: Argument 1 ('callback') to the MutationObserver constructor must be a function
+var v=document.createElement('video'); v.currentTime = NaN; return v.currentTime	=> OK 0
+return document.createElement(Symbol())	=> TypeError: Cannot convert a symbol to a string
+document.body = 1; return 'set'	=> TypeError: The Document.body attribute must be an instance of HTMLElement
+return new URL('http://a/\uD800').pathname	=> OK /%EF%BF%BD
+return new MediaStreamTrackEvent('x', {})	=> TypeError: Member MediaStreamTrackEventInit.track is required and must be an instance of MediaStreamTrack
+return JSON.stringify(Object.getOwnPropertyDescriptor(document,'location'))	=> OK {"enumerable":true,"configurable":false}
+return document.createElement('canvas').getContext('2d').createImageData({})	=> TypeError: Argument 1 ('imagedata') to CanvasRenderingContext2D.createImageData must be an instance of ImageData
+return new Headers(1)	=> TypeError: Type error
+return new Headers([1])	=> TypeError: Value is not a sequence
+return new Headers({a:Symbol()})	=> TypeError: Cannot convert a symbol to a string
+return document.createElement('canvas').getContext('2d').createImageData(1, 0)	=> IndexSizeError: The index is not in the allowed range.
+return new DOMParser().parseFromString('', 'bad/type')	=> TypeError: Type error
+return document.createElement('input').setSelectionRange(0,0,'bad')	=> OK undefined
+return new ImageData(0x80000000, 1)	=> RangeError: Cannot allocate a buffer of this size
+return document.createElement('div').scrollTo('x')	=> TypeError: Type error
+return window.scrollTo({behavior:'bad'})	=> TypeError: Type error
+return EventTarget.prototype.addEventListener.call(1,'x',null)	=> TypeError: Can only call EventTarget.addEventListener on instances of EventTarget
+return document.body.addEventListener('x', 1)	=> TypeError: Argument 2 ('listener') to EventTarget.addEventListener must be an object
+return new TextDecoder('bad')	=> RangeError: Bad value
+return new Response('', {status: 99})	=> RangeError: Status must be between 200 and 599
+return document.createElement('select').add(1)	=> TypeError: Type error
+return document.createElement('canvas').getContext('2d').drawImage(1,0,0)	=> TypeError: Type error
+return new Option(Symbol())	=> TypeError: Cannot convert a symbol to a string
+return new Image(-1).width	=> OK 0
+return Node.prototype.compareDocumentPosition.length + ' ' + Node.prototype.constructor.name	=> OK 1 Node
+return Object.getOwnPropertyDescriptor(Event.prototype,'type').get.name	=> OK get type
+return Object.getOwnPropertyDescriptor(HTMLElement.prototype,'style').set.name + Object.getOwnPropertyDescriptor(HTMLElement.prototype,'style').set.length	=> OK set style1
+return new ImageData(new Uint8ClampedArray(4), 1, 1, {colorSpace:'bad'})	=> TypeError: Type error
+return document.createElement('canvas').getContext('2d').getImageData(0,0,1,1,{colorSpace:'bad'})	=> TypeError: Type error
+return crypto.getRandomValues(1)	=> TypeError: Argument 1 ('array') to Crypto.getRandomValues must be an instance of ArrayBufferView
+return new CustomEvent('x', 1)	=> TypeError: Type error
+return new Event('x', 1)	=> TypeError: Type error
+return new Event('x', {bubbles: Symbol()})	=> OK [object Event]
+return document.createTreeWalker(document, 0xFFFFFFFF + 2).whatToShow	=> OK 1
+return Reflect.ownKeys(EventTarget.prototype).map(String).join()	=> OK constructor,addEventListener,removeEventListener,dispatchEvent,Symbol(Symbol.toStringTag)
+return Reflect.ownKeys(EventTarget).map(String).join()	=> OK length,name,prototype
+return Reflect.ownKeys(NodeList.prototype).map(String).join() + ' ' + (NodeList.prototype.forEach === Array.prototype.forEach) + (NodeList.prototype[Symbol.iterator]===Array.prototype.values)	=> OK constructor,length,item,entries,forEach,keys,values,Symbol(Symbol.iterator),Symbol(Symbol.toStringTag) truetrue
+return Reflect.ownKeys(Headers.prototype).map(String).join()	=> OK constructor,append,delete,get,getSetCookie,has,set,entries,keys,values,forEach,Symbol(Symbol.iterator),Symbol(Symbol.toStringTag)
+return Object.getPrototypeOf(new Headers()[Symbol.iterator]())[Symbol.toStringTag] + ' ' + Reflect.ownKeys(Object.getPrototypeOf(new Headers()[Symbol.iterator]())).map(String).join()	=> OK Headers Iterator next,Symbol(Symbol.toStringTag)
+return new Headers().forEach.call({}, function(){})	=> TypeError: Can only call Headers.forEach on instances of Headers
+return document.createElement('div').classList.forEach.call(1)	=> TypeError: Array.prototype.forEach callback must be a function
+return Object.getOwnPropertyNames(Node).join()	=> OK length,name,prototype,ELEMENT_NODE,ATTRIBUTE_NODE,TEXT_NODE,CDATA_SECTION_NODE,ENTITY_REFERENCE_NODE,ENTITY_NODE,PROCESSING_INSTRUCTION_NODE,COMMENT_NODE,DOCUMENT_NODE,DOCUMENT_TYPE_NODE,DOCUMENT_FRAGMENT_NODE,NOTATION_NODE,DOCUMENT_POSITION_DISCONNECTED,DOCUMENT_POSITION_PRECEDING,DOCUMENT_POSITION_FOLLOWING,DOCUMENT_POSITION_CONTAINS,DOCUMENT_POSITION_CONTAINED_BY,DOCUMENT_POSITION_IMPLEMENTATION_SPECIFIC
+return new OffscreenCanvas(1,1).getContext('bad')	=> TypeError: Argument 1 ('contextType') to OffscreenCanvas.getContext must be one of: "2d", "webgl", "webgl2", "bitmaprenderer", "webgpu"
+var m=document.createElement('meter'); m.value = NaN; return m.value	=> TypeError: The provided value is non-finite
+var m=document.createElement('meter'); m.value = Infinity; return m.value	=> TypeError: The provided value is non-finite
+var a=document.body.animate([],1); a.playbackRate = NaN; return a.playbackRate	=> TypeError: The provided value is non-finite
+return document.createElement('canvas').getContext('2d').getImageData(NaN,0,1,1)	=> TypeError: Value NaN is outside the range [-2147483648, 2147483647]
+return Object.getOwnPropertyDescriptor(Node.prototype,'textContent').set.call(document.body)	=> OK undefined
+return document.body.textContent	=> OK 
+document.body.style = 1; return document.body.style.cssText	=> OK 
+var d = Object.getOwnPropertyDescriptor(HTMLElement.prototype,'style').set; return d.call({}, 'x')	=> TypeError: The HTMLElement.style setter can only be used on instances of HTMLElement
+return Object.getOwnPropertyDescriptor(Window.prototype, 'self') + ' ' + JSON.stringify(Object.getOwnPropertyDescriptor(window, 'self'))	=> OK undefined {"enumerable":true,"configurable":true}
+self = 5; return self	=> OK 5
+return Object.getOwnPropertyDescriptor(window,'self').set.call({}, 1)	=> TypeError: undefined is not an object (evaluating 'Object.getOwnPropertyDescriptor(window,'self').set.call')
+return new XMLSerializer().serializeToString(1)	=> TypeError: Argument 1 ('node') to XMLSerializer.serializeToString must be an instance of Node
+return document.createTextNode(null).data + '|' + document.createTextNode(undefined).data	=> OK null|undefined
+return new URLSearchParams({a:'\uD800'}).toString()	=> OK a=%EF%BF%BD
+return typeof Node.prototype.ELEMENT_NODE + JSON.stringify(Object.getOwnPropertyDescriptor(Node.prototype,'ELEMENT_NODE'))	=> OK number{"value":1,"writable":false,"enumerable":true,"configurable":false}
+return JSON.stringify(Object.getOwnPropertyDescriptor(Node,'prototype')) + JSON.stringify(Object.getOwnPropertyDescriptor(Node.prototype,'constructor'))	=> TypeError: The Node.nodeType getter can only be used on instances of Node
+return JSON.stringify(Object.getOwnPropertyDescriptor(Node.prototype,Symbol.toStringTag))	=> OK {"value":"Node","writable":false,"enumerable":false,"configurable":true}
+return JSON.stringify(Object.getOwnPropertyDescriptor(NodeList.prototype,Symbol.iterator))	=> OK {"writable":true,"enumerable":false,"configurable":true}
+return Object.getPrototypeOf(HTMLElement) === Element	=> OK true
+return document.querySelectorAll.call(document, 1).length	=> SyntaxError: '1' is not a valid selector.
+return new Headers().entries.length + ' ' + new Headers().forEach.length + ' ' + Headers.prototype.entries.name	=> OK 0 1 entries
+return Object.getOwnPropertyNames(Object.getPrototypeOf(new Headers().entries())) + ' ' + Object.getPrototypeOf(Object.getPrototypeOf(new Headers().entries())) === Object.getPrototypeOf(Object.getPrototypeOf([][Symbol.iterator]()))	=> OK false
+return Object.getPrototypeOf(new Headers().entries()).next.call({})	=> TypeError: Cannot call next() on a non-Iterator object
+return Reflect.ownKeys(FontFaceSet.prototype).map(String).join()	=> OK constructor,size,onloading,onloadingdone,onloadingerror,ready,status,has,add,delete,clear,load,check,entries,keys,values,forEach,Symbol(Symbol.iterator),Symbol(Symbol.toStringTag)
+return JSON.stringify(Object.getOwnPropertyDescriptor(FontFaceSet.prototype,'size'))	=> OK {"enumerable":true,"configurable":true}
+return new (window.AudioContext||window.webkitAudioContext)().createBiquadFilter().frequency.setValueAtTime(NaN, 0)	=> TypeError: The provided value is non-finite
+return document.createElement('div').setAttribute()	=> TypeError: Not enough arguments
+return document.createElement('div').setAttribute('a')	=> TypeError: Not enough arguments
+return URL.createObjectURL()	=> TypeError: Not enough arguments
+return URL.createObjectURL.call(1, new Blob())	=> OK blob:https://example.com/82a866f8-cb2c-4846-8bf5-beb454559d61
+return document.body.insertAdjacentElement('bad', document.createElement('i'))	=> SyntaxError: The string did not match the expected pattern.
+return new CustomEvent('x', {detail: 1}).initCustomEvent()	=> TypeError: Not enough arguments
+return new KeyboardEvent('x', {keyCode: -1}).keyCode	=> OK 4294967295
+return new KeyboardEvent('x', {keyCode: 1e10}).keyCode	=> OK 1410065408
+return new KeyboardEvent('x', {keyCode: NaN}).keyCode	=> OK 0
+return Object.getOwnPropertyDescriptor(Document.prototype,'URL').get.call(Document.prototype)	=> TypeError: The Document.URL getter can only be used on instances of Document
+return Node.prototype.nodeType	=> TypeError: The Node.nodeType getter can only be used on instances of Node
+return queueMicrotask(1)	=> TypeError: Argument 1 ('callback') to Window.queueMicrotask must be a function
+return queueMicrotask()	=> TypeError: Not enough arguments
+return queueMicrotask.length + ':' + queueMicrotask.name + ':' + JSON.stringify(Object.getOwnPropertyDescriptor(globalThis,'queueMicrotask'))	=> OK 1:queueMicrotask:{"writable":true,"enumerable":true,"configurable":true}
+return /*brg*/ Reflect.ownKeys(DOMException.prototype).map(String).join()	=> OK constructor,code,name,message,INDEX_SIZE_ERR,DOMSTRING_SIZE_ERR,HIERARCHY_REQUEST_ERR,WRONG_DOCUMENT_ERR,INVALID_CHARACTER_ERR,NO_DATA_ALLOWED_ERR,NO_MODIFICATION_ALLOWED_ERR,NOT_FOUND_ERR,NOT_SUPPORTED_ERR,INUSE_ATTRIBUTE_ERR,INVALID_STATE_ERR,SYNTAX_ERR,INVALID_MODIFICATION_ERR,NAMESPACE_ERR,INVALID_ACCESS_ERR,VALIDATION_ERR,TYPE_MISMATCH_ERR,SECURITY_ERR,NETWORK_ERR,ABORT_ERR,URL_MISMATCH_ERR,QUOTA_EXCEEDED_ERR,TIMEOUT_ERR,INVALID_NODE_TYPE_ERR,DATA_CLONE_ERR,Symbol(Symbol.toStringTag)
+return /*brg*/ Reflect.ownKeys(DOMException).map(String).join()	=> OK length,name,prototype,INDEX_SIZE_ERR,DOMSTRING_SIZE_ERR,HIERARCHY_REQUEST_ERR,WRONG_DOCUMENT_ERR,INVALID_CHARACTER_ERR,NO_DATA_ALLOWED_ERR,NO_MODIFICATION_ALLOWED_ERR,NOT_FOUND_ERR,NOT_SUPPORTED_ERR,INUSE_ATTRIBUTE_ERR,INVALID_STATE_ERR,SYNTAX_ERR,INVALID_MODIFICATION_ERR,NAMESPACE_ERR,INVALID_ACCESS_ERR,VALIDATION_ERR,TYPE_MISMATCH_ERR,SECURITY_ERR,NETWORK_ERR,ABORT_ERR,URL_MISMATCH_ERR,QUOTA_EXCEEDED_ERR,TIMEOUT_ERR,INVALID_NODE_TYPE_ERR,DATA_CLONE_ERR
+return /*brg*/ Object.getPrototypeOf(DOMException.prototype) === Error.prototype	=> OK true
+return /*brg*/ Object.getPrototypeOf(DOMException) === Function.prototype	=> OK true
+return /*brg*/ DOMException.length + ' ' + DOMException.name	=> OK 0 DOMException
+return /*brg*/ JSON.stringify(Object.getOwnPropertyDescriptor(DOMException, 'prototype'))	=> TypeError: The DOMException.code getter can only be used on instances of DOMException
+return /*brg*/ JSON.stringify(Object.getOwnPropertyDescriptor(DOMException.prototype, 'constructor')).replace(/"value":[^,]*,/, '')	=> OK {"writable":true,"enumerable":false,"configurable":true}
+return /*brg*/ JSON.stringify(Object.getOwnPropertyDescriptor(DOMException.prototype, 'NOT_FOUND_ERR'))	=> OK {"value":8,"writable":false,"enumerable":true,"configurable":false}
+return /*brg*/ JSON.stringify(Object.getOwnPropertyDescriptor(DOMException, 'DATA_CLONE_ERR'))	=> OK {"value":25,"writable":false,"enumerable":true,"configurable":false}
+return /*brg*/ Object.getOwnPropertyDescriptor(DOMException.prototype, 'code').get.name	=> OK get code
+return /*brg*/ Object.keys(Object.getOwnPropertyDescriptor(DOMException.prototype, 'message')).join()	=> OK get,set,enumerable,configurable
+return /*brg*/ Object.getOwnPropertyDescriptor(DOMException.prototype, Symbol.toStringTag).value	=> OK DOMException
+return /*brg*/ Object.prototype.toString.call(new DOMException('m','SyntaxError'))	=> OK [object DOMException]
+return /*brg*/ Object.prototype.toString.call(DOMException.prototype)	=> OK [object DOMException]
+return /*brg*/ typeof new DOMException('m').stack	=> OK undefined
+return /*brg*/ 'stack' in new DOMException('m')	=> OK false
+return /*brg*/ Reflect.ownKeys(new DOMException('m')).length	=> OK 0
+return /*brg*/ [new DOMException().name, new DOMException().message, new DOMException().code].join('|')	=> OK Error||0
+return /*brg*/ String(new DOMException('hi', 'NotFoundError'))	=> OK NotFoundError: hi
+return /*brg*/ new DOMException('hi', 'NotFoundError').code	=> OK 8
+return /*brg*/ new DOMException('x', 'EncodingError').code	=> OK 0
+return /*brg*/ new DOMException('x', 'ValidationError').code	=> OK 0
+return /*brg*/ new DOMException('x', 'Nope').code	=> OK 0
+return /*brg*/ ['IndexSizeError','HierarchyRequestError','WrongDocumentError','InvalidCharacterError','NoModificationAllowedError','NotFoundError','NotSupportedError','InUseAttributeError','InvalidStateError','SyntaxError','InvalidModificationError','NamespaceError','InvalidAccessError','TypeMismatchError','SecurityError','NetworkError','AbortError','URLMismatchError','QuotaExceededError','TimeoutError','InvalidNodeTypeError','DataCloneError','EncodingError','NotReadableError','UnknownError','ConstraintError','DataError','TransactionInactiveError','ReadOnlyError','VersionError','OperationError','NotAllowedError'].map(n => new DOMException('', n).code).join()	=> OK 1,3,4,5,7,8,9,10,11,12,13,14,15,17,18,19,20,21,22,23,24,25,0,0,0,0,0,0,0,0,0,0
+return /*brg*/ [new DOMException(undefined, undefined).name, new DOMException(null, null).name, new DOMException(null, null).message].join('|')	=> OK Error|null|null
+return /*brg*/ DOMException('x')	=> TypeError: Constructor requires 'new' operator
+return /*brg*/ DOMException.call({})	=> TypeError: Constructor requires 'new' operator
+return /*brg*/ Object.getOwnPropertyDescriptor(DOMException.prototype, 'code').get.call({})	=> TypeError: The DOMException.code getter can only be used on instances of DOMException
+return /*brg*/ Object.getOwnPropertyDescriptor(DOMException.prototype, 'name').get.call(DOMException.prototype)	=> TypeError: The DOMException.name getter can only be used on instances of DOMException
+return /*brg*/ Object.getOwnPropertyDescriptor(DOMException.prototype, 'message').get.call(1)	=> TypeError: The DOMException.message getter can only be used on instances of DOMException
+return /*brg*/ new DOMException(Symbol())	=> TypeError: Cannot convert a symbol to a string
+return /*brg*/ new DOMException('', Symbol())	=> TypeError: Cannot convert a symbol to a string
+return /*brg*/ new DOMException('m') instanceof Error	=> OK true
+return /*brg*/ Error.isError(new DOMException('m'))	=> OK false
+return /*brg*/ (class X extends DOMException {}).prototype instanceof DOMException && new (class X extends DOMException {})('a','AbortError').code	=> OK 20
+return /*brg*/ Object.getPrototypeOf(Reflect.construct(DOMException, ['a'], Array)) === Array.prototype	=> OK true
+return /*brg*/ Function.prototype.toString.call(DOMException)	=> OK function DOMException() {
+    [native code]
+}
+return /*brg*/ JSON.stringify(new DOMException('a', 'AbortError'))	=> OK {}
+return /*brg*/ Reflect.ownKeys(console).map(String).join()	=> OK debug,error,log,info,warn,clear,dir,dirxml,table,trace,assert,count,countReset,profile,profileEnd,time,timeLog,timeEnd,timeStamp,takeHeapSnapshot,group,groupCollapsed,groupEnd,record,recordEnd,screenshot,Symbol(Symbol.toStringTag)
+return /*brg*/ Object.prototype.toString.call(console) + ' ' + (Object.getPrototypeOf(console) === Object.prototype) + ' ' + (Object.getPrototypeOf(Object.getPrototypeOf(console)) === Object.prototype) + ' ' + Reflect.ownKeys(Object.getPrototypeOf(console)).length	=> OK [object console] false true 0
+return /*brg*/ JSON.stringify(Object.getOwnPropertyDescriptor(console, Symbol.toStringTag))	=> OK {"value":"console","writable":false,"enumerable":false,"configurable":true}
+return /*brg*/ JSON.stringify(Object.getOwnPropertyDescriptor(console, 'log')).replace(/"value":[^,]*,/, '')	=> OK {"writable":true,"enumerable":true,"configurable":true}
+return /*brg*/ [console.log.length, console.log.name, 'prototype' in console.log, console.assert.length, console.count.name].join()	=> OK 0,log,false,0,count
+return /*brg*/ new console.log()	=> TypeError: function is not a constructor (evaluating 'new console.log()')
+return /*brg*/ [console.log('x'), console.count('brg'), console.group(), console.groupEnd(), console.time('t'), console.timeEnd('t')].map(String).join()	=> OK undefined,undefined,undefined,undefined,undefined,undefined
+return /*brg*/ console.count(Symbol())	=> TypeError: Cannot convert a symbol to a string
+return /*brg*/ console.time(Symbol())	=> TypeError: Cannot convert a symbol to a string
+return /*brg*/ console.countReset(Symbol())	=> TypeError: Cannot convert a symbol to a string
+return /*brg*/ console.timeLog(Symbol())	=> TypeError: Cannot convert a symbol to a string
+return /*brg*/ String(console.group(Symbol())) + String(console.groupEnd())	=> OK undefinedundefined
+return /*brg*/ String(console.log('%d', Symbol()))	=> OK undefined
+return /*brg*/ (() => { let n = 0; console.log({ toString() { n++; return 'x' } }, { get a() { n++; return 1 } }); return n })()	=> OK 1
+return /*brg*/ Object.isExtensible(console) + ' ' + Object.isFrozen(console)	=> OK true false

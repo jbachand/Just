@@ -1,0 +1,38 @@
+'a,b,,c'.split(',').length	4
+J('a1b22c'.split(/\d+/))	a,b,c
+'abc'.replace(/b/, '[$&$`$\']')	a[bac]c
+'x-y'.replace('-', '$$')	x$y
+'John Smith'.replace(/(?<f>\w+)\s(?<l>\w+)/, '$<l>, $<f>')	Smith, John
+[...'a\ud83d\ude00b'].length	3
+J('test1test2'.match(/t(e)(st(\d?))/g))	test1,test2
+'abc'.search(/c/)	2
+'aXbXc'.replaceAll('X', '-')	a-b-c
+'a,b'.split(/(,)/).length	3
+''.split(/x/).length	1
+J('abc'.split(''))	a,b,c
+'aaaa'.replace(/a/g, '$`')	aaaaaa
+J('ab'.split('', 1))	a
+'abc'.match(/z/)	null
+Object.prototype.toString.call(''[Symbol.iterator]())	[object String Iterator]
+Object.prototype.toString.call('a'.matchAll(/a/g))	[object RegExp String Iterator]
+var r=/a/y; r.lastIndex=1; RegExp.prototype[Symbol.replace].call(r,'aaaa','X')+'|'+r.lastIndex	aXaa|2
+'\ud83d\ude00'.replace(/(?:)/gu, '-')	-😀-
+'xaxa'.matchAll(/a/g).next().value.index	1
+/(?<x>a)|(?<x>b)/.exec('b').groups.x	b
+'abc'.replace(/(?<x>a)|(?<x>b)/g, '[$<x>]')	[a][b]c
+J('ab'.match(/(?<x>a)|(?<x>b)/d).indices.groups.x)	0,1
+/(?:(?<x>a)|(?<x>b))\k<x>/.test('bb') + '|' + /(?:(?<x>a)|(?<x>b))\k<x>/.test('ba')	true|false
+/((?<x>a)|b)|(?<x>c)/.exec('c').groups.x	c
+new RegExp('(?<x>a)(?<x>b)')	THROW SyntaxError: Invalid regular expression: duplicate group specifier name
+new RegExp('(?<x>a)|(?:(?<x>b)(?<x>c))')	THROW SyntaxError: Invalid regular expression: duplicate group specifier name
+new RegExp('((?<x>a)|b)(?<x>c)')	THROW SyntaxError: Invalid regular expression: duplicate group specifier name
+/(?<=(?:(?<x>a)|(?<x>b))\k<x>)c/.test('bbc')	true
+Object.keys(/(?<y>.)(?:(?<x>a)|(?<x>b))/.exec('zb').groups).join()	y,x
+/[\ud83d\ude00]/u.exec('\ud83d\ude00')[0].length	2
+/^[\ud83d\ude00]$/u.test('\ud83d')	false
+/[\ud83d\ude00-\ud83d\ude02]/u.test('\ud83d\ude01')	true
+/[\ud83d]/u.test('\ud83d\ude00')	false
+/[\ud83d\ude00]/.exec('\ude00')[0].length	1
+RegExp.prototype[Symbol.replace].call({exec(){return 1},flags:''},'a','b')	THROW TypeError: The result of RegExp exec must be null or an object
+RegExp.prototype[Symbol.search].call({exec(){return 1},lastIndex:0},'a')	THROW TypeError: The result of RegExp exec must be null or an object
+RegExp.prototype[Symbol.match].call({exec(){return 1},flags:''},'a')	THROW TypeError: The result of a RegExp exec must be null or an object

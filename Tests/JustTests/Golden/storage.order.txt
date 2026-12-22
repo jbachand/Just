@@ -1,0 +1,6 @@
+# BRG-12b: WebKit Storage key order (WTF HashMap bucket order), one 'needle<TAB>expected' per line; replayed by StorageTests.testOrderGoldens on Net/WebStorageOrder.swift.
+'k18','k19','k20'].forEach	k2,k13,k9,k10,k16,k5,k20,k15,k11,k18,k19,k8,k4,k1,k6,k14,k7,k17,k12,k3
+['k3','k5','k7','k9'	k10,k16,k20,k18,k8,k14,k12
+['k3','zz','k100','k7']	k10,k16,k20,k18,k7,zz,k8,k14,k100,k12,k3
+a-very-long-key-name	a-v65,a-v65,b,xxx100,zzz48,中中中60,,yyy49,中文,été,😀
+for (var i = 0; i < 200; i++)	key14,key43,key181,key119,key91,key46,key49,key34,key167,key124,key8,key137,key172,key107,key55,key131,key196,key128,key176,key22,key170,key95,key127,key25,key7,key35,key161,key152,key178,key40,key149,key136,key53,key41,key122,key10,key19,key73,key155,key134,key146,key76,key175,key182,key1,key112,key86,key100,key67,key64,key130,key157,key2,key59,key74,key164,key13,key50,key88,key62,key47,key106,key125,key121,key5,key190,key197,key56,key71,key52,key188,key191,key83,key143,key139,key26,key65,key104,key85,key187,key80,key160,key61,key103,key109,key23,key92,key113,key11,key97,key89,key140,key77,key94,key199,key28,key16,key70,key148,key82,key173,key38,key145,key133,key79,key169,key185,key115,key118,key154,key184,key17,key151,key32,key163,key193,key29,key158,key58,key37,key44,key179,key116,key142,key31,key101,key4,key194,key98,key110,key68,key166,key20

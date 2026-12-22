@@ -1,0 +1,19 @@
+nf {"k":"nf","loc":"en-IN","o":{"compactDisplay":"long","notation":"compact"},"v":999999}
+   want: 10 lakh
+   got:  1 million
+nf {"k":"nf","loc":"ru-RU","o":{"compactDisplay":"long","notation":"compact"},"v":999999}
+   want: 1 миллион
+   got:  1 млн
+nf {"k":"nf","loc":"fr-FR","o":{"style":"unit","unit":"day","unitDisplay":"long"},"v":1e+21}
+   want: 1 000 000 000 000 000 000 000 jour
+   got:  1 000 000 000 000 000 000 000 jours
+nf {"k":"nf","loc":"pt-BR","o":{"style":"unit","unit":"day","unitDisplay":"long"},"v":1e+21}
+   want: 1.000.000.000.000.000.000.000 dia
+   got:  1.000.000.000.000.000.000.000 dias
+nfp {"k":"nfp","loc":"de-DE","o":{"compactDisplay":"long","notation":"compact"},"v":-1234.5}
+   want: minusSign:-|integer:1|decimal:,|fraction:2|literal: |compact:Tausend
+   got:  minusSign:-|integer:1235
+col {"a":"n","b":"ñ","k":"col","loc":"sv","o":{"sensitivity":"case"}}
+   want: 0
+   got:  -1
+cases 3675 mismatches 6

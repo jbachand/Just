@@ -1,0 +1,311 @@
+|"function"
+|0
+|"Iterator"
+|true
+|["length","name","prototype","from","concat"]
+|THROW TypeError: calling Iterator constructor without new is invalid
+|THROW TypeError: Iterator cannot be constructed directly
+|THROW TypeError: calling Iterator constructor without new is invalid
+|THROW TypeError: Iterator cannot be constructed directly
+|[true,true,"[object Iterator]"]
+|[1,"undefined","function"]
+|true
+|true
+|true
+get prototype|true
+|true
+|true
+|false
+|true
+|"Iterator"
+|"[object Iterator]"
+|5
+|true
+|"undefined"
+|"function"
+|["function","function","get constructor","set constructor",0,1,false,true]
+|["get ","set ",0,1,false,true]
+|true
+|"Iterator"
+|{value:5,writable:true,enumerable:true,configurable:true}
+|["X",true,true,true,"[object X]"]
+|{value:1,writable:false,enumerable:false,configurable:true}
+|THROW TypeError: Attempted to assign to readonly property.
+|{value:5,writable:true,enumerable:false,configurable:true}
+|THROW TypeError: Attempted to assign to readonly property.
+|THROW TypeError: Attempted to assign to readonly property.
+own set 3|1
+|{value:3,writable:true,enumerable:true,configurable:true}
+|undefined
+|THROW TypeError: SetterThatIgnoresPrototypeProperties expected |this| to be an object.
+|THROW TypeError: SetterThatIgnoresPrototypeProperties expected |this| to be an object.
+|THROW TypeError: SetterThatIgnoresPrototypeProperties was called on a home object.
+|THROW TypeError: Attempting to define property on object that is not extensible.
+|THROW TypeError: Attempting to define property on object that is not extensible.
+gopd constructor,define constructor 9truetruetrue|9
+gopd constructor,set constructor 9,gopd constructor,define constructor|9
+gopd Symbol(Symbol.toStringTag)|"[object Y]"
+|["constructor","toArray","forEach","some","every","find","reduce","map","filter","take","drop","flatMap"]
+|1
+|THROW TypeError: GetIteratorFlattenable expects its first argument to be an object or a string
+|THROW TypeError: GetIteratorFlattenable expects its first argument to be an object or a string
+|THROW TypeError: GetIteratorFlattenable expects its first argument to be an object or a string
+|THROW TypeError: GetIteratorFlattenable expects its first argument to be an object or a string
+|THROW TypeError: 1 is not a function
+|{done:true}
+|THROW TypeError: Iterator is not an object
+|THROW TypeError: Iterator is not an object
+|["[object String Iterator]",""a"",""b"","Dundefined"]
+|["[object String Iterator]",""x";"y"|D"]
+|true
+|true
+|true
+get next|["[object Iterator]",true]
+get next,|,next,done,value,next,done,value,next,done,value|["0","1","Dundefined"]
+open,get next,|,next,done,value,next,done,value,next,done|"0;1|D"
+get next,|,get return,return(0)|{}
+get next,|,get return|{value:undefined,done:true}
+get next,|,get return,return(0)|1
+get next,|,get return|THROW TypeError: 1 is not a function
+get next,|,get return,return(0)|THROW Error: ret
+get next,get return,return(0),|,next,done,value,get return,return(0)|["0",{}]
+get next,get return,return(0)|{}
+args 0,args 0|[1,2]
+|true
+|true
+|THROW TypeError: 1 is not a function
+|THROW TypeError: undefined is not a function
+|1
+|[["next","return"],0,0,"next","return","Iterator"]
+|THROW TypeError: %WrapForValidIteratorPrototype%.next requires that |this| be a WrapForValidIteratorPrototype object
+|THROW TypeError: %WrapForValidIteratorPrototype%.next requires that |this| be a WrapForValidIteratorPrototype object
+|THROW TypeError: %WrapForValidIteratorPrototype%.next requires that |this| be a WrapForValidIteratorPrototype object
+|THROW TypeError: %WrapForValidIteratorPrototype%.next requires that |this| be a WrapForValidIteratorPrototype object
+|THROW TypeError: |this| should be an iterator helper
+|THROW TypeError: |this| should be an iterator helper
+get next,||1
+|[["next","return"],0,0,"Iterator Helper",true]
+|1
+|THROW TypeError: Iterator.prototype.map requires that |this| be an Object.
+|THROW TypeError: Iterator.prototype.map requires that |this| be an Object.
+get return,return(0)|THROW TypeError: Iterator.prototype.map callback must be a function.
+get return,return(0)|THROW TypeError: Iterator.prototype.map callback must be a function.
+get return,return(0)|THROW TypeError: Iterator.prototype.map callback must be a function.
+get return|THROW TypeError: Iterator.prototype.map callback must be a function.
+get next,|,next,done,value,f(0,0),next,done,value,f(1,1),next,done|["0","10","Dundefined","Dundefined"]
+get next,|,get return,return(0)|{value:undefined,done:true}
+get next,next,done,value,f(0,0),|,get return,return(0)|[{value:undefined,done:true},"Dundefined",{value:undefined,done:true}]
+get next,next,done,value,f(0,0),|,get return,return(0)|{value:undefined,done:true}
+get next,next,done,value,f(0,0),|,get return,return(0),ret|"Dundefined"
+get next,next,done,value,f(0,0),|,get return,return(0)|THROW TypeError: Iterator result interface is not an object.
+get next,next,done,value,f(0,0),|,get return|THROW TypeError: 1 is not a function
+get next,next,done,value,f(0,0),|,get return|{value:undefined,done:true}
+get next,|,get return,return(0)|THROW Error: ret
+get next,|,next,done,value,get return,return(0),cb|"Dundefined"
+get next,|,next,done,value,get return,return(0)|THROW Error: cb
+get next,|,next,done,value,f(0,0),next,next1|"Dundefined"
+get next,next,done,value,get return,return(0)|THROW TypeError: Generator is executing
+get next,next,done,value,get return,return(0)|THROW TypeError: Generator is executing
+get next,next,done,value,Generator is executing,next,done,value,Generator is executing|["0","1"]
+ret|THROW TypeError: Generator is executing
+ret,Generator is executing|{value:undefined,done:true}
+ret|[{value:undefined,done:true},{value:undefined,done:true}]
+get next,next,done,value,this false,next,done,value,this false,next,done|"2;2|D"
+get next,next,done,value,this true,next,done,value,this true,next,done|"2;2|D"
+|["[object Iterator Helper]",true,"function",true]
+|[["value","done"],1,false]
+|[["value","done"],undefined,true]
+|[["value","done"],undefined,true]
+|false
+args 0|1
+|THROW TypeError: 1 is not a function
+|THROW TypeError: undefined is not a function
+|THROW TypeError: Object is not a function
+|THROW TypeError: Iterator result interface is not an object.
+|THROW TypeError: Iterator result interface is not an object.
+Iterator result interface is not an object.|"Dundefined"
+|1
+|THROW TypeError: Iterator.prototype.filter requires that |this| be an Object.
+get return,return(0)|THROW TypeError: Iterator.prototype.filter callback must be a function.
+get next,|,next,done,value,p(0,0),next,done,value,p(1,1),next,done,value,p(2,2),next,done,value,p(3,3),next,done,value,p(4,4),next,done|"1;3|D"
+get next,|,next,done,value,p(0,0),next,done,value,p(1,1),next,done,value,p(2,2),next,done,value,p(3,3),get return,return(0)|["3",{value:undefined,done:true}]
+get next,|,next,done,value,get return,return(0)|THROW Error: cb
+get next,next,done,value,next,done,value,next,done,value,next,done|"0;1;2|D"
+get next,|,get return,return(0)|{value:undefined,done:true}
+get next,next,done,value,get return,return(0)|THROW TypeError: Generator is executing
+|1
+|THROW TypeError: Iterator.prototype.take requires that |this| be an Object.
+get return,return(0)|THROW RangeError: Iterator.prototype.take argument must not be NaN.
+get return,return(0)|THROW RangeError: Iterator.prototype.take argument must not be NaN.
+get return,return(0)|THROW RangeError: Iterator.prototype.take argument must be non-negative.
+get return,return(0)|THROW RangeError: Iterator.prototype.take argument must be non-negative.
+get return,return(0)|THROW TypeError: Cannot convert a symbol to a number
+get return,return(0)|THROW TypeError: Conversion from 'BigInt' to 'number' is not allowed.
+valueOf,get return,return(0)|THROW Error: vo
+get return,return(0)|THROW RangeError: Iterator.prototype.take argument must not be NaN.
+get return,return(0)|THROW RangeError: Iterator.prototype.take argument must be non-negative.
+valueOf,get next,|,next,done,value,next,done,value,get return,return(0)|"0;1|D"
+get next,|,next,done,value,next,done,value,get return,return(0)|["0","1","Dundefined","Dundefined"]
+get next,|,get return,return(0)|["Dundefined","Dundefined"]
+get next,|,get return,return(0),ret|"Dundefined"
+get next,|,get return,return(0)|THROW TypeError: Iterator result interface is not an object.
+get next,|,next,done,value,next,done,value,next,done|"0;1|D"
+get next,|,next,done,value,next,done,value,next,done,value,next,done|"0;1;2|D"
+get next,next,done,value,get return,return(0)|"0|D"
+get next,|,get return,return(0)|"|D"
+get next,next,done,value,next,done,value,get return,return(0)|"0;1|D"
+get next,|,get return,return(0)|"|D"
+get next,next,done,value,get return,return(0)|"0|D"
+get next,next,done,value,|,get return,return(0)|{value:undefined,done:true}
+get next,next,done,value,|,get return,return(0)|["Dundefined",{value:undefined,done:true}]
+|1
+|THROW TypeError: Iterator.prototype.drop requires that |this| be an Object.
+get return,return(0)|THROW RangeError: Iterator.prototype.drop argument must not be NaN.
+get return,return(0)|THROW RangeError: Iterator.prototype.drop argument must not be NaN.
+get return,return(0)|THROW RangeError: Iterator.prototype.drop argument must be non-negative.
+get next|{}
+get next,|,next,done,next,done,next,done,value,next,done,value,next,done,value,next,done|"2;3;4|D"
+get next,|,next,done,next,done,next,done|["Dundefined","Dundefined"]
+get next,|,next,done,value,next,done,value,next,done,value,next,done|"0;1;2|D"
+get next,|,next,done,next,done,next,done,next,done|"|D"
+get next,|,get return,return(0)|{value:undefined,done:true}
+get next,|,next|THROW Error: next0
+get next,next,done,next,done,value,|,get return,return(0)|[{value:undefined,done:true},"Dundefined"]
+get next,next,done,next,done,value,next,done,value,next,done|"1;2|D"
+|1
+|THROW TypeError: Iterator.prototype.flatMap requires that |this| be an Object.
+get return,return(0)|THROW TypeError: Iterator.prototype.flatMap callback must be a function.
+get next,|,next,done,value,f(0,0),next,done,value,f(1,1),next,done|"0;10;1;11|D"
+get next,|,next,done,value,f(0,0),get next,next,done,value,next,done,next,done,value,f(1,1),get next,next,done,value,next,done,value,next,done,next,done|"0;0;1|D"
+get next,|,next,done,value,f(0,0),open,get next,next,done,value,next,done,value,next,done,next,done,value,f(1,1),open,get next,next,done,value,next,done,value,next,done,next,done|"0;1;0;1|D"
+get next,|,next,done,value,get return,return(1)|THROW TypeError: GetIteratorFlattenable expects its first argument to be an object
+get next,next,done,value,next,done,value,next,done|""a";"b";"a";"b"|D"
+get next,|,next,done,value,get return,return(1)|THROW TypeError: GetIteratorFlattenable expects its first argument to be an object
+get next,next,done,value,get return,return(1)|THROW TypeError: GetIteratorFlattenable expects its first argument to be an object
+get next,|,next,done,value,get return,return(1)|THROW TypeError: 1 is not a function
+get next,|,next,done,value,get return,return(1)|THROW TypeError: Iterator is not an object
+get next,|,next,done,value,inner next,next,done,value,inner next,next,done|"|D"
+get next,|,next,done,value,plain next,next,done,value,plain next,next,done|"|D"
+get next,|,next,done,value,get return,return(1)|THROW Error: cb
+get next,|,next,done,value,get next,next,done,value,next,get return,return(1),next1|"Dundefined"
+get next,next,done,value,get next,next,done,value,|,get return,return(0),get return,return(1)|{value:undefined,done:true}
+get next,next,done,value,get next,next,done,value,|,get return,return(0),get return,return(1)|THROW Error: ret
+get next,next,done,value,get next,next,done,value,|,get return,return(0),get return,return(1)|THROW Error: ret
+get next,next,done,value,get next,next,done,value,|,get return,return(0),get return,return(1)|THROW TypeError: Iterator result interface is not an object.
+get next,next,done,value,get next,next,done,value,next,done,next,done,value,get next,next,done,value,|,get return,return(0),get return,return(1)|{value:undefined,done:true}
+get next,|,get return,return(0)|{value:undefined,done:true}
+get next,next,done,value,get return,return(1)|THROW TypeError: Generator is executing
+get next,next,done,value|false
+get next,next,done,value,i0,next,done,value,i1,next,done|"0;1|D"
+ret 1 undefined,cb,ret 1 undefined,ret 1 undefined,TypeError|1
+|1
+|THROW TypeError: Iterator.prototype.reduce requires that |this| be an Object.
+get return,return(0)|THROW TypeError: Iterator.prototype.reduce reducer argument must be a function.
+get return,return(0)|THROW TypeError: Iterator.prototype.reduce reducer argument must be a function.
+get next,next,done|THROW TypeError: Iterator.prototype.reduce requires an initial value or an iterator that is not done.
+get next,next,done,value,next,done,value,r(0,1,1),next,done,value,r(1,2,2),next,done|3
+get next,next,done,value,r(10,0,0),next,done,value,r(10,1,1),next,done,value,r(11,2,2),next,done|13
+get next,next,done,value,next,done,value,next,done|"undefined01"
+get next,next,done|7
+get next,next,done,value,get return,return(0)|THROW Error: cb
+get next,next,done,value,next|THROW Error: next1
+5:6:1:3,11:7:2:3|18
+|THROW TypeError: 1 is not a function
+|THROW TypeError: undefined is not a function
+|0
+|THROW TypeError: Iterator.prototype.toArray requires that |this| be an Object.
+get next,next,done,value,next,done,value,next,done,value,next,done|[0,1,2]
+get next,next,done|[]
+get next,next,done,value,next,done,value,next|THROW Error: next2
+|THROW TypeError: Type error
+|THROW TypeError: Type error
+|THROW TypeError: Iterator result interface is not an object.
+|true
+|1
+|THROW TypeError: Iterator.prototype.forEach requires that |this| be an Object.
+get return,return(0)|THROW TypeError: Iterator.prototype.forEach requires the callback argument to be callable.
+get next,next,done,value,f(0,0),next,done,value,f(1,1),next,done,value,f(2,2),next,done|undefined
+get next,next,done,value,get return,return(0)|THROW Error: cb
+get next,next,done,value,next,done,value,next,done,value,next,done|undefined
+|THROW TypeError: Type error
+|THROW TypeError: Type error
+|1
+|THROW TypeError: Iterator.prototype.some requires that |this| be an Object.
+get return,return(0)|THROW TypeError: Iterator.prototype.some callback must be a function.
+get next,next,done,value,p(0,0),next,done,value,p(1,1),get return,return(0)|true
+get next,next,done,value,p(0,0),next,done,value,p(1,1),next,done,value,p(2,2),next,done|false
+get next,next,done,value,get return,return(0)|THROW Error: ret
+get next,next,done,value,get return,return(0)|THROW TypeError: Iterator result interface is not an object.
+get next,next,done,value,get return|true
+get next,next,done,value,get return,return(0)|THROW Error: cb
+|THROW TypeError: 1 is not a function
+|THROW TypeError: undefined is not a function
+|1
+|THROW TypeError: Iterator.prototype.every requires that |this| be an Object.
+get return,return(0)|THROW TypeError: Iterator.prototype.every callback must be a function.
+get next,next,done,value,p(0,0),next,done,value,p(1,1),get return,return(0)|false
+get next,next,done,value,p(0,0),next,done,value,p(1,1),next,done,value,p(2,2),next,done|true
+get next,next,done|true
+get next,next,done,value,get return,return(0)|THROW Error: cb
+|THROW TypeError: 1 is not a function
+|1
+|THROW TypeError: Iterator.prototype.find requires that |this| be an Object.
+get return,return(0)|THROW TypeError: Iterator.prototype.find callback must be a function.
+get next,next,done,value,p(0,0),next,done,value,p(1,1),next,done,value,p(2,2),get return,return(0)|2
+get next,next,done,value,p(0,0),next,done,value,p(1,1),next,done,value,p(2,2),next,done|undefined
+get next,next,done,value,get return,return(0)|THROW Error: ret
+get next,next,done,value,get return,return(0)|THROW Error: cb
+|THROW TypeError: 1 is not a function
+|0
+|THROW TypeError: Iterator.concat expects all arguments to be objects
+|THROW TypeError: Iterator.concat expects all arguments to be objects
+|THROW TypeError: Iterator.concat expects all arguments to be iterable
+|THROW TypeError: Iterator.concat expects all arguments to be iterable
+|THROW TypeError: Iterator.concat expects all arguments to be iterable
+|THROW TypeError: Iterator.concat expects all arguments to be objects
+|["Dundefined","[object Iterator Helper]",true]
+|,open,get next,next,done,value,next,done,value,next,done,open,get next,next,done,value,next,done|"0;1;0|D"
+|"1;2;3|D"
+get @@iterator,get @@iterator,|,open,get next,next,done,value,next,done,open,get next,next,done,value,next,done|"0;0|D"
+||{value:undefined,done:true}
+open,get next,next,done,value,|,get return,return(0)|[{value:undefined,done:true},"Dundefined"]
+open,get next,next,done,value,|,get return,return(0)|THROW Error: ret
+open,get next,next,done,value,|,get return,return(0)|{value:undefined,done:true}
+|,open,get next,next,next0|"Dundefined"
+||THROW TypeError: Iterator.concat expects all arguments to be iterable
+|THROW TypeError: 1 is not a function
+this false,get next,next,done|{value:undefined,done:true}
+|[false,["value","done"]]
+|THROW TypeError: Generator is executing
+|{value:1,done:false}
+|[21]
+|[2,-2,3,-3,4,-4]
+gen finally|["2",{value:undefined,done:true},"Dundefined"]
+|[1,3]
+|[2,4]
+|true
+|["aa","bb","cc"]
+|[3,6,9]
+|[2,3]
+get next,next,done,value,next,done,value,get return,return(0)|[0,1]
+get next,next,done,value,next,done,value,get return,return(0)|[0,1]
+|[1,"Dundefined"]
+|[5,10]
+|2
+|0
+|[1,true]
+|[1,false]
+|"[object Object]"
+|"mine"
+|THROW TypeError: undefined is not a function
+patched next|[]
+IP.return|{value:undefined,done:true}
+IP.return|true
+|"mine"
+|[1]
+|["function","[object Iterator]"]
+|true
+|true
+getPrototypeOf|true
+|["value","done"]
+|["value","done"]

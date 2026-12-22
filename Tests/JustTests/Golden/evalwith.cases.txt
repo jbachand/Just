@@ -1,0 +1,161 @@
+eval("1 + 2")
+eval()
+eval(5)
+var o = {}; eval(o) === o
+eval("var ev1 = 7"); ev1
+var G = this; eval("var ev2 = 7"); delete G.ev2
+var G = this; var gv3 = 1; delete G.gv3
+eval("function evf(){ return 3 }"); evf()
+(0, eval)("var ind1 = 4"); ind1
+(function(){ (0, eval)("var ind2 = 5"); return typeof ind2 })()
+(function(){ var x = 1; return (0, eval)("typeof x") })()
+(function(){ var x = 1; return eval("x") })()
+(function(){ var x = 1; eval("x = 2"); return x })()
+(function(){ eval("var y = 3"); return y })()
+(function(){ eval("var y = 3"); return typeof y })() + typeof y
+(function(){ var y = 1; eval("var y = 3"); return y })()
+(function(){ eval("var z = 1"); return delete z })()
+(function(){ eval("var z = 1"); delete z; return typeof z })()
+(function(){ var z = 1; return delete z })()
+(function(){ "use strict"; eval("var s = 1"); return typeof s })()
+(function(){ eval("'use strict'; var s = 1"); return typeof s })()
+(function(){ "use strict"; var x = 1; eval("x = 5"); return x })()
+(function(){ let x = 1; eval("x = 6"); return x })()
+(function(){ let x = 1; return eval("x") })()
+(function(){ const c = 1; eval("c = 2"); return c })()
+(function(){ const c = 1; try { eval("c = 2") } catch (e) { return e.name } })()
+(function(){ let x; eval("var x") })()
+(function(){ let x; { eval("var x") } })()
+(function(){ { let x; eval("var x = 1") } return x })()
+(function(){ let x = 1; { eval("let x = 2") } return x })()
+(function(){ eval("let q = 1"); return typeof q })()
+(function(){ return eval("let q = 1; q + 1") })()
+(function(){ return eval("const q = 2; q") })()
+(function(){ return eval("class K {}; typeof K") })()
+(function(a, b){ return eval("arguments.length") })(1, 2, 3)
+(function(a){ return eval("arguments[0]") })(9)
+(function(a){ eval("a = 4"); return a })(1)
+(function(a){ eval("arguments[0] = 4"); return a })(1)
+(function(){ var f = eval("(function(){ return 1 })"); return f() })()
+(function(){ var x = 1; var g = eval("(function(){ return x })"); x = 2; return g() })()
+(function(){ eval("var c1 = 10"); var g = function(){ return c1 }; return g() })()
+(function(){ eval("var c2 = 10; var g = function(){ return c2 }"); c2 = 11; return g() })()
+(function(){ var fs = []; for (var i = 0; i < 3; i++) eval("fs.push(function(){ return i })"); return fs.map(function(f){ return f() }).join() })()
+(function(){ var fs = []; for (let i = 0; i < 3; i++) eval("fs.push(function(){ return i })"); return fs.map(function(f){ return f() }).join() })()
+var G = this; (function(){ return eval("this") === G })()
+(function(){ "use strict"; return eval("this") })()
+(function(){ return eval("this").v }).call({ v: 8 })
+var obj = { m: function(){ return eval("this.k") }, k: 5 }; obj.m()
+(function(){ return () => eval("this.k") }).call({ k: 6 })()
+(function(){ return eval("new.target") === undefined })()
+new (function F(){ this.r = eval("new.target") === F })().r
+(function(){ var e = eval; return e("typeof this") })()
+(function(){ var x = 1; var e = eval; return e("typeof x") })()
+(function(){ var eval = function(s){ return "own " + s }; return eval("1") })()
+(function(){ return eval("eval('1 + 1')") })()
+(function(){ var x = 1; return eval("eval('x + 1')") })()
+(function(){ eval("eval('var nest = 3')"); return nest })()
+(function(){ return eval("var a = 1; a + 1") })()
+(function(){ return eval("if (true) { 5 } else { 6 }") })()
+(function(){ return eval("") })()
+(function(){ return eval("1;;") })()
+(function(){ try { eval("(") } catch (e) { return e.name } })()
+(function(){ try { eval("throw 7") } catch (e) { return e } })()
+(function(){ return eval("function inner(){ return 1 }") })()
+(function(){ eval("function inner(){ return 2 }"); return inner() })()
+(function(){ function inner(){ return 1 } eval("function inner(){ return 2 }"); return inner() })()
+(function(){ eval("{ function blk(){ return 3 } }"); return blk() })()
+(function(){ eval("var x = 1"); var x; return x })()
+(function(){ var r = []; eval("for (var k = 0; k < 3; k++) r.push(k)"); return r.join() + k })()
+(function(){ return typeof eval("(function(){ return arguments })")() })()
+(function(){ var x = "outer"; function g(){ eval("var x = 'inner'"); return x } return g() + x })()
+(function(){ var x = "outer"; function g(){ eval("var x = 'inner'"); return function(){ return x } } return g()() })()
+var w1 = { a: 1 }; with (w1) { a }
+var w2 = { a: 1 }; with (w2) { a = 2 } w2.a
+var w3 = { a: 1 }; var b = 0; with (w3) { b = a + 1 } b
+var w4 = {}; with (w4) { var vv = 3 } vv + "," + ("vv" in w4)
+var w5 = { vv5: 0 }; with (w5) { var vv5 = 3 } w5.vv5 + "," + typeof vv5
+var w6 = { f: function(){ return this === w6 } }; with (w6) { f() }
+var w7 = { g: function(){ "use strict"; return this } }; with (w7) { g() === w7 }
+function h8(){ "use strict"; return this } var w8 = {}; with (w8) { h8() === undefined }
+var G = this; function h9(){ return this } var w9 = {}; with (w9) { h9() === G }
+var w10 = { x: 1 }; with (w10) { typeof x }
+var w11 = {}; with (w11) { typeof notDefinedAnywhere }
+var w12 = { y: 1 }; with (w12) { delete y } "y" in w12
+var w13 = {}; with (w13) { notThere13 }
+with (null) {}
+with (undefined) {}
+var w14 = 5; with (w14) { toFixed(1) }
+var w15 = "abc"; with (w15) { length }
+var w16 = [1,2,3]; with (w16) { length + "," + typeof push }
+var w17 = { p: 1 }; w17[Symbol.unscopables] = { p: true }; var p = "outer"; with (w17) { p }
+var w18 = [1]; var keys = "outer"; with (w18) { keys }
+var w19 = [1]; var at = "outer"; with (w19) { typeof at }
+var w20 = { p: 1 }; w20[Symbol.unscopables] = { p: false }; var p = "outer"; with (w20) { p }
+var w21 = { p: 1 }; w21[Symbol.unscopables] = { p: true }; var p = 0; with (w21) { p = 5 } w21.p + "," + p
+var w22 = { x: 1 }; var fn22; with (w22) { fn22 = function(){ return x } } w22.x = 9; fn22()
+var w23 = { x: 1 }; var fn23; with (w23) { fn23 = () => x } delete w23.x; var x = "glob"; fn23()
+var w24 = { x: 1 }; var r24 = []; with (w24) { r24.push(x); delete w24.x; r24.push(typeof x) } r24.join()
+var w25 = { x: 1 }; with (w25) { x += 5; x++ } w25.x
+var w26 = { a: { b: 2 } }; with (w26) { with (a) { b } }
+var w27 = { v: 1 }, w28 = { v: 2 }; with (w27) { with (w28) { v } }
+(function(){ var loc = 1; var w = { other: 2 }; with (w) { loc = other } return loc })()
+(function(){ var w = { z: 1 }; with (w) { return function(){ return z } } })()()
+(function(){ var w = { z: 1 }, z = 0; with (w) { z = 9 } return z + "," + w.z })()
+var c29 = 0; var w29 = {}; Object.defineProperty(w29, "q", { get: function(){ c29++; return 1 } }); with (w29) { q } c29
+var w30 = new Proxy({}, { has: function(t, k){ return k === "pp" }, get: function(t, k){ return k === "pp" ? 42 : undefined } }); with (w30) { pp }
+var log31 = []; var w31 = new Proxy({ a: 1 }, { has: function(t, k){ log31.push(String(k)); return k in t } }); with (w31) { a } log31.join()
+var w32 = { e: 1 }; with (w32) { eval("e") }
+var w33 = { e: 1 }; with (w33) { eval("var created33 = e") } created33
+(function(){ var w = { e: 1 }; with (w) { eval("var e = 5") } return w.e + "," + typeof e })()
+(function(){ var w = {}; with (w) { eval("var e2 = 5") } return e2 + "," + ("e2" in w) })()
+var w34 = { eval: function(s){ return "mine:" + s } }; with (w34) { eval("1") }
+var w35 = { eval: eval }; var r35 = "glob"; (function(){ var r35 = "loc"; with (w35) { return eval("r35") } })()
+(function(){ with ({}) { var inner = 2 } return inner })()
+var w36 = { n: 0 }; with (w36) { for (var i36 = 0; i36 < 3; i36++) n += i36 } w36.n
+var w37 = { t: 1 }; with (w37) { (function(){ return t })() }
+var G = this; var w38 = {}; with (w38) { this === G }
+var w39 = { arr: [3, 1, 2] }; with (w39) { arr.sort().join() }
+var w40 = {}; (function(){ "use strict"; return typeof w40 })()
+var w41 = Object.create({ inh: 7 }); with (w41) { inh }
+var w42 = { x: 1 }; var r42; with (w42) { r42 = typeof function(){ return x } } r42
+(function(){ var e = eval("1"), x = 2; return eval("x") + e })()
+(function(){ var log = []; var a = { toString: function(){ log.push("a"); return "1" } }; eval(a); return log.length })()
+eval("var rr1 = 1; rr1++; rr1")
+eval("'use strict'; var rr2 = 1; rr2") + "," + typeof rr2
+eval("let rr3 = 1; rr3") + "," + typeof rr3
+let lx4 = 1; eval("var lx4")
+let lx5 = 1; eval("function lx5(){}")
+eval("{ function bl6(){ return 6 } }"); bl6()
+(function(){ return eval("var x = 1; (function(){ return eval('x') })()") })()
+(function(){ var getter = eval("(function(){ return () => arguments[0] })"); return getter(5)() })()
+(function(){ var q = 1; return eval("(function(){ var q = 2; return eval('q') })()") + q })()
+(function(){ eval("var v = 1; v = v + 1"); return v })()
+(function(){ var log = []; eval("for (var p in {a:1,b:2}) log.push(p)"); return log.join() + p })()
+(function(){ eval("try { throw 1 } catch (err) { var caught = err }"); return caught })()
+(function(){ "use strict"; return eval("var u = 1; u") + "," + typeof u })()
+(function(){ "use strict"; try { eval("undeclaredStrict = 1") } catch (e) { return e.name } })()
+(function(){ return eval("typeof undeclaredAnywhere") })()
+(function(){ var x = 1; return eval("delete x") })()
+(function(){ eval("var dx = 1"); return eval("delete dx") + "," + typeof dx })()
+(function f(){ return eval("typeof f") })()
+(function f(){ eval("f = 1"); return typeof f })()
+(function(){ var a = 1; return eval("var b = a + 1; b") })()
+var r50 = []; var w50 = { k: 0 }; for (var i50 = 0; i50 < 5; i50++) { with (w50) { if (i50 == 3) break; k += i50; if (i50 == 1) continue; r50.push(k) } } r50.join() + "/" + w50.k
+var w51 = { v: 1 }; var fs51 = []; for (let j = 0; j < 3; j++) { with (w51) { fs51.push(function(){ return v + j }) } } w51.v = 10; fs51.map(function(f){ return f() }).join()
+var w52 = { m: 1 }; l52: with (w52) { m = 2; break l52; m = 3 } w52.m
+(function(){ var w = { q: 1 }; with (w) { return eval("q + 1") } })()
+(function(){ var w = { q: 1 }; with (w) { eval("q = 5") } return w.q })()
+(function(){ var w = { q: 1 }; with (w) { var g = eval("(function(){ return q })") } w.q = 7; return g() })()
+(function(){ var a = () => eval("var av = 3; av"); return a() + "," + typeof av })()
+(function(){ var a = () => { eval("var av2 = 3") ; return av2 }; return a() })()
+(function(){ eval("{ function bf(){ return 1 } }"); return typeof bf })()
+(function(){ let bf2 = 1; { eval("{ function bf2(){ return 1 } }") } return typeof bf2 })()
+(function(){ var r = eval("let t1 = 1; { let t1 = 2; } t1"); return r })()
+(function(){ var x = 1; function g(){ return eval("x") } return g() })()
+(function(){ var x = 1; function g(){ eval("x = 3") } g(); return x })()
+(function(){ var o = { v: 1 }; with (o) { delete v; v = 2 } return o.v + "," + typeof v })()
+"use strict"; (function(){ return eval("var sv = 1; sv") + "," + typeof sv })()
+(function(p = eval("var pe = 4; pe")){ return p })()
+var w53 = { x: 1 }; with (w53) { (function(){ x = 9 })() } w53.x
+(function(){ var c = 0; var w = { get: 0 }; with (w) { for (var key in { a: 1, b: 2 }) c++ } return c + "," + key })()

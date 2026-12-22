@@ -1,0 +1,262 @@
+Reflect.ownKeys(Atomics).map(String).join()
+Reflect.ownKeys(Atomics).map(function(k){var d=Object.getOwnPropertyDescriptor(Atomics,k); return String(k)+':'+(typeof d.value=='function'?d.value.length+d.value.name:d.value)+(d.writable?'W':'')+(d.enumerable?'E':'')+(d.configurable?'C':'')}).join(' ')
+Object.prototype.toString.call(Atomics)
+typeof Atomics
+Object.getPrototypeOf(Atomics) === Object.prototype
+Object.isExtensible(Atomics)
+try { new Atomics.add(new Int32Array(1), 0, 0) } catch (e) { e.constructor.name }
+Atomics.add()
+Atomics.add({}, 0, 0)
+Atomics.add(1, 0, 0)
+Atomics.add([1, 2], 0, 0)
+Atomics.add(new DataView(new ArrayBuffer(4)), 0, 0)
+Atomics.add(new Float64Array(4), 0, 0)
+Atomics.add(new Float32Array(4), 0, 0)
+Atomics.add(new Float16Array(4), 0, 0)
+Atomics.add(new Uint8ClampedArray(4), 0, 0)
+Atomics.load(new Uint8ClampedArray(4), 0)
+Atomics.store(new Float64Array(4), 0, 0)
+Atomics.add(new Int32Array(4), 4, 0)
+Atomics.add(new Int32Array(4), -1, 0)
+Atomics.add(new Int32Array(4), 2**53, 0)
+Atomics.add(new Int32Array(4), Infinity, 0)
+Atomics.add(new Int32Array(4), -Infinity, 0)
+Atomics.add(new Int32Array(4), -0.5, 7)
+Atomics.add(new Int32Array(4), NaN, 7)
+Atomics.add(new Int32Array(4), 'x', 0)
+Atomics.add(new Int32Array(4), 1.9, 5)
+Atomics.add(new Int32Array(4), Symbol(), 0)
+Atomics.add(new Int32Array(4), 0, Symbol())
+Atomics.add(new Int32Array(4), 1n, 0)
+Atomics.add(new Int32Array(4), 0, 1n)
+Atomics.add(new BigInt64Array(4), 0, 1)
+Atomics.add(new BigUint64Array(4), 0, 1)
+Atomics.load(new Int32Array(4))
+Atomics.load(new Int32Array(4), 5)
+Atomics.load(new Int32Array(0), 0)
+var a=new Int32Array(4); Atomics.add(a, '1', 5); a[1]
+var a=new Int32Array(4); a[0]=0x7fffffff; Atomics.add(a, 0, 1)+','+a[0]
+var a=new Int32Array(4); Atomics.add(a, 0, 2**32+3)+','+a[0]
+var a=new Int32Array(4); Atomics.add(a, 0, NaN)+','+a[0]
+var a=new Int32Array(4); Atomics.add(a, 0, Infinity)+','+a[0]
+var a=new Int32Array(4); Atomics.add(a, 0, -1.9)+','+a[0]
+var a=new Int32Array(4); Atomics.add(a, 0, '12')+','+a[0]
+var a=new Int32Array(4); Atomics.add(a, 0, true)+','+a[0]
+var a=new Int32Array(4); Atomics.add(a, 0, null)+','+a[0]
+var a=new Int32Array(4); Atomics.add(a, 0)+','+a[0]
+var a=new Int8Array(4); a[0]=127; Atomics.add(a, 0, 1)+','+a[0]
+var a=new Uint8Array(4); a[0]=255; Atomics.add(a, 0, 1)+','+a[0]
+var a=new Int16Array(4); a[0]=-32768; Atomics.sub(a, 0, 1)+','+a[0]
+var a=new Uint16Array(4); Atomics.sub(a, 0, 1)+','+a[0]
+var a=new Uint32Array(4); Atomics.sub(a, 0, 1)+','+a[0]
+var a=new Uint32Array(4); a[0]=4294967295; Atomics.add(a, 0, 2)+','+a[0]
+var a=new Int32Array(4); a[0]=-2147483648; Atomics.sub(a, 0, 1)+','+a[0]
+var a=new Int8Array(4); a[1]=0x0f; Atomics.and(a, 1, 0x3c)+','+a[1]
+var a=new Int8Array(4); a[1]=0x0f; Atomics.or(a, 1, 0xf0)+','+a[1]
+var a=new Int8Array(4); a[1]=0x0f; Atomics.xor(a, 1, 0xff)+','+a[1]
+var a=new Int8Array(4); a[1]=5; Atomics.exchange(a, 1, -3)+','+a[1]
+var a=new Int16Array(4); Atomics.or(a, 0, 0x18000)+','+a[0]+','+Atomics.and(a, 0, 0xff)+','+Atomics.xor(a, 0, 1)+','+Atomics.exchange(a, 0, 9)+','+a[0]
+var a=new Uint16Array(4); a[3]=0xffff; Atomics.and(a, 3, 0x1234)+','+Atomics.or(a, 3, 0x8000)+','+Atomics.xor(a, 3, 0xffff)+','+a[3]
+var a=new Int32Array(4); a[2]=-1; Atomics.and(a, 2, 0x7fffffff)+','+Atomics.or(a, 2, -2147483648)+','+Atomics.xor(a, 2, 1)+','+a[2]
+var a=new Uint32Array(4); a[2]=0xffffffff; Atomics.and(a, 2, 0xff00ff00)+','+Atomics.exchange(a, 2, -1)+','+a[2]
+var a=new Int8Array(4); Atomics.compareExchange(a, 0, 0, -1)+','+a[0]
+var a=new Int8Array(4); Atomics.compareExchange(a, 0, 0, 255)+','+a[0]
+var a=new Int8Array(4); a[0]=-1; Atomics.compareExchange(a, 0, 255, 7)+','+a[0]
+var a=new Int8Array(4); a[0]=-1; Atomics.compareExchange(a, 0, 254, 7)+','+a[0]
+var a=new Uint8Array(4); a[0]=255; Atomics.compareExchange(a, 0, -1, 5)+','+a[0]
+var a=new Uint8Array(4); a[0]=255; Atomics.compareExchange(a, 0, 511, 5)+','+a[0]
+var a=new Uint8Array(4); a[0]=255; Atomics.compareExchange(a, 0, 254, 5)+','+a[0]
+var a=new Int16Array(4); a[0]=-2; Atomics.compareExchange(a, 0, 65534, 3)+','+a[0]
+var a=new Uint16Array(4); Atomics.compareExchange(a, 0, 65536, 3)+','+a[0]
+var a=new Int32Array(4); a[0]=-1; Atomics.compareExchange(a, 0, 4294967295, 3)+','+a[0]
+var a=new Uint32Array(4); a[0]=4294967295; Atomics.compareExchange(a, 0, -1, 3)+','+a[0]
+var a=new Uint32Array(4); Atomics.compareExchange(a, 0, 1, 3)+','+a[0]
+var a=new Int32Array(4); Atomics.compareExchange(a, 0, 0)+','+a[0]
+var a=new Int32Array(4); Atomics.compareExchange(a, 0)+','+a[0]
+var a=new Int32Array(4); Atomics.compareExchange(a, 0, NaN, 9)+','+a[0]
+var a=new Int32Array(4); Atomics.store(a, 0, -0)
+var a=new Int32Array(4); 1/Atomics.store(a, 0, -0)
+var a=new Int32Array(4); Atomics.store(a, 0, 3.7)+','+a[0]
+var a=new Int32Array(4); Atomics.store(a, 0, -3.7)+','+a[0]
+var a=new Uint8Array(4); Atomics.store(a, 0, 300)+','+a[0]
+var a=new Int8Array(4); Atomics.store(a, 0, -129)+','+a[0]
+var a=new Int32Array(4); Atomics.store(a, 0, Infinity)+','+a[0]
+var a=new Int32Array(4); Atomics.store(a, 0, -Infinity)+','+a[0]
+var a=new Int32Array(4); Atomics.store(a, 0, NaN)+','+a[0]
+var a=new Int32Array(4); Atomics.store(a, 0, 'x')+','+a[0]
+var a=new Int32Array(4); Atomics.store(a, 0, '0x10')+','+a[0]
+var a=new Int32Array(4); Atomics.store(a, 0)+','+a[0]
+var a=new Int32Array(4); Atomics.store(a, 0, 2**40+5)+','+a[0]
+var a=new Uint32Array(4); Atomics.store(a, 0, -1)+','+a[0]
+var a=new Int8Array(4); Atomics.store(a, 0, 1n)
+var a=new BigInt64Array(4); Atomics.store(a, 0, 2n**64n+5n)+','+a[0]
+var a=new BigInt64Array(4); Atomics.store(a, 0, -1n)+','+a[0]
+var a=new BigUint64Array(4); Atomics.store(a, 0, -1n)+','+a[0]
+var a=new BigInt64Array(4); Atomics.store(a, 0, '7')+','+a[0]
+var a=new BigInt64Array(4); Atomics.store(a, 0, true)+','+a[0]
+var a=new BigInt64Array(4); Atomics.store(a, 0, 1.5)
+var a=new BigInt64Array(4); Atomics.store(a, 0, 'x')
+var a=new BigInt64Array(4); Atomics.store(a, 0)
+var a=new BigInt64Array(4); Atomics.store(a, 0, Symbol())
+var a=new BigInt64Array(4); a[0]=2n**63n-1n; Atomics.add(a, 0, 1n)+','+a[0]
+var a=new BigUint64Array(4); Atomics.sub(a, 0, 1n)+','+a[0]
+var a=new BigUint64Array(4); a[1]=0xff00ff00ff00ff00n; Atomics.and(a, 1, 0x0ff00ff00ff00ff0n)+','+Atomics.or(a, 1, 1n)+','+Atomics.xor(a, 1, -1n)+','+a[1]
+var a=new BigInt64Array(4); Atomics.exchange(a, 3, -5n)+','+Atomics.load(a, 3)
+var a=new BigInt64Array(4); Atomics.compareExchange(a, 0, 0n, 5n)+','+a[0]
+var a=new BigInt64Array(4); Atomics.compareExchange(a, 0, 1n, 5n)+','+a[0]
+var a=new BigInt64Array(4); a[0]=-1n; Atomics.compareExchange(a, 0, 2n**64n-1n, 5n)+','+a[0]
+var a=new BigUint64Array(4); a[0]=2n**64n-1n; Atomics.compareExchange(a, 0, -1n, 5n)+','+a[0]
+var a=new BigInt64Array(4); Atomics.compareExchange(a, 0, 0, 0n)
+var a=new BigInt64Array(4); Atomics.compareExchange(a, 0, 0n, 0)
+var a=new BigInt64Array(4); Atomics.add(a, 0, 3n); typeof Atomics.load(a, 0)
+var a=new BigUint64Array(2); a[1]=2n**64n-1n; Atomics.load(a, 1)
+var a=new Int32Array(new SharedArrayBuffer(16)); Atomics.add(a, 1, 3)+','+Atomics.load(a, 1)
+var a=new Int8Array(new SharedArrayBuffer(16), 4, 8); Atomics.store(a, 7, 9)+','+Atomics.load(a, 7)+','+new Int8Array(a.buffer)[11]
+var a=new Int16Array(new SharedArrayBuffer(16), 2); Atomics.exchange(a, 6, -2)+','+a.length+','+Atomics.load(a, 6)
+var a=new Int16Array(new SharedArrayBuffer(16), 2); Atomics.load(a, 7)
+var b=new SharedArrayBuffer(16, {maxByteLength: 32}); var a=new Int32Array(b); b.grow(32); Atomics.add(a, 7, 1)+','+a.length
+var b=new SharedArrayBuffer(16, {maxByteLength: 32}); var a=new Int32Array(b, 0, 2); b.grow(32); Atomics.load(a, 2)
+var b=new ArrayBuffer(16); var a=new Int32Array(b); b.transfer(); Atomics.add(a, 0, 1)
+var b=new ArrayBuffer(16); var a=new Int32Array(b); b.transfer(); Atomics.load(a, 99)
+var b=new ArrayBuffer(16); var a=new Uint8ClampedArray(b); b.transfer(); Atomics.load(a, 0)
+var b=new ArrayBuffer(16); var a=new Float64Array(b); b.transfer(); Atomics.load(a, 0)
+var b=new ArrayBuffer(16); var a=new Int32Array(b); b.transfer(); Atomics.notify(a, 0)
+var b=new ArrayBuffer(16); var a=new Int32Array(b); b.transfer(); Atomics.wait(a, 0, 0, 0)
+var b=new ArrayBuffer(16); var a=new Uint8Array(b); b.transfer(); Atomics.wait(a, 0, 0, 0)
+var b=new ArrayBuffer(16); var a=new Int32Array(b); Atomics.add(a, 0, {valueOf(){ b.transfer(); return 1 }})
+var b=new ArrayBuffer(16); var a=new Int32Array(b); Atomics.store(a, 0, {valueOf(){ b.transfer(); return 1 }})
+var b=new ArrayBuffer(16); var a=new Int32Array(b); Atomics.compareExchange(a, 0, 0, {valueOf(){ b.transfer(); return 1 }})
+var b=new ArrayBuffer(16); var a=new Int32Array(b); Atomics.load(a, {valueOf(){ b.transfer(); return 0 }})
+var b=new ArrayBuffer(16); var a=new BigInt64Array(b); Atomics.exchange(a, 0, {valueOf(){ b.transfer(); return 1n }})
+var b=new ArrayBuffer(16, {maxByteLength: 32}); var a=new Int32Array(b); Atomics.add(a, 3, {valueOf(){ b.resize(8); return 1 }})
+var b=new ArrayBuffer(16, {maxByteLength: 32}); var a=new Int32Array(b); Atomics.add(a, 1, {valueOf(){ b.resize(8); return 1 }})+','+a[1]
+var b=new ArrayBuffer(16, {maxByteLength: 32}); var a=new Int32Array(b, 8, 2); Atomics.add(a, 1, {valueOf(){ b.resize(8); return 1 }})
+var b=new ArrayBuffer(16, {maxByteLength: 32}); var a=new Int32Array(b); Atomics.load(a, {valueOf(){ b.resize(4); return 3 }})
+var b=new ArrayBuffer(16, {maxByteLength: 32}); var a=new Int32Array(b); Atomics.store(a, 5, {valueOf(){ b.resize(32); return 4 }})+','+a[5]
+var b=new ArrayBuffer(8, {maxByteLength: 16}); var a=new Uint8Array(b, 4); Atomics.store(a, 3, 9)+','+a[3]
+var b=new ArrayBuffer(8, {maxByteLength: 16}); var a=new Uint8Array(b, 4); b.resize(2); Atomics.load(a, 0)
+var b=new ArrayBuffer(8, {maxByteLength: 16}); var a=new Uint8Array(b, 4); b.resize(5); Atomics.load(a, 1)
+var b=new ArrayBuffer(8, {maxByteLength: 16}); var a=new Uint8Array(b, 4); b.resize(5); Atomics.load(a, 0)
+var log=[]; function o(n,v){return {valueOf(){log.push(n);return v}, toString(){log.push(n+'s');return String(v)}}} try{Atomics.add({}, o('i',0), o('v',1))}catch(e){log.push(e.message)} log.join()
+var log=[]; function o(n,v){return {valueOf(){log.push(n);return v}, toString(){log.push(n+'s');return String(v)}}} var a=new Int32Array(4); try{Atomics.add(a, o('i',9), o('v',1))}catch(e){log.push(e.message)} log.join()
+var log=[]; function o(n,v){return {valueOf(){log.push(n);return v}, toString(){log.push(n+'s');return String(v)}}} var a=new Int32Array(4); try{Atomics.add(a, o('i',-1), o('v',1))}catch(e){log.push(e.message)} log.join()
+var log=[]; function o(n,v){return {valueOf(){log.push(n);return v}, toString(){log.push(n+'s');return String(v)}}} var a=new Float32Array(4); try{Atomics.add(a, o('i',0), o('v',1))}catch(e){log.push(e.message)} log.join()
+var log=[]; function o(n,v){return {valueOf(){log.push(n);return v}, toString(){log.push(n+'s');return String(v)}}} var a=new Int32Array(4); try{log.push(Atomics.compareExchange(a, o('i',0), o('e',0), o('r',2)))}catch(e){log.push(e.message)} log.join()+':'+a[0]
+var log=[]; function o(n,v){return {valueOf(){log.push(n);return v}, toString(){log.push(n+'s');return String(v)}}} var a=new Int32Array(4); try{log.push(Atomics.store(a, o('i',0), o('v',7)))}catch(e){log.push(e.message)} log.join()+':'+a[0]
+var log=[]; function o(n,v){return {valueOf(){log.push(n);return v}, toString(){log.push(n+'s');return String(v)}}} var a=new Int32Array(4); try{log.push(Atomics.exchange(a, o('i',2), o('v',7)))}catch(e){log.push(e.message)} log.join()+':'+a[2]
+var log=[]; function o(n,v){return {valueOf(){log.push(n);return v}, toString(){log.push(n+'s');return String(v)}}} var a=new Int32Array(4); try{log.push(Atomics.load(a, o('i',1), o('x',1)))}catch(e){log.push(e.message)} log.join()
+var log=[]; function o(n,v){return {valueOf(){log.push(n);return v}, toString(){log.push(n+'s');return String(v)}}} var a=new Int32Array(new SharedArrayBuffer(16)); try{log.push(Atomics.wait(a, o('i',0), o('v',1), o('t',0)))}catch(e){log.push(e.message)} log.join()
+var log=[]; function o(n,v){return {valueOf(){log.push(n);return v}, toString(){log.push(n+'s');return String(v)}}} var a=new Int32Array(new SharedArrayBuffer(16)); try{log.push(Atomics.wait(a, o('i',0), o('v',0), o('t',0)))}catch(e){log.push(e.message)} log.join()
+var log=[]; function o(n,v){return {valueOf(){log.push(n);return v}, toString(){log.push(n+'s');return String(v)}}} var a=new Int32Array(new SharedArrayBuffer(16)); try{log.push(Atomics.wait(a, o('i',4), o('v',0), o('t',0)))}catch(e){log.push(e.message)} log.join()
+var log=[]; function o(n,v){return {valueOf(){log.push(n);return v}, toString(){log.push(n+'s');return String(v)}}} var a=new Int32Array(4); try{Atomics.wait(a, o('i',0), o('v',1), o('t',0))}catch(e){log.push(e.message)} log.join()
+var log=[]; function o(n,v){return {valueOf(){log.push(n);return v}, toString(){log.push(n+'s');return String(v)}}} var a=new Int32Array(new SharedArrayBuffer(16)); try{log.push(Atomics.notify(a, o('i',0), o('c',1)))}catch(e){log.push(e.message)} log.join()
+var log=[]; function o(n,v){return {valueOf(){log.push(n);return v}, toString(){log.push(n+'s');return String(v)}}} var a=new Int32Array(4); try{log.push(Atomics.notify(a, o('i',0), o('c',1)))}catch(e){log.push(e.message)} log.join()
+var log=[]; function o(n,v){return {valueOf(){log.push(n);return v}, toString(){log.push(n+'s');return String(v)}}} var a=new Int32Array(4); try{Atomics.notify(a, o('i',9), o('c',1))}catch(e){log.push(e.message)} log.join()
+var log=[]; function o(n,v){return {valueOf(){log.push(n);return v}, toString(){log.push(n+'s');return String(v)}}} var a=new Float32Array(4); try{Atomics.notify(a, o('i',9), o('c',1))}catch(e){log.push(e.message)} log.join()
+var log=[]; function o(n,v){return {valueOf(){log.push(n);return v}, toString(){log.push(n+'s');return String(v)}}} var a=new Int32Array(new SharedArrayBuffer(16)); try{log.push(JSON.stringify(Atomics.waitAsync(a, o('i',0), o('v',1), o('t',0))))}catch(e){log.push(e.message)} log.join()
+var log=[]; function o(n,v){return {valueOf(){log.push(n);return v}, toString(){log.push(n+'s');return String(v)}}} var a=new Int32Array(new SharedArrayBuffer(16)); try{log.push(JSON.stringify(Atomics.waitAsync(a, o('i',0), o('v',0), o('t',-1))))}catch(e){log.push(e.message)} log.join()
+var b=new ArrayBuffer(16); var a=new Int32Array(b); var log=[]; try{log.push(Atomics.notify(a,{valueOf(){log.push('i');return 0}},{valueOf(){log.push('c'); b.transfer();return 1}}))}catch(e){log.push(e.message)} log.join()
+Atomics.wait(new Int32Array(4), 0, 0, 0)
+Atomics.wait(new Uint8Array(4), 0, 0, 0)
+Atomics.wait(new Uint32Array(new SharedArrayBuffer(16)), 0, 0, 0)
+Atomics.wait(new Float64Array(4), 0, 0, 0)
+Atomics.wait({}, 0, 0, 0)
+Atomics.wait()
+Atomics.wait(new BigUint64Array(new SharedArrayBuffer(16)), 0, 0n, 0)
+Atomics.wait(new Int32Array(new SharedArrayBuffer(16)), 0, 0, 0)
+Atomics.wait(new Int32Array(new SharedArrayBuffer(16)), 0, 1, 0)
+Atomics.wait(new Int32Array(new SharedArrayBuffer(16)), 0, 0, 10)
+Atomics.wait(new Int32Array(new SharedArrayBuffer(16)), 3, 0, 1)
+Atomics.wait(new Int32Array(new SharedArrayBuffer(16)), 4, 0, 0)
+Atomics.wait(new Int32Array(new SharedArrayBuffer(16)), -1, 0, 0)
+Atomics.wait(new Int32Array(new SharedArrayBuffer(16)), 0, 0, -Infinity)
+Atomics.wait(new Int32Array(new SharedArrayBuffer(16)), 0, 0, -5)
+Atomics.wait(new Int32Array(new SharedArrayBuffer(16)), 0, 0, '0')
+Atomics.wait(new Int32Array(new SharedArrayBuffer(16)), 0, 0, null)
+Atomics.wait(new Int32Array(new SharedArrayBuffer(16)), 0, 0, false)
+Atomics.wait(new Int32Array(new SharedArrayBuffer(16)), 0, 0, Symbol())
+Atomics.wait(new Int32Array(new SharedArrayBuffer(16)), 0, 0, 1n)
+Atomics.wait(new Int32Array(new SharedArrayBuffer(16)), 0, Symbol(), 0)
+Atomics.wait(new Int32Array(new SharedArrayBuffer(16)), 0, '0', 0)
+Atomics.wait(new Int32Array(new SharedArrayBuffer(16)), 0, 2**32, 0)
+Atomics.wait(new Int32Array(new SharedArrayBuffer(16)), 0, -0, 0)
+Atomics.wait(new Int32Array(new SharedArrayBuffer(16)), 0, 0.9, 0)
+Atomics.wait(new Int32Array(new SharedArrayBuffer(16)), 0, NaN, 0)
+Atomics.wait(new Int32Array(new SharedArrayBuffer(16)), 0, 1n, 0)
+var a=new Int32Array(new SharedArrayBuffer(16)); a[0]=-1; Atomics.wait(a, 0, 4294967295, 0)
+var a=new Int32Array(new SharedArrayBuffer(16)); a[0]=-1; Atomics.wait(a, 0, -1, 0)
+var a=new Int32Array(new SharedArrayBuffer(16)); a[1]=5; Atomics.wait(a, 1, 5, 0)+','+Atomics.wait(a, 1, 4, 0)
+Atomics.wait(new BigInt64Array(new SharedArrayBuffer(16)), 0, 0n, 0)
+Atomics.wait(new BigInt64Array(new SharedArrayBuffer(16)), 0, 1n, 0)
+Atomics.wait(new BigInt64Array(new SharedArrayBuffer(16)), 0, 0, 0)
+Atomics.wait(new BigInt64Array(new SharedArrayBuffer(16)), 0, 2n**64n, 0)
+Atomics.wait(new BigInt64Array(new SharedArrayBuffer(16)), 2, 0n, 0)
+var a=new BigInt64Array(new SharedArrayBuffer(16)); a[1]=-1n; Atomics.wait(a, 1, 2n**64n-1n, 0)
+Atomics.wait(new Int32Array(new SharedArrayBuffer(16, {maxByteLength: 32})), 0, 0, 0)
+Atomics.wait(new Int32Array(new SharedArrayBuffer(16)), 0, 0, 0, 1)
+Atomics.wait(new Int32Array(new SharedArrayBuffer(16)), 0, 1)
+Atomics.notify(new Int32Array(4), 0)
+Atomics.notify(new Int32Array(4), 0, 5)
+Atomics.notify(new Int32Array(4), 4)
+Atomics.notify(new Int32Array(new SharedArrayBuffer(16)), 0)
+Atomics.notify(new Int32Array(new SharedArrayBuffer(16)), 5)
+Atomics.notify(new Int32Array(new SharedArrayBuffer(16)), -1)
+Atomics.notify(new Int32Array(new SharedArrayBuffer(16)))
+Atomics.notify(new Uint8Array(new SharedArrayBuffer(16)), 0)
+Atomics.notify(new Uint32Array(4), 0)
+Atomics.notify(new BigUint64Array(4), 0)
+Atomics.notify(new BigInt64Array(new SharedArrayBuffer(16)), 1)
+Atomics.notify(new Float32Array(4), 0)
+Atomics.notify({}, 0)
+Atomics.notify()
+Atomics.notify(new Int32Array(new SharedArrayBuffer(16)), 0, -5)
+Atomics.notify(new Int32Array(new SharedArrayBuffer(16)), 0, NaN)
+Atomics.notify(new Int32Array(new SharedArrayBuffer(16)), 0, Infinity)
+Atomics.notify(new Int32Array(new SharedArrayBuffer(16)), 0, Symbol())
+Atomics.notify(new Int32Array(new SharedArrayBuffer(16)), 0, 1n)
+Atomics.notify(new Int32Array(new SharedArrayBuffer(16)), 0, '3')
+Atomics.notify(new Int32Array(new SharedArrayBuffer(16)), 'x', 1)
+var a=new Int32Array(new SharedArrayBuffer(16)); Atomics.waitAsync(a, 0, 0); Atomics.waitAsync(a, 0, 0); Atomics.waitAsync(a, 0, 0); Atomics.notify(a, 0, 1.7)+','+Atomics.notify(a, 0, '1')+','+Atomics.notify(a, 0, -Infinity)+','+Atomics.notify(a, 0)+','+Atomics.notify(a, 0)
+var a=new Int32Array(new SharedArrayBuffer(16)); Atomics.waitAsync(a, 0, 0); Atomics.waitAsync(a, 1, 0); Atomics.waitAsync(a, 1, 0); Atomics.notify(a, 1)+','+Atomics.notify(a, 0)+','+Atomics.notify(a, 1)
+var a=new Int32Array(new SharedArrayBuffer(16)); var r=Atomics.waitAsync(a, 0, 0, Infinity); Atomics.notify(a, 0, undefined)
+var a=new Int32Array(new SharedArrayBuffer(16)); Atomics.waitAsync(a, 0, 0, 100000); Atomics.notify(a, 0, 0)+','+Atomics.notify(a, 0)
+var s=new SharedArrayBuffer(16); var a=new Int32Array(s); var b=new Int32Array(s, 4); Atomics.waitAsync(a, 1, 0); Atomics.notify(b, 0)
+var s=new SharedArrayBuffer(16); var a=new Int32Array(s); var b=new Int32Array(s, 4); Atomics.waitAsync(a, 1, 0); Atomics.notify(b, 1)+','+Atomics.notify(a, 1)
+var s=new SharedArrayBuffer(16); var a=new BigInt64Array(s); var b=new Int32Array(s); Atomics.waitAsync(a, 1, 0n); Atomics.notify(b, 2)+','+Atomics.notify(a, 1)
+var s=new SharedArrayBuffer(16); var b=new Int8Array(s); Atomics.notify(b, 0)
+JSON.stringify(Atomics.waitAsync(new Int32Array(new SharedArrayBuffer(16)), 0, 1))
+JSON.stringify(Atomics.waitAsync(new Int32Array(new SharedArrayBuffer(16)), 0, 0, 0))
+JSON.stringify(Atomics.waitAsync(new Int32Array(new SharedArrayBuffer(16)), 0, 0, -3))
+JSON.stringify(Atomics.waitAsync(new BigInt64Array(new SharedArrayBuffer(16)), 0, 1n))
+JSON.stringify(Atomics.waitAsync(new BigInt64Array(new SharedArrayBuffer(16)), 0, 0n, 0))
+JSON.stringify(Atomics.waitAsync(new Int32Array(new SharedArrayBuffer(16)), 0, 1, NaN))
+var a=new Int32Array(new SharedArrayBuffer(16)); var r=Atomics.waitAsync(a, 0, 0); var s=r.async+','+Object.prototype.toString.call(r.value)+','+Object.keys(r); Atomics.notify(a, 0); s
+var a=new Int32Array(new SharedArrayBuffer(16)); var r=Atomics.waitAsync(a, 0, 0, 5); var s=r.async+','+(r.value instanceof Promise); Atomics.notify(a, 0); s
+var r=Atomics.waitAsync(new Int32Array(new SharedArrayBuffer(16)), 0, 0, 0); Object.getOwnPropertyNames(r).join()+','+JSON.stringify(Object.getOwnPropertyDescriptor(r, 'async'))+','+JSON.stringify(Object.getOwnPropertyDescriptor(r, 'value'))
+var r=Atomics.waitAsync(new Int32Array(new SharedArrayBuffer(16)), 0, 1); (Object.getPrototypeOf(r) === Object.prototype)+','+typeof r.value
+Atomics.waitAsync(new Int32Array(4), 0, 0)
+Atomics.waitAsync(new Uint8Array(4), 0, 0, 0)
+Atomics.waitAsync(new Int32Array(new SharedArrayBuffer(16)), 4, 0)
+Atomics.waitAsync(new Int32Array(new SharedArrayBuffer(16)), 0, Symbol())
+Atomics.waitAsync(new Int32Array(new SharedArrayBuffer(16)), 0, 0, Symbol())
+Atomics.waitAsync({}, 0, 0)
+Atomics.waitAsync()
+Atomics.isLockFree()
+Atomics.isLockFree('8')
+Atomics.isLockFree({valueOf(){return 4}})
+Atomics.isLockFree(Symbol())
+Atomics.isLockFree(1n)
+[0,1,2,3,4,5,6,7,8,9,16,-4,4.5,NaN,Infinity].map(function(n){return Atomics.isLockFree(n)}).join()
+Atomics.pause()+','+Atomics.pause(undefined)+','+Atomics.pause(1)+','+Atomics.pause(-0)+','+Atomics.pause(-7)+','+Atomics.pause(2**60)
+Atomics.pause(1.5)
+Atomics.pause('1')
+Atomics.pause(NaN)
+Atomics.pause(Infinity)
+Atomics.pause(null)
+Atomics.pause(1n)
+Atomics.pause({valueOf(){return 1}})
+Atomics.add.call(null, new Int32Array(2), 0, 1)
+var f=Atomics.load; var a=new Int32Array([7]); f(a, 0)
+Atomics[Symbol.toStringTag] = 'x'; Atomics[Symbol.toStringTag]
+var t=['Int8Array','Uint8Array','Int16Array','Uint16Array','Int32Array','Uint32Array']; t.map(function(n){var a=new globalThis[n](new SharedArrayBuffer(16)); Atomics.store(a,1,-3); return Atomics.add(a,1,1)+'/'+Atomics.sub(a,1,2)+'/'+Atomics.and(a,1,-1)+'/'+Atomics.or(a,1,8)+'/'+Atomics.xor(a,1,3)+'/'+Atomics.exchange(a,1,100)+'/'+Atomics.compareExchange(a,1,100,-100)+'/'+Atomics.load(a,1)}).join(' ')
+var t=['BigInt64Array','BigUint64Array']; t.map(function(n){var a=new globalThis[n](new SharedArrayBuffer(16)); Atomics.store(a,1,-3n); return Atomics.add(a,1,1n)+'/'+Atomics.sub(a,1,2n)+'/'+Atomics.and(a,1,-1n)+'/'+Atomics.or(a,1,8n)+'/'+Atomics.xor(a,1,3n)+'/'+Atomics.exchange(a,1,100n)+'/'+Atomics.compareExchange(a,1,100n,-100n)+'/'+Atomics.load(a,1)}).join(' ')

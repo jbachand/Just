@@ -1,0 +1,1352 @@
+# jsc intrinsic snapshot v1
+# globalOrder
+G NaN
+G undefined
+G Infinity
+G isNaN
+G isFinite
+G escape
+G unescape
+G decodeURI
+G decodeURIComponent
+G encodeURI
+G encodeURIComponent
+G eval
+G globalThis
+G parseInt
+G parseFloat
+G ArrayBuffer
+G EvalError
+G RangeError
+G ReferenceError
+G SyntaxError
+G TypeError
+G URIError
+G AggregateError
+G Proxy
+G Reflect
+G JSON
+G Math
+G Atomics
+G Int8Array
+G Int16Array
+G Int32Array
+G Uint8Array
+G Uint8ClampedArray
+G Uint16Array
+G Uint32Array
+G Float16Array
+G Float32Array
+G Float64Array
+G BigInt64Array
+G BigUint64Array
+G DataView
+G Date
+G Error
+G Boolean
+G Map
+G Number
+G Set
+G WeakMap
+G WeakSet
+G Object
+G Function
+G Array
+G RegExp
+G Iterator
+G SharedArrayBuffer
+G SuppressedError
+G DisposableStack
+G AsyncDisposableStack
+G String
+G Promise
+G BigInt
+G Symbol
+G WeakRef
+G FinalizationRegistry
+G Intl
+G WebAssembly
+# objects
+@globalThis typeof=object tag=[object global] ctor=0 ext=1 proto=@globalThis.Object.prototype
+  "NaN" --- data num:NaN
+  "undefined" --- data undefined
+  "Infinity" --- data num:Infinity
+  "isNaN" W-C data fn("isNaN",1,0)
+  "isFinite" W-C data fn("isFinite",1,0)
+  "escape" W-C data fn("escape",1,0)
+  "unescape" W-C data fn("unescape",1,0)
+  "decodeURI" W-C data fn("decodeURI",1,0)
+  "decodeURIComponent" W-C data fn("decodeURIComponent",1,0)
+  "encodeURI" W-C data fn("encodeURI",1,0)
+  "encodeURIComponent" W-C data fn("encodeURIComponent",1,0)
+  "eval" W-C data fn("eval",1,0)
+  "globalThis" W-C data ref(@globalThis)
+  "parseInt" W-C data fn("parseInt",2,0)
+  "parseFloat" W-C data fn("parseFloat",1,0)
+  "ArrayBuffer" W-C data ref(@globalThis.ArrayBuffer)
+  "EvalError" W-C data ref(@globalThis.EvalError)
+  "RangeError" W-C data ref(@globalThis.RangeError)
+  "ReferenceError" W-C data ref(@globalThis.ReferenceError)
+  "SyntaxError" W-C data ref(@globalThis.SyntaxError)
+  "TypeError" W-C data ref(@globalThis.TypeError)
+  "URIError" W-C data ref(@globalThis.URIError)
+  "AggregateError" W-C data ref(@globalThis.AggregateError)
+  "Proxy" W-C data ref(@globalThis.Proxy)
+  "Reflect" W-C data ref(@globalThis.Reflect)
+  "JSON" W-C data ref(@globalThis.JSON)
+  "Math" W-C data ref(@globalThis.Math)
+  "Atomics" W-C data ref(@globalThis.Atomics)
+  "Int8Array" W-C data ref(@globalThis.Int8Array)
+  "Int16Array" W-C data ref(@globalThis.Int16Array)
+  "Int32Array" W-C data ref(@globalThis.Int32Array)
+  "Uint8Array" W-C data ref(@globalThis.Uint8Array)
+  "Uint8ClampedArray" W-C data ref(@globalThis.Uint8ClampedArray)
+  "Uint16Array" W-C data ref(@globalThis.Uint16Array)
+  "Uint32Array" W-C data ref(@globalThis.Uint32Array)
+  "Float16Array" W-C data ref(@globalThis.Float16Array)
+  "Float32Array" W-C data ref(@globalThis.Float32Array)
+  "Float64Array" W-C data ref(@globalThis.Float64Array)
+  "BigInt64Array" W-C data ref(@globalThis.BigInt64Array)
+  "BigUint64Array" W-C data ref(@globalThis.BigUint64Array)
+  "DataView" W-C data ref(@globalThis.DataView)
+  "Date" W-C data ref(@globalThis.Date)
+  "Error" W-C data ref(@globalThis.Error)
+  "Boolean" W-C data ref(@globalThis.Boolean)
+  "Map" W-C data ref(@globalThis.Map)
+  "Number" W-C data ref(@globalThis.Number)
+  "Set" W-C data ref(@globalThis.Set)
+  "WeakMap" W-C data ref(@globalThis.WeakMap)
+  "WeakSet" W-C data ref(@globalThis.WeakSet)
+  "Object" W-C data ref(@globalThis.Object)
+  "Function" W-C data ref(@globalThis.Function)
+  "Array" W-C data ref(@globalThis.Array)
+  "RegExp" W-C data ref(@globalThis.RegExp)
+  "Iterator" W-C data ref(@globalThis.Iterator)
+  "SharedArrayBuffer" W-C data ref(@globalThis.SharedArrayBuffer)
+  "SuppressedError" W-C data ref(@globalThis.SuppressedError)
+  "DisposableStack" W-C data ref(@globalThis.DisposableStack)
+  "AsyncDisposableStack" W-C data ref(@globalThis.AsyncDisposableStack)
+  "String" W-C data ref(@globalThis.String)
+  "Promise" W-C data ref(@globalThis.Promise)
+  "BigInt" W-C data ref(@globalThis.BigInt)
+  "Symbol" W-C data ref(@globalThis.Symbol)
+  "WeakRef" W-C data ref(@globalThis.WeakRef)
+  "FinalizationRegistry" W-C data ref(@globalThis.FinalizationRegistry)
+  "Intl" W-C data ref(@globalThis.Intl)
+  "WebAssembly" W-C data ref(@globalThis.WebAssembly)
+@%TypedArray% typeof=function tag=[object Function] ctor=1 ext=1 proto=@globalThis.Function.prototype
+  "length" --C data num:0
+  "name" --C data str:"TypedArray"
+  "prototype" --- data ref(@%TypedArray%.prototype)
+  "of" W-C data fn("of",0,0)
+  "from" W-C data fn("from",1,0)
+  @@Symbol.species --C acc get=fn("get [Symbol.species]",0,0) set=undefined
+@%TypedArray%.prototype typeof=object tag=[object Object] ctor=0 ext=1 proto=@globalThis.Object.prototype
+  "toString" W-C data fn("toString",0,0)
+  "buffer" --C acc get=fn("get buffer",0,0) set=undefined
+  "byteLength" --C acc get=fn("get byteLength",0,0) set=undefined
+  "byteOffset" --C acc get=fn("get byteOffset",0,0) set=undefined
+  "copyWithin" W-C data fn("copyWithin",2,0)
+  "sort" W-C data fn("sort",1,0)
+  "every" W-C data fn("every",1,0)
+  "filter" W-C data fn("filter",1,0)
+  "entries" W-C data fn("entries",0,0)
+  "includes" W-C data fn("includes",1,0)
+  "fill" W-C data fn("fill",1,0)
+  "find" W-C data fn("find",1,0)
+  "findLast" W-C data fn("findLast",1,0)
+  "findIndex" W-C data fn("findIndex",1,0)
+  "findLastIndex" W-C data fn("findLastIndex",1,0)
+  "forEach" W-C data fn("forEach",1,0)
+  "indexOf" W-C data fn("indexOf",1,0)
+  "join" W-C data fn("join",1,0)
+  "keys" W-C data fn("keys",0,0)
+  "lastIndexOf" W-C data fn("lastIndexOf",1,0)
+  "length" --C acc get=fn("get length",0,0) set=undefined
+  "map" W-C data fn("map",1,0)
+  "reduce" W-C data fn("reduce",1,0)
+  "reduceRight" W-C data fn("reduceRight",1,0)
+  "reverse" W-C data fn("reverse",0,0)
+  "set" W-C data fn("set",1,0)
+  "slice" W-C data fn("slice",2,0)
+  "some" W-C data fn("some",1,0)
+  "subarray" W-C data fn("subarray",2,0)
+  "toLocaleString" W-C data fn("toLocaleString",0,0)
+  "toReversed" W-C data fn("toReversed",0,0)
+  "toSorted" W-C data fn("toSorted",1,0)
+  "with" W-C data fn("with",2,0)
+  "at" W-C data fn("at",1,0)
+  "values" W-C data fn("values",0,0)
+  "constructor" W-C data ref(@%TypedArray%)
+  @@Symbol.toStringTag --C acc get=fn("get [Symbol.toStringTag]",0,0) set=undefined
+  @@Symbol.iterator W-C data ref(@%TypedArray%.prototype.values)
+@%AsyncIteratorPrototype% typeof=object tag=[object Object] ctor=0 ext=1 proto=@globalThis.Object.prototype
+  @@Symbol.asyncIterator W-C data fn("[Symbol.asyncIterator]",0,0)
+  @@Symbol.asyncDispose W-C data fn("[Symbol.asyncDispose]",0,0)
+@globalThis.ArrayBuffer typeof=function tag=[object Function] ctor=1 ext=1 proto=@globalThis.Function.prototype
+  "length" --C data num:1
+  "name" --C data str:"ArrayBuffer"
+  "prototype" --- data ref(@globalThis.ArrayBuffer.prototype)
+  "isView" W-C data fn("isView",1,0)
+  @@Symbol.species --C acc get=fn("get [Symbol.species]",0,0) set=undefined
+@globalThis.EvalError typeof=function tag=[object Function] ctor=1 ext=1 proto=@globalThis.Error
+  "length" --C data num:1
+  "name" --C data str:"EvalError"
+  "prototype" --- data ref(@globalThis.EvalError.prototype)
+@globalThis.RangeError typeof=function tag=[object Function] ctor=1 ext=1 proto=@globalThis.Error
+  "length" --C data num:1
+  "name" --C data str:"RangeError"
+  "prototype" --- data ref(@globalThis.RangeError.prototype)
+@globalThis.ReferenceError typeof=function tag=[object Function] ctor=1 ext=1 proto=@globalThis.Error
+  "length" --C data num:1
+  "name" --C data str:"ReferenceError"
+  "prototype" --- data ref(@globalThis.ReferenceError.prototype)
+@globalThis.SyntaxError typeof=function tag=[object Function] ctor=1 ext=1 proto=@globalThis.Error
+  "length" --C data num:1
+  "name" --C data str:"SyntaxError"
+  "prototype" --- data ref(@globalThis.SyntaxError.prototype)
+@globalThis.TypeError typeof=function tag=[object Function] ctor=1 ext=1 proto=@globalThis.Error
+  "length" --C data num:1
+  "name" --C data str:"TypeError"
+  "prototype" --- data ref(@globalThis.TypeError.prototype)
+@globalThis.URIError typeof=function tag=[object Function] ctor=1 ext=1 proto=@globalThis.Error
+  "length" --C data num:1
+  "name" --C data str:"URIError"
+  "prototype" --- data ref(@globalThis.URIError.prototype)
+@globalThis.AggregateError typeof=function tag=[object Function] ctor=1 ext=1 proto=@globalThis.Error
+  "length" --C data num:2
+  "name" --C data str:"AggregateError"
+  "prototype" --- data ref(@globalThis.AggregateError.prototype)
+@globalThis.Proxy typeof=function tag=[object Function] ctor=1 ext=1 proto=@globalThis.Function.prototype
+  "length" --C data num:2
+  "name" --C data str:"Proxy"
+  "revocable" W-C data fn("revocable",2,0)
+@globalThis.Reflect typeof=object tag=[object Reflect] ctor=0 ext=1 proto=@globalThis.Object.prototype
+  "apply" W-C data fn("apply",3,0)
+  "construct" W-C data fn("construct",2,0)
+  "defineProperty" W-C data fn("defineProperty",3,0)
+  "deleteProperty" W-C data fn("deleteProperty",2,0)
+  "get" W-C data fn("get",2,0)
+  "getOwnPropertyDescriptor" W-C data fn("getOwnPropertyDescriptor",2,0)
+  "getPrototypeOf" W-C data fn("getPrototypeOf",1,0)
+  "has" W-C data fn("has",2,0)
+  "isExtensible" W-C data fn("isExtensible",1,0)
+  "ownKeys" W-C data fn("ownKeys",1,0)
+  "preventExtensions" W-C data fn("preventExtensions",1,0)
+  "set" W-C data fn("set",3,0)
+  "setPrototypeOf" W-C data fn("setPrototypeOf",2,0)
+  @@Symbol.toStringTag --C data str:"Reflect"
+@globalThis.JSON typeof=object tag=[object JSON] ctor=0 ext=1 proto=@globalThis.Object.prototype
+  "parse" W-C data fn("parse",2,0)
+  "stringify" W-C data fn("stringify",3,0)
+  "isRawJSON" W-C data fn("isRawJSON",1,0)
+  "rawJSON" W-C data fn("rawJSON",1,0)
+  @@Symbol.toStringTag --C data str:"JSON"
+@globalThis.Math typeof=object tag=[object Math] ctor=0 ext=1 proto=@globalThis.Object.prototype
+  "E" --- data num:2.718281828459045
+  "LN2" --- data num:0.6931471805599453
+  "LN10" --- data num:2.302585092994046
+  "LOG2E" --- data num:1.4426950408889634
+  "LOG10E" --- data num:0.4342944819032518
+  "PI" --- data num:3.141592653589793
+  "SQRT1_2" --- data num:0.7071067811865476
+  "SQRT2" --- data num:1.4142135623730951
+  "abs" W-C data fn("abs",1,0)
+  "acos" W-C data fn("acos",1,0)
+  "asin" W-C data fn("asin",1,0)
+  "atan" W-C data fn("atan",1,0)
+  "acosh" W-C data fn("acosh",1,0)
+  "asinh" W-C data fn("asinh",1,0)
+  "atanh" W-C data fn("atanh",1,0)
+  "atan2" W-C data fn("atan2",2,0)
+  "cbrt" W-C data fn("cbrt",1,0)
+  "ceil" W-C data fn("ceil",1,0)
+  "clz32" W-C data fn("clz32",1,0)
+  "cos" W-C data fn("cos",1,0)
+  "cosh" W-C data fn("cosh",1,0)
+  "exp" W-C data fn("exp",1,0)
+  "expm1" W-C data fn("expm1",1,0)
+  "floor" W-C data fn("floor",1,0)
+  "fround" W-C data fn("fround",1,0)
+  "hypot" W-C data fn("hypot",2,0)
+  "log" W-C data fn("log",1,0)
+  "log10" W-C data fn("log10",1,0)
+  "log1p" W-C data fn("log1p",1,0)
+  "log2" W-C data fn("log2",1,0)
+  "max" W-C data fn("max",2,0)
+  "min" W-C data fn("min",2,0)
+  "pow" W-C data fn("pow",2,0)
+  "random" W-C data fn("random",0,0)
+  "round" W-C data fn("round",1,0)
+  "sign" W-C data fn("sign",1,0)
+  "sin" W-C data fn("sin",1,0)
+  "sinh" W-C data fn("sinh",1,0)
+  "sqrt" W-C data fn("sqrt",1,0)
+  "tan" W-C data fn("tan",1,0)
+  "tanh" W-C data fn("tanh",1,0)
+  "trunc" W-C data fn("trunc",1,0)
+  "imul" W-C data fn("imul",2,0)
+  "f16round" W-C data fn("f16round",1,0)
+  "sumPrecise" W-C data fn("sumPrecise",1,0)
+  @@Symbol.toStringTag --C data str:"Math"
+@globalThis.Atomics typeof=object tag=[object Atomics] ctor=0 ext=1 proto=@globalThis.Object.prototype
+  "add" W-C data fn("add",3,0)
+  "and" W-C data fn("and",3,0)
+  "compareExchange" W-C data fn("compareExchange",4,0)
+  "exchange" W-C data fn("exchange",3,0)
+  "isLockFree" W-C data fn("isLockFree",1,0)
+  "load" W-C data fn("load",2,0)
+  "notify" W-C data fn("notify",3,0)
+  "or" W-C data fn("or",3,0)
+  "store" W-C data fn("store",3,0)
+  "sub" W-C data fn("sub",3,0)
+  "wait" W-C data fn("wait",4,0)
+  "xor" W-C data fn("xor",3,0)
+  "pause" W-C data fn("pause",0,0)
+  "waitAsync" W-C data fn("waitAsync",4,0)
+  @@Symbol.toStringTag --C data str:"Atomics"
+@globalThis.Int8Array typeof=function tag=[object Function] ctor=1 ext=1 proto=@%TypedArray%
+  "length" --C data num:3
+  "name" --C data str:"Int8Array"
+  "prototype" --- data ref(@globalThis.Int8Array.prototype)
+  "BYTES_PER_ELEMENT" --- data num:1
+@globalThis.Int16Array typeof=function tag=[object Function] ctor=1 ext=1 proto=@%TypedArray%
+  "length" --C data num:3
+  "name" --C data str:"Int16Array"
+  "prototype" --- data ref(@globalThis.Int16Array.prototype)
+  "BYTES_PER_ELEMENT" --- data num:2
+@globalThis.Int32Array typeof=function tag=[object Function] ctor=1 ext=1 proto=@%TypedArray%
+  "length" --C data num:3
+  "name" --C data str:"Int32Array"
+  "prototype" --- data ref(@globalThis.Int32Array.prototype)
+  "BYTES_PER_ELEMENT" --- data num:4
+@globalThis.Uint8Array typeof=function tag=[object Function] ctor=1 ext=1 proto=@%TypedArray%
+  "length" --C data num:3
+  "name" --C data str:"Uint8Array"
+  "prototype" --- data ref(@globalThis.Uint8Array.prototype)
+  "BYTES_PER_ELEMENT" --- data num:1
+  "fromBase64" W-C data fn("fromBase64",1,0)
+  "fromHex" W-C data fn("fromHex",1,0)
+@globalThis.Uint8ClampedArray typeof=function tag=[object Function] ctor=1 ext=1 proto=@%TypedArray%
+  "length" --C data num:3
+  "name" --C data str:"Uint8ClampedArray"
+  "prototype" --- data ref(@globalThis.Uint8ClampedArray.prototype)
+  "BYTES_PER_ELEMENT" --- data num:1
+@globalThis.Uint16Array typeof=function tag=[object Function] ctor=1 ext=1 proto=@%TypedArray%
+  "length" --C data num:3
+  "name" --C data str:"Uint16Array"
+  "prototype" --- data ref(@globalThis.Uint16Array.prototype)
+  "BYTES_PER_ELEMENT" --- data num:2
+@globalThis.Uint32Array typeof=function tag=[object Function] ctor=1 ext=1 proto=@%TypedArray%
+  "length" --C data num:3
+  "name" --C data str:"Uint32Array"
+  "prototype" --- data ref(@globalThis.Uint32Array.prototype)
+  "BYTES_PER_ELEMENT" --- data num:4
+@globalThis.Float16Array typeof=function tag=[object Function] ctor=1 ext=1 proto=@%TypedArray%
+  "length" --C data num:3
+  "name" --C data str:"Float16Array"
+  "prototype" --- data ref(@globalThis.Float16Array.prototype)
+  "BYTES_PER_ELEMENT" --- data num:2
+@globalThis.Float32Array typeof=function tag=[object Function] ctor=1 ext=1 proto=@%TypedArray%
+  "length" --C data num:3
+  "name" --C data str:"Float32Array"
+  "prototype" --- data ref(@globalThis.Float32Array.prototype)
+  "BYTES_PER_ELEMENT" --- data num:4
+@globalThis.Float64Array typeof=function tag=[object Function] ctor=1 ext=1 proto=@%TypedArray%
+  "length" --C data num:3
+  "name" --C data str:"Float64Array"
+  "prototype" --- data ref(@globalThis.Float64Array.prototype)
+  "BYTES_PER_ELEMENT" --- data num:8
+@globalThis.BigInt64Array typeof=function tag=[object Function] ctor=1 ext=1 proto=@%TypedArray%
+  "length" --C data num:3
+  "name" --C data str:"BigInt64Array"
+  "prototype" --- data ref(@globalThis.BigInt64Array.prototype)
+  "BYTES_PER_ELEMENT" --- data num:8
+@globalThis.BigUint64Array typeof=function tag=[object Function] ctor=1 ext=1 proto=@%TypedArray%
+  "length" --C data num:3
+  "name" --C data str:"BigUint64Array"
+  "prototype" --- data ref(@globalThis.BigUint64Array.prototype)
+  "BYTES_PER_ELEMENT" --- data num:8
+@globalThis.DataView typeof=function tag=[object Function] ctor=1 ext=1 proto=@globalThis.Function.prototype
+  "length" --C data num:1
+  "name" --C data str:"DataView"
+  "prototype" --- data ref(@globalThis.DataView.prototype)
+  "BYTES_PER_ELEMENT" --- data num:1
+@globalThis.Date typeof=function tag=[object Function] ctor=1 ext=1 proto=@globalThis.Function.prototype
+  "parse" W-C data fn("parse",1,0)
+  "UTC" W-C data fn("UTC",7,0)
+  "now" W-C data fn("now",0,0)
+  "length" --C data num:7
+  "name" --C data str:"Date"
+  "prototype" --- data ref(@globalThis.Date.prototype)
+@globalThis.Error typeof=function tag=[object Function] ctor=1 ext=1 proto=@globalThis.Function.prototype
+  "length" --C data num:1
+  "name" --C data str:"Error"
+  "prototype" --- data ref(@globalThis.Error.prototype)
+  "stackTraceLimit" WEC data num:100
+  "captureStackTrace" W-C data fn("captureStackTrace",0,0)
+  "isError" W-C data fn("isError",1,0)
+@globalThis.Boolean typeof=function tag=[object Function] ctor=1 ext=1 proto=@globalThis.Function.prototype
+  "length" --C data num:1
+  "name" --C data str:"Boolean"
+  "prototype" --- data ref(@globalThis.Boolean.prototype)
+@globalThis.Map typeof=function tag=[object Function] ctor=1 ext=1 proto=@globalThis.Function.prototype
+  "length" --C data num:0
+  "name" --C data str:"Map"
+  "prototype" --- data ref(@globalThis.Map.prototype)
+  "groupBy" W-C data fn("groupBy",2,0)
+  @@Symbol.species --C acc get=fn("get [Symbol.species]",0,0) set=undefined
+@globalThis.Number typeof=function tag=[object Function] ctor=1 ext=1 proto=@globalThis.Function.prototype
+  "length" --C data num:1
+  "name" --C data str:"Number"
+  "isFinite" W-C data fn("isFinite",1,0)
+  "isNaN" W-C data fn("isNaN",1,0)
+  "isSafeInteger" W-C data fn("isSafeInteger",1,0)
+  "prototype" --- data ref(@globalThis.Number.prototype)
+  "EPSILON" --- data num:2.220446049250313e-16
+  "MAX_VALUE" --- data num:1.7976931348623157e+308
+  "MIN_VALUE" --- data num:5e-324
+  "MAX_SAFE_INTEGER" --- data num:9007199254740991
+  "MIN_SAFE_INTEGER" --- data num:-9007199254740991
+  "NEGATIVE_INFINITY" --- data num:-Infinity
+  "POSITIVE_INFINITY" --- data num:Infinity
+  "NaN" --- data num:NaN
+  "parseInt" W-C data ref(@globalThis.parseInt)
+  "parseFloat" W-C data ref(@globalThis.parseFloat)
+  "isInteger" W-C data fn("isInteger",1,0)
+@globalThis.Set typeof=function tag=[object Function] ctor=1 ext=1 proto=@globalThis.Function.prototype
+  "length" --C data num:0
+  "name" --C data str:"Set"
+  "prototype" --- data ref(@globalThis.Set.prototype)
+  @@Symbol.species --C acc get=fn("get [Symbol.species]",0,0) set=undefined
+@globalThis.WeakMap typeof=function tag=[object Function] ctor=1 ext=1 proto=@globalThis.Function.prototype
+  "length" --C data num:0
+  "name" --C data str:"WeakMap"
+  "prototype" --- data ref(@globalThis.WeakMap.prototype)
+@globalThis.WeakSet typeof=function tag=[object Function] ctor=1 ext=1 proto=@globalThis.Function.prototype
+  "length" --C data num:0
+  "name" --C data str:"WeakSet"
+  "prototype" --- data ref(@globalThis.WeakSet.prototype)
+@globalThis.Object typeof=function tag=[object Function] ctor=1 ext=1 proto=@globalThis.Function.prototype
+  "getPrototypeOf" W-C data fn("getPrototypeOf",1,0)
+  "setPrototypeOf" W-C data fn("setPrototypeOf",2,0)
+  "getOwnPropertyDescriptor" W-C data fn("getOwnPropertyDescriptor",2,0)
+  "getOwnPropertyDescriptors" W-C data fn("getOwnPropertyDescriptors",1,0)
+  "getOwnPropertyNames" W-C data fn("getOwnPropertyNames",1,0)
+  "getOwnPropertySymbols" W-C data fn("getOwnPropertySymbols",1,0)
+  "keys" W-C data fn("keys",1,0)
+  "defineProperty" W-C data fn("defineProperty",3,0)
+  "defineProperties" W-C data fn("defineProperties",2,0)
+  "create" W-C data fn("create",2,0)
+  "seal" W-C data fn("seal",1,0)
+  "freeze" W-C data fn("freeze",1,0)
+  "preventExtensions" W-C data fn("preventExtensions",1,0)
+  "isSealed" W-C data fn("isSealed",1,0)
+  "isFrozen" W-C data fn("isFrozen",1,0)
+  "isExtensible" W-C data fn("isExtensible",1,0)
+  "is" W-C data fn("is",2,0)
+  "assign" W-C data fn("assign",2,0)
+  "values" W-C data fn("values",1,0)
+  "entries" W-C data fn("entries",1,0)
+  "fromEntries" W-C data fn("fromEntries",1,0)
+  "length" --C data num:1
+  "name" --C data str:"Object"
+  "prototype" --- data ref(@globalThis.Object.prototype)
+  "hasOwn" W-C data fn("hasOwn",2,0)
+  "groupBy" W-C data fn("groupBy",2,0)
+@globalThis.Function typeof=function tag=[object Function] ctor=1 ext=1 proto=@globalThis.Function.prototype
+  "length" --C data num:1
+  "name" --C data str:"Function"
+  "prototype" --- data ref(@globalThis.Function.prototype)
+@globalThis.Array typeof=function tag=[object Function] ctor=1 ext=1 proto=@globalThis.Function.prototype
+  "from" W-C data fn("from",1,0)
+  "length" --C data num:1
+  "name" --C data str:"Array"
+  "prototype" --- data ref(@globalThis.Array.prototype)
+  "of" W-C data fn("of",0,0)
+  "isArray" W-C data fn("isArray",1,0)
+  "fromAsync" W-C data fn("fromAsync",1,0)
+  @@Symbol.species --C acc get=fn("get [Symbol.species]",0,0) set=undefined
+@globalThis.RegExp typeof=function tag=[object Function] ctor=1 ext=1 proto=@globalThis.Function.prototype
+  "input" --C acc get=fn("get input",0,0) set=fn("set input",1,0)
+  "$_" --C acc get=fn("get $_",0,0) set=fn("set $_",1,0)
+  "multiline" --C acc get=fn("get multiline",0,0) set=fn("set multiline",1,0)
+  "$*" --C acc get=fn("get $*",0,0) set=fn("set $*",1,0)
+  "lastMatch" --C acc get=fn("get lastMatch",0,0) set=undefined
+  "$&" --C acc get=fn("get $&",0,0) set=undefined
+  "lastParen" --C acc get=fn("get lastParen",0,0) set=undefined
+  "$+" --C acc get=fn("get $+",0,0) set=undefined
+  "leftContext" --C acc get=fn("get leftContext",0,0) set=undefined
+  "$`" --C acc get=fn("get $`",0,0) set=undefined
+  "rightContext" --C acc get=fn("get rightContext",0,0) set=undefined
+  "$'" --C acc get=fn("get $'",0,0) set=undefined
+  "$1" --C acc get=fn("get $1",0,0) set=undefined
+  "$2" --C acc get=fn("get $2",0,0) set=undefined
+  "$3" --C acc get=fn("get $3",0,0) set=undefined
+  "$4" --C acc get=fn("get $4",0,0) set=undefined
+  "$5" --C acc get=fn("get $5",0,0) set=undefined
+  "$6" --C acc get=fn("get $6",0,0) set=undefined
+  "$7" --C acc get=fn("get $7",0,0) set=undefined
+  "$8" --C acc get=fn("get $8",0,0) set=undefined
+  "$9" --C acc get=fn("get $9",0,0) set=undefined
+  "length" --C data num:2
+  "name" --C data str:"RegExp"
+  "prototype" --- data ref(@globalThis.RegExp.prototype)
+  "escape" W-C data fn("escape",1,0)
+  @@Symbol.species --C acc get=fn("get [Symbol.species]",0,0) set=undefined
+@globalThis.Iterator typeof=function tag=[object Function] ctor=1 ext=1 proto=@globalThis.Function.prototype
+  "length" --C data num:0
+  "name" --C data str:"Iterator"
+  "prototype" --- data ref(@globalThis.Iterator.prototype)
+  "from" W-C data fn("from",1,0)
+  "concat" W-C data fn("concat",0,0)
+@globalThis.SharedArrayBuffer typeof=function tag=[object Function] ctor=1 ext=1 proto=@globalThis.Function.prototype
+  "length" --C data num:1
+  "name" --C data str:"SharedArrayBuffer"
+  "prototype" --- data ref(@globalThis.SharedArrayBuffer.prototype)
+  @@Symbol.species --C acc get=fn("get [Symbol.species]",0,0) set=undefined
+@globalThis.SuppressedError typeof=function tag=[object Function] ctor=1 ext=1 proto=@globalThis.Error
+  "length" --C data num:3
+  "name" --C data str:"SuppressedError"
+  "prototype" --- data ref(@globalThis.SuppressedError.prototype)
+@globalThis.DisposableStack typeof=function tag=[object Function] ctor=1 ext=1 proto=@globalThis.Function.prototype
+  "length" --C data num:0
+  "name" --C data str:"DisposableStack"
+  "prototype" --- data ref(@globalThis.DisposableStack.prototype)
+@globalThis.AsyncDisposableStack typeof=function tag=[object Function] ctor=1 ext=1 proto=@globalThis.Function.prototype
+  "length" --C data num:0
+  "name" --C data str:"AsyncDisposableStack"
+  "prototype" --- data ref(@globalThis.AsyncDisposableStack.prototype)
+@globalThis.String typeof=function tag=[object Function] ctor=1 ext=1 proto=@globalThis.Function.prototype
+  "length" --C data num:1
+  "name" --C data str:"String"
+  "fromCharCode" W-C data fn("fromCharCode",1,0)
+  "fromCodePoint" W-C data fn("fromCodePoint",1,0)
+  "raw" W-C data fn("raw",1,0)
+  "prototype" --- data ref(@globalThis.String.prototype)
+@globalThis.Promise typeof=function tag=[object Function] ctor=1 ext=1 proto=@globalThis.Function.prototype
+  "length" --C data num:1
+  "name" --C data str:"Promise"
+  "resolve" W-C data fn("resolve",1,0)
+  "reject" W-C data fn("reject",1,0)
+  "race" W-C data fn("race",1,0)
+  "all" W-C data fn("all",1,0)
+  "allSettled" W-C data fn("allSettled",1,0)
+  "any" W-C data fn("any",1,0)
+  "withResolvers" W-C data fn("withResolvers",0,0)
+  "prototype" --- data ref(@globalThis.Promise.prototype)
+  "try" W-C data fn("try",1,0)
+  @@Symbol.species --C acc get=fn("get [Symbol.species]",0,0) set=undefined
+@globalThis.BigInt typeof=function tag=[object Function] ctor=1 ext=1 proto=@globalThis.Function.prototype
+  "asUintN" W-C data fn("asUintN",2,0)
+  "asIntN" W-C data fn("asIntN",2,0)
+  "length" --C data num:1
+  "name" --C data str:"BigInt"
+  "prototype" --- data ref(@globalThis.BigInt.prototype)
+@globalThis.Symbol typeof=function tag=[object Function] ctor=1 ext=1 proto=@globalThis.Function.prototype
+  "for" W-C data fn("for",1,0)
+  "keyFor" W-C data fn("keyFor",1,0)
+  "length" --C data num:0
+  "name" --C data str:"Symbol"
+  "prototype" --- data ref(@globalThis.Symbol.prototype)
+  "hasInstance" --- data sym:Symbol.hasInstance
+  "isConcatSpreadable" --- data sym:Symbol.isConcatSpreadable
+  "asyncIterator" --- data sym:Symbol.asyncIterator
+  "iterator" --- data sym:Symbol.iterator
+  "match" --- data sym:Symbol.match
+  "matchAll" --- data sym:Symbol.matchAll
+  "replace" --- data sym:Symbol.replace
+  "search" --- data sym:Symbol.search
+  "species" --- data sym:Symbol.species
+  "split" --- data sym:Symbol.split
+  "toPrimitive" --- data sym:Symbol.toPrimitive
+  "toStringTag" --- data sym:Symbol.toStringTag
+  "unscopables" --- data sym:Symbol.unscopables
+  "dispose" --- data sym:Symbol.dispose
+  "asyncDispose" --- data sym:Symbol.asyncDispose
+@globalThis.WeakRef typeof=function tag=[object Function] ctor=1 ext=1 proto=@globalThis.Function.prototype
+  "length" --C data num:1
+  "name" --C data str:"WeakRef"
+  "prototype" --- data ref(@globalThis.WeakRef.prototype)
+@globalThis.FinalizationRegistry typeof=function tag=[object Function] ctor=1 ext=1 proto=@globalThis.Function.prototype
+  "length" --C data num:1
+  "name" --C data str:"FinalizationRegistry"
+  "prototype" --- data ref(@globalThis.FinalizationRegistry.prototype)
+@globalThis.Intl typeof=object tag=[object Intl] ctor=0 ext=1 proto=@globalThis.Object.prototype
+  "getCanonicalLocales" W-C data fn("getCanonicalLocales",1,0)
+  "supportedValuesOf" W-C data fn("supportedValuesOf",1,0)
+  "Collator" W-C data ref(@globalThis.Intl.Collator)
+  "DateTimeFormat" W-C data ref(@globalThis.Intl.DateTimeFormat)
+  "DisplayNames" W-C data ref(@globalThis.Intl.DisplayNames)
+  "DurationFormat" W-C data ref(@globalThis.Intl.DurationFormat)
+  "ListFormat" W-C data ref(@globalThis.Intl.ListFormat)
+  "Locale" W-C data ref(@globalThis.Intl.Locale)
+  "NumberFormat" W-C data ref(@globalThis.Intl.NumberFormat)
+  "PluralRules" W-C data ref(@globalThis.Intl.PluralRules)
+  "RelativeTimeFormat" W-C data ref(@globalThis.Intl.RelativeTimeFormat)
+  "Segmenter" W-C data ref(@globalThis.Intl.Segmenter)
+  @@Symbol.toStringTag --C data str:"Intl"
+@globalThis.WebAssembly typeof=object tag=[object WebAssembly] ctor=0 ext=1 proto=@globalThis.Object.prototype
+  "CompileError" W-C data ref(@globalThis.WebAssembly.CompileError)
+  "Exception" W-C data ref(@globalThis.WebAssembly.Exception)
+  "Global" W-C data ref(@globalThis.WebAssembly.Global)
+  "Instance" W-C data ref(@globalThis.WebAssembly.Instance)
+  "LinkError" W-C data ref(@globalThis.WebAssembly.LinkError)
+  "Memory" W-C data ref(@globalThis.WebAssembly.Memory)
+  "Module" W-C data ref(@globalThis.WebAssembly.Module)
+  "RuntimeError" W-C data ref(@globalThis.WebAssembly.RuntimeError)
+  "Table" W-C data ref(@globalThis.WebAssembly.Table)
+  "Tag" W-C data ref(@globalThis.WebAssembly.Tag)
+  "compile" WEC data fn("compile",1,0)
+  "instantiate" WEC data fn("instantiate",1,0)
+  "validate" WEC data fn("validate",1,0)
+  "JSTag" -EC acc get=fn("get JSTag",0,0) set=undefined
+  @@Symbol.toStringTag --C data str:"WebAssembly"
+@globalThis.ArrayBuffer.prototype typeof=object tag=[object ArrayBuffer] ctor=0 ext=1 proto=@globalThis.Object.prototype
+  "slice" W-C data fn("slice",2,0)
+  "byteLength" --C acc get=fn("get byteLength",0,0) set=undefined
+  "resize" W-C data fn("resize",1,0)
+  "transfer" W-C data fn("transfer",0,0)
+  "transferToFixedLength" W-C data fn("transferToFixedLength",0,0)
+  "resizable" --C acc get=fn("get resizable",0,0) set=undefined
+  "maxByteLength" --C acc get=fn("get maxByteLength",0,0) set=undefined
+  "detached" --C acc get=fn("get detached",0,0) set=undefined
+  "constructor" W-C data ref(@globalThis.ArrayBuffer)
+  @@Symbol.toStringTag --C data str:"ArrayBuffer"
+@globalThis.EvalError.prototype typeof=object tag=[object Object] ctor=0 ext=1 proto=@globalThis.Error.prototype
+  "name" W-C data str:"EvalError"
+  "message" W-C data str:""
+  "constructor" W-C data ref(@globalThis.EvalError)
+@globalThis.RangeError.prototype typeof=object tag=[object Object] ctor=0 ext=1 proto=@globalThis.Error.prototype
+  "name" W-C data str:"RangeError"
+  "message" W-C data str:""
+  "constructor" W-C data ref(@globalThis.RangeError)
+@globalThis.ReferenceError.prototype typeof=object tag=[object Object] ctor=0 ext=1 proto=@globalThis.Error.prototype
+  "name" W-C data str:"ReferenceError"
+  "message" W-C data str:""
+  "constructor" W-C data ref(@globalThis.ReferenceError)
+@globalThis.SyntaxError.prototype typeof=object tag=[object Object] ctor=0 ext=1 proto=@globalThis.Error.prototype
+  "name" W-C data str:"SyntaxError"
+  "message" W-C data str:""
+  "constructor" W-C data ref(@globalThis.SyntaxError)
+@globalThis.TypeError.prototype typeof=object tag=[object Object] ctor=0 ext=1 proto=@globalThis.Error.prototype
+  "name" W-C data str:"TypeError"
+  "message" W-C data str:""
+  "constructor" W-C data ref(@globalThis.TypeError)
+@globalThis.URIError.prototype typeof=object tag=[object Object] ctor=0 ext=1 proto=@globalThis.Error.prototype
+  "name" W-C data str:"URIError"
+  "message" W-C data str:""
+  "constructor" W-C data ref(@globalThis.URIError)
+@globalThis.AggregateError.prototype typeof=object tag=[object Object] ctor=0 ext=1 proto=@globalThis.Error.prototype
+  "name" W-C data str:"AggregateError"
+  "message" W-C data str:""
+  "constructor" W-C data ref(@globalThis.AggregateError)
+@globalThis.Int8Array.prototype typeof=object tag=[object Object] ctor=0 ext=1 proto=@%TypedArray%.prototype
+  "BYTES_PER_ELEMENT" --- data num:1
+  "constructor" W-C data ref(@globalThis.Int8Array)
+@globalThis.Int16Array.prototype typeof=object tag=[object Object] ctor=0 ext=1 proto=@%TypedArray%.prototype
+  "BYTES_PER_ELEMENT" --- data num:2
+  "constructor" W-C data ref(@globalThis.Int16Array)
+@globalThis.Int32Array.prototype typeof=object tag=[object Object] ctor=0 ext=1 proto=@%TypedArray%.prototype
+  "BYTES_PER_ELEMENT" --- data num:4
+  "constructor" W-C data ref(@globalThis.Int32Array)
+@globalThis.Uint8Array.prototype typeof=object tag=[object Object] ctor=0 ext=1 proto=@%TypedArray%.prototype
+  "BYTES_PER_ELEMENT" --- data num:1
+  "setFromBase64" W-C data fn("setFromBase64",1,0)
+  "setFromHex" W-C data fn("setFromHex",1,0)
+  "toBase64" W-C data fn("toBase64",0,0)
+  "toHex" W-C data fn("toHex",0,0)
+  "constructor" W-C data ref(@globalThis.Uint8Array)
+@globalThis.Uint8ClampedArray.prototype typeof=object tag=[object Object] ctor=0 ext=1 proto=@%TypedArray%.prototype
+  "BYTES_PER_ELEMENT" --- data num:1
+  "constructor" W-C data ref(@globalThis.Uint8ClampedArray)
+@globalThis.Uint16Array.prototype typeof=object tag=[object Object] ctor=0 ext=1 proto=@%TypedArray%.prototype
+  "BYTES_PER_ELEMENT" --- data num:2
+  "constructor" W-C data ref(@globalThis.Uint16Array)
+@globalThis.Uint32Array.prototype typeof=object tag=[object Object] ctor=0 ext=1 proto=@%TypedArray%.prototype
+  "BYTES_PER_ELEMENT" --- data num:4
+  "constructor" W-C data ref(@globalThis.Uint32Array)
+@globalThis.Float16Array.prototype typeof=object tag=[object Object] ctor=0 ext=1 proto=@%TypedArray%.prototype
+  "BYTES_PER_ELEMENT" --- data num:2
+  "constructor" W-C data ref(@globalThis.Float16Array)
+@globalThis.Float32Array.prototype typeof=object tag=[object Object] ctor=0 ext=1 proto=@%TypedArray%.prototype
+  "BYTES_PER_ELEMENT" --- data num:4
+  "constructor" W-C data ref(@globalThis.Float32Array)
+@globalThis.Float64Array.prototype typeof=object tag=[object Object] ctor=0 ext=1 proto=@%TypedArray%.prototype
+  "BYTES_PER_ELEMENT" --- data num:8
+  "constructor" W-C data ref(@globalThis.Float64Array)
+@globalThis.BigInt64Array.prototype typeof=object tag=[object Object] ctor=0 ext=1 proto=@%TypedArray%.prototype
+  "BYTES_PER_ELEMENT" --- data num:8
+  "constructor" W-C data ref(@globalThis.BigInt64Array)
+@globalThis.BigUint64Array.prototype typeof=object tag=[object Object] ctor=0 ext=1 proto=@%TypedArray%.prototype
+  "BYTES_PER_ELEMENT" --- data num:8
+  "constructor" W-C data ref(@globalThis.BigUint64Array)
+@globalThis.DataView.prototype typeof=object tag=[object DataView] ctor=0 ext=1 proto=@globalThis.Object.prototype
+  "getInt8" W-C data fn("getInt8",1,0)
+  "getUint8" W-C data fn("getUint8",1,0)
+  "getInt16" W-C data fn("getInt16",1,0)
+  "getUint16" W-C data fn("getUint16",1,0)
+  "getInt32" W-C data fn("getInt32",1,0)
+  "getUint32" W-C data fn("getUint32",1,0)
+  "getFloat16" W-C data fn("getFloat16",1,0)
+  "getFloat32" W-C data fn("getFloat32",1,0)
+  "getFloat64" W-C data fn("getFloat64",1,0)
+  "getBigInt64" W-C data fn("getBigInt64",1,0)
+  "getBigUint64" W-C data fn("getBigUint64",1,0)
+  "setInt8" W-C data fn("setInt8",2,0)
+  "setUint8" W-C data fn("setUint8",2,0)
+  "setInt16" W-C data fn("setInt16",2,0)
+  "setUint16" W-C data fn("setUint16",2,0)
+  "setInt32" W-C data fn("setInt32",2,0)
+  "setUint32" W-C data fn("setUint32",2,0)
+  "setFloat16" W-C data fn("setFloat16",2,0)
+  "setFloat32" W-C data fn("setFloat32",2,0)
+  "setFloat64" W-C data fn("setFloat64",2,0)
+  "setBigInt64" W-C data fn("setBigInt64",2,0)
+  "setBigUint64" W-C data fn("setBigUint64",2,0)
+  "buffer" --C acc get=fn("get buffer",0,0) set=undefined
+  "byteOffset" --C acc get=fn("get byteOffset",0,0) set=undefined
+  "byteLength" --C acc get=fn("get byteLength",0,0) set=undefined
+  "constructor" W-C data ref(@globalThis.DataView)
+  @@Symbol.toStringTag --C data str:"DataView"
+@globalThis.Date.prototype typeof=object tag=[object Object] ctor=0 ext=1 proto=@globalThis.Object.prototype
+  "toString" W-C data fn("toString",0,0)
+  "toISOString" W-C data fn("toISOString",0,0)
+  "toDateString" W-C data fn("toDateString",0,0)
+  "toTimeString" W-C data fn("toTimeString",0,0)
+  "toLocaleString" W-C data fn("toLocaleString",0,0)
+  "toLocaleDateString" W-C data fn("toLocaleDateString",0,0)
+  "toLocaleTimeString" W-C data fn("toLocaleTimeString",0,0)
+  "valueOf" W-C data fn("valueOf",0,0)
+  "getTime" W-C data fn("getTime",0,0)
+  "getFullYear" W-C data fn("getFullYear",0,0)
+  "getUTCFullYear" W-C data fn("getUTCFullYear",0,0)
+  "getMonth" W-C data fn("getMonth",0,0)
+  "getUTCMonth" W-C data fn("getUTCMonth",0,0)
+  "getDate" W-C data fn("getDate",0,0)
+  "getUTCDate" W-C data fn("getUTCDate",0,0)
+  "getDay" W-C data fn("getDay",0,0)
+  "getUTCDay" W-C data fn("getUTCDay",0,0)
+  "getHours" W-C data fn("getHours",0,0)
+  "getUTCHours" W-C data fn("getUTCHours",0,0)
+  "getMinutes" W-C data fn("getMinutes",0,0)
+  "getUTCMinutes" W-C data fn("getUTCMinutes",0,0)
+  "getSeconds" W-C data fn("getSeconds",0,0)
+  "getUTCSeconds" W-C data fn("getUTCSeconds",0,0)
+  "getMilliseconds" W-C data fn("getMilliseconds",0,0)
+  "getUTCMilliseconds" W-C data fn("getUTCMilliseconds",0,0)
+  "getTimezoneOffset" W-C data fn("getTimezoneOffset",0,0)
+  "getYear" W-C data fn("getYear",0,0)
+  "setTime" W-C data fn("setTime",1,0)
+  "setMilliseconds" W-C data fn("setMilliseconds",1,0)
+  "setUTCMilliseconds" W-C data fn("setUTCMilliseconds",1,0)
+  "setSeconds" W-C data fn("setSeconds",2,0)
+  "setUTCSeconds" W-C data fn("setUTCSeconds",2,0)
+  "setMinutes" W-C data fn("setMinutes",3,0)
+  "setUTCMinutes" W-C data fn("setUTCMinutes",3,0)
+  "setHours" W-C data fn("setHours",4,0)
+  "setUTCHours" W-C data fn("setUTCHours",4,0)
+  "setDate" W-C data fn("setDate",1,0)
+  "setUTCDate" W-C data fn("setUTCDate",1,0)
+  "setMonth" W-C data fn("setMonth",2,0)
+  "setUTCMonth" W-C data fn("setUTCMonth",2,0)
+  "setFullYear" W-C data fn("setFullYear",3,0)
+  "setUTCFullYear" W-C data fn("setUTCFullYear",3,0)
+  "setYear" W-C data fn("setYear",1,0)
+  "toJSON" W-C data fn("toJSON",1,0)
+  "toUTCString" W-C data fn("toUTCString",0,0)
+  "toGMTString" W-C data ref(@globalThis.Date.prototype.toUTCString)
+  "constructor" W-C data ref(@globalThis.Date)
+  @@Symbol.toPrimitive --C data fn("[Symbol.toPrimitive]",1,0)
+@globalThis.Error.prototype typeof=object tag=[object Object] ctor=0 ext=1 proto=@globalThis.Object.prototype
+  "toString" W-C data fn("toString",0,0)
+  "name" W-C data str:"Error"
+  "message" W-C data str:""
+  "constructor" W-C data ref(@globalThis.Error)
+@globalThis.Boolean.prototype typeof=object tag=[object Boolean] ctor=0 ext=1 proto=@globalThis.Object.prototype
+  "toString" W-C data fn("toString",0,0)
+  "valueOf" W-C data fn("valueOf",0,0)
+  "constructor" W-C data ref(@globalThis.Boolean)
+@globalThis.Map.prototype typeof=object tag=[object Map] ctor=0 ext=1 proto=@globalThis.Object.prototype
+  "clear" W-C data fn("clear",0,0)
+  "delete" W-C data fn("delete",1,0)
+  "entries" W-C data fn("entries",0,0)
+  "forEach" W-C data fn("forEach",1,0)
+  "get" W-C data fn("get",1,0)
+  "has" W-C data fn("has",1,0)
+  "keys" W-C data fn("keys",0,0)
+  "set" W-C data fn("set",2,0)
+  "getOrInsert" W-C data fn("getOrInsert",2,0)
+  "getOrInsertComputed" W-C data fn("getOrInsertComputed",2,0)
+  "size" --C acc get=fn("get size",0,0) set=undefined
+  "values" W-C data fn("values",0,0)
+  "constructor" W-C data ref(@globalThis.Map)
+  @@Symbol.iterator W-C data ref(@globalThis.Map.prototype.entries)
+  @@Symbol.toStringTag --C data str:"Map"
+@globalThis.Number.prototype typeof=object tag=[object Number] ctor=0 ext=1 proto=@globalThis.Object.prototype
+  "toLocaleString" W-C data fn("toLocaleString",0,0)
+  "valueOf" W-C data fn("valueOf",0,0)
+  "toFixed" W-C data fn("toFixed",1,0)
+  "toExponential" W-C data fn("toExponential",1,0)
+  "toPrecision" W-C data fn("toPrecision",1,0)
+  "toString" W-C data fn("toString",1,0)
+  "constructor" W-C data ref(@globalThis.Number)
+@globalThis.Set.prototype typeof=object tag=[object Set] ctor=0 ext=1 proto=@globalThis.Object.prototype
+  "add" W-C data fn("add",1,0)
+  "clear" W-C data fn("clear",0,0)
+  "delete" W-C data fn("delete",1,0)
+  "entries" W-C data fn("entries",0,0)
+  "forEach" W-C data fn("forEach",1,0)
+  "has" W-C data fn("has",1,0)
+  "keys" W-C data fn("values",0,0)
+  "size" --C acc get=fn("get size",0,0) set=undefined
+  "values" W-C data ref(@globalThis.Set.prototype.keys)
+  "union" W-C data fn("union",1,0)
+  "intersection" W-C data fn("intersection",1,0)
+  "difference" W-C data fn("difference",1,0)
+  "symmetricDifference" W-C data fn("symmetricDifference",1,0)
+  "isSubsetOf" W-C data fn("isSubsetOf",1,0)
+  "isSupersetOf" W-C data fn("isSupersetOf",1,0)
+  "isDisjointFrom" W-C data fn("isDisjointFrom",1,0)
+  "constructor" W-C data ref(@globalThis.Set)
+  @@Symbol.iterator W-C data ref(@globalThis.Set.prototype.keys)
+  @@Symbol.toStringTag --C data str:"Set"
+@globalThis.WeakMap.prototype typeof=object tag=[object WeakMap] ctor=0 ext=1 proto=@globalThis.Object.prototype
+  "delete" W-C data fn("delete",1,0)
+  "get" W-C data fn("get",1,0)
+  "has" W-C data fn("has",1,0)
+  "set" W-C data fn("set",2,0)
+  "getOrInsert" W-C data fn("getOrInsert",2,0)
+  "getOrInsertComputed" W-C data fn("getOrInsertComputed",2,0)
+  "constructor" W-C data ref(@globalThis.WeakMap)
+  @@Symbol.toStringTag --C data str:"WeakMap"
+@globalThis.WeakSet.prototype typeof=object tag=[object WeakSet] ctor=0 ext=1 proto=@globalThis.Object.prototype
+  "delete" W-C data fn("delete",1,0)
+  "has" W-C data fn("has",1,0)
+  "add" W-C data fn("add",1,0)
+  "constructor" W-C data ref(@globalThis.WeakSet)
+  @@Symbol.toStringTag --C data str:"WeakSet"
+@globalThis.Object.prototype typeof=object tag=[object Object] ctor=0 ext=1 proto=null
+  "toString" W-C data fn("toString",0,0)
+  "toLocaleString" W-C data fn("toLocaleString",0,0)
+  "valueOf" W-C data fn("valueOf",0,0)
+  "hasOwnProperty" W-C data fn("hasOwnProperty",1,0)
+  "propertyIsEnumerable" W-C data fn("propertyIsEnumerable",1,0)
+  "isPrototypeOf" W-C data fn("isPrototypeOf",1,0)
+  "__defineGetter__" W-C data fn("__defineGetter__",2,0)
+  "__defineSetter__" W-C data fn("__defineSetter__",2,0)
+  "__lookupGetter__" W-C data fn("__lookupGetter__",1,0)
+  "__lookupSetter__" W-C data fn("__lookupSetter__",1,0)
+  "__proto__" --C acc get=fn("get __proto__",0,0) set=fn("set __proto__",0,0)
+  "constructor" W-C data ref(@globalThis.Object)
+@globalThis.Function.prototype typeof=function tag=[object Function] ctor=0 ext=1 proto=@globalThis.Object.prototype
+  "length" --C data num:0
+  "name" --C data str:""
+  "toString" W-C data fn("toString",0,0)
+  "apply" W-C data fn("apply",2,0)
+  "call" W-C data fn("call",1,0)
+  "bind" W-C data fn("bind",1,0)
+  "arguments" --C acc get=fn("get arguments",0,0) set=fn("set arguments",1,0)
+  "caller" --C acc get=fn("get caller",0,0) set=fn("set caller",1,0)
+  "constructor" W-C data ref(@globalThis.Function)
+  @@Symbol.hasInstance --- data fn("[Symbol.hasInstance]",1,0)
+@globalThis.Array.prototype typeof=object tag=[object Array] ctor=0 ext=1 proto=@globalThis.Object.prototype
+  "length" W-- data num:0
+  "toString" W-C data ref(@%TypedArray%.prototype.toString)
+  "values" W-C data fn("values",0,0)
+  "toLocaleString" W-C data fn("toLocaleString",0,0)
+  "concat" W-C data fn("concat",1,0)
+  "fill" W-C data fn("fill",1,0)
+  "join" W-C data fn("join",1,0)
+  "pop" W-C data fn("pop",0,0)
+  "push" W-C data fn("push",1,0)
+  "reverse" W-C data fn("reverse",0,0)
+  "shift" W-C data fn("shift",0,0)
+  "slice" W-C data fn("slice",2,0)
+  "sort" W-C data fn("sort",1,0)
+  "splice" W-C data fn("splice",2,0)
+  "unshift" W-C data fn("unshift",1,0)
+  "every" W-C data fn("every",1,0)
+  "forEach" W-C data fn("forEach",1,0)
+  "some" W-C data fn("some",1,0)
+  "indexOf" W-C data fn("indexOf",1,0)
+  "lastIndexOf" W-C data fn("lastIndexOf",1,0)
+  "filter" W-C data fn("filter",1,0)
+  "flat" W-C data fn("flat",0,0)
+  "flatMap" W-C data fn("flatMap",1,0)
+  "reduce" W-C data fn("reduce",1,0)
+  "reduceRight" W-C data fn("reduceRight",1,0)
+  "map" W-C data fn("map",1,0)
+  "keys" W-C data fn("keys",0,0)
+  "entries" W-C data fn("entries",0,0)
+  "find" W-C data fn("find",1,0)
+  "findLast" W-C data fn("findLast",1,0)
+  "findIndex" W-C data fn("findIndex",1,0)
+  "findLastIndex" W-C data fn("findLastIndex",1,0)
+  "includes" W-C data fn("includes",1,0)
+  "copyWithin" W-C data fn("copyWithin",2,0)
+  "at" W-C data fn("at",1,0)
+  "toReversed" W-C data fn("toReversed",0,0)
+  "toSorted" W-C data fn("toSorted",1,0)
+  "toSpliced" W-C data fn("toSpliced",2,0)
+  "with" W-C data fn("with",2,0)
+  "constructor" W-C data ref(@globalThis.Array)
+  @@Symbol.iterator W-C data ref(@globalThis.Array.prototype.values)
+  @@Symbol.unscopables --C data ref(@globalThis.Array.prototype.[Symbol.unscopables])
+@globalThis.RegExp.prototype typeof=object tag=[object Object] ctor=0 ext=1 proto=@globalThis.Object.prototype
+  "compile" W-C data fn("compile",2,0)
+  "exec" W-C data fn("exec",1,0)
+  "toString" W-C data fn("toString",0,0)
+  "global" --C acc get=fn("get global",0,0) set=undefined
+  "dotAll" --C acc get=fn("get dotAll",0,0) set=undefined
+  "hasIndices" --C acc get=fn("get hasIndices",0,0) set=undefined
+  "ignoreCase" --C acc get=fn("get ignoreCase",0,0) set=undefined
+  "multiline" --C acc get=fn("get multiline",0,0) set=undefined
+  "sticky" --C acc get=fn("get sticky",0,0) set=undefined
+  "unicode" --C acc get=fn("get unicode",0,0) set=undefined
+  "unicodeSets" --C acc get=fn("get unicodeSets",0,0) set=undefined
+  "source" --C acc get=fn("get source",0,0) set=undefined
+  "flags" --C acc get=fn("get flags",0,0) set=undefined
+  "test" W-C data fn("test",1,0)
+  "constructor" W-C data ref(@globalThis.RegExp)
+  @@Symbol.match W-C data fn("[Symbol.match]",1,0)
+  @@Symbol.matchAll W-C data fn("[Symbol.matchAll]",1,0)
+  @@Symbol.replace W-C data fn("[Symbol.replace]",2,0)
+  @@Symbol.search W-C data fn("[Symbol.search]",1,0)
+  @@Symbol.split W-C data fn("[Symbol.split]",2,0)
+@globalThis.Iterator.prototype typeof=object tag=[object Iterator] ctor=0 ext=1 proto=@globalThis.Object.prototype
+  "constructor" --C acc get=fn("get constructor",0,0) set=fn("set constructor",1,0)
+  "toArray" W-C data fn("toArray",0,0)
+  "forEach" W-C data fn("forEach",1,0)
+  "some" W-C data fn("some",1,0)
+  "every" W-C data fn("every",1,0)
+  "find" W-C data fn("find",1,0)
+  "reduce" W-C data fn("reduce",1,0)
+  "map" W-C data fn("map",1,0)
+  "filter" W-C data fn("filter",1,0)
+  "take" W-C data fn("take",1,0)
+  "drop" W-C data fn("drop",1,0)
+  "flatMap" W-C data fn("flatMap",1,0)
+  @@Symbol.iterator W-C data fn("[Symbol.iterator]",0,0)
+  @@Symbol.toStringTag --C acc get=fn("get ",0,0) set=fn("set ",1,0)
+  @@Symbol.dispose W-C data fn("[Symbol.dispose]",0,0)
+@globalThis.SharedArrayBuffer.prototype typeof=object tag=[object SharedArrayBuffer] ctor=0 ext=1 proto=@globalThis.Object.prototype
+  "slice" W-C data fn("slice",2,0)
+  "byteLength" --C acc get=fn("get byteLength",0,0) set=undefined
+  "grow" W-C data fn("grow",1,0)
+  "growable" --C acc get=fn("get growable",0,0) set=undefined
+  "maxByteLength" --C acc get=fn("get maxByteLength",0,0) set=undefined
+  "constructor" W-C data ref(@globalThis.SharedArrayBuffer)
+  @@Symbol.toStringTag --C data str:"SharedArrayBuffer"
+@globalThis.SuppressedError.prototype typeof=object tag=[object Object] ctor=0 ext=1 proto=@globalThis.Error.prototype
+  "name" W-C data str:"SuppressedError"
+  "message" W-C data str:""
+  "constructor" W-C data ref(@globalThis.SuppressedError)
+@globalThis.DisposableStack.prototype typeof=object tag=[object DisposableStack] ctor=0 ext=1 proto=@globalThis.Object.prototype
+  "adopt" W-C data fn("adopt",2,0)
+  "defer" W-C data fn("defer",1,0)
+  "dispose" W-C data fn("dispose",0,0)
+  "disposed" --C acc get=fn("get disposed",0,0) set=undefined
+  "use" W-C data fn("use",1,0)
+  "move" W-C data fn("move",0,0)
+  "constructor" W-C data ref(@globalThis.DisposableStack)
+  @@Symbol.dispose W-C data ref(@globalThis.DisposableStack.prototype.dispose)
+  @@Symbol.toStringTag --C data str:"DisposableStack"
+@globalThis.AsyncDisposableStack.prototype typeof=object tag=[object AsyncDisposableStack] ctor=0 ext=1 proto=@globalThis.Object.prototype
+  "adopt" W-C data fn("adopt",2,0)
+  "defer" W-C data fn("defer",1,0)
+  "disposeAsync" W-C data fn("disposeAsync",0,0)
+  "disposed" --C acc get=fn("get disposed",0,0) set=undefined
+  "move" W-C data fn("move",0,0)
+  "use" W-C data fn("use",1,0)
+  "constructor" W-C data ref(@globalThis.AsyncDisposableStack)
+  @@Symbol.asyncDispose W-C data ref(@globalThis.AsyncDisposableStack.prototype.disposeAsync)
+  @@Symbol.toStringTag --C data str:"AsyncDisposableStack"
+@globalThis.String.prototype typeof=object tag=[object String] ctor=0 ext=1 proto=@globalThis.Object.prototype
+  "length" --- data num:0
+  "match" W-C data fn("match",1,0)
+  "matchAll" W-C data fn("matchAll",1,0)
+  "search" W-C data fn("search",1,0)
+  "split" W-C data fn("split",2,0)
+  "anchor" W-C data fn("anchor",1,0)
+  "big" W-C data fn("big",0,0)
+  "bold" W-C data fn("bold",0,0)
+  "blink" W-C data fn("blink",0,0)
+  "fixed" W-C data fn("fixed",0,0)
+  "fontcolor" W-C data fn("fontcolor",1,0)
+  "fontsize" W-C data fn("fontsize",1,0)
+  "italics" W-C data fn("italics",0,0)
+  "link" W-C data fn("link",1,0)
+  "small" W-C data fn("small",0,0)
+  "strike" W-C data fn("strike",0,0)
+  "sub" W-C data fn("sub",0,0)
+  "sup" W-C data fn("sup",0,0)
+  "toString" W-C data fn("toString",0,0)
+  "valueOf" W-C data fn("valueOf",0,0)
+  "charAt" W-C data fn("charAt",1,0)
+  "charCodeAt" W-C data fn("charCodeAt",1,0)
+  "codePointAt" W-C data fn("codePointAt",1,0)
+  "concat" W-C data fn("concat",1,0)
+  "indexOf" W-C data fn("indexOf",1,0)
+  "lastIndexOf" W-C data fn("lastIndexOf",1,0)
+  "replace" W-C data fn("replace",2,0)
+  "replaceAll" W-C data fn("replaceAll",2,0)
+  "repeat" W-C data fn("repeat",1,0)
+  "padStart" W-C data fn("padStart",1,0)
+  "padEnd" W-C data fn("padEnd",1,0)
+  "slice" W-C data fn("slice",2,0)
+  "substr" W-C data fn("substr",2,0)
+  "at" W-C data fn("at",1,0)
+  "substring" W-C data fn("substring",2,0)
+  "toLowerCase" W-C data fn("toLowerCase",0,0)
+  "toUpperCase" W-C data fn("toUpperCase",0,0)
+  "localeCompare" W-C data fn("localeCompare",1,0)
+  "toLocaleLowerCase" W-C data fn("toLocaleLowerCase",0,0)
+  "toLocaleUpperCase" W-C data fn("toLocaleUpperCase",0,0)
+  "trim" W-C data fn("trim",0,0)
+  "startsWith" W-C data fn("startsWith",1,0)
+  "endsWith" W-C data fn("endsWith",1,0)
+  "includes" W-C data fn("includes",1,0)
+  "normalize" W-C data fn("normalize",0,0)
+  "trimStart" W-C data fn("trimStart",0,0)
+  "trimLeft" W-C data ref(@globalThis.String.prototype.trimStart)
+  "trimEnd" W-C data fn("trimEnd",0,0)
+  "trimRight" W-C data ref(@globalThis.String.prototype.trimEnd)
+  "isWellFormed" W-C data fn("isWellFormed",0,0)
+  "toWellFormed" W-C data fn("toWellFormed",0,0)
+  "constructor" W-C data ref(@globalThis.String)
+  @@Symbol.iterator W-C data fn("[Symbol.iterator]",0,0)
+@globalThis.Promise.prototype typeof=object tag=[object Promise] ctor=0 ext=1 proto=@globalThis.Object.prototype
+  "finally" W-C data fn("finally",1,0)
+  "then" W-C data fn("then",2,0)
+  "catch" W-C data fn("catch",1,0)
+  "constructor" W-C data ref(@globalThis.Promise)
+  @@Symbol.toStringTag --C data str:"Promise"
+@globalThis.BigInt.prototype typeof=object tag=[object BigInt] ctor=0 ext=1 proto=@globalThis.Object.prototype
+  "toString" W-C data fn("toString",0,0)
+  "toLocaleString" W-C data fn("toLocaleString",0,0)
+  "valueOf" W-C data fn("valueOf",0,0)
+  "constructor" W-C data ref(@globalThis.BigInt)
+  @@Symbol.toStringTag --C data str:"BigInt"
+@globalThis.Symbol.prototype typeof=object tag=[object Symbol] ctor=0 ext=1 proto=@globalThis.Object.prototype
+  "description" --C acc get=fn("get description",0,0) set=undefined
+  "toString" W-C data fn("toString",0,0)
+  "valueOf" W-C data fn("valueOf",0,0)
+  "constructor" W-C data ref(@globalThis.Symbol)
+  @@Symbol.toPrimitive --C data fn("[Symbol.toPrimitive]",1,0)
+  @@Symbol.toStringTag --C data str:"Symbol"
+@globalThis.WeakRef.prototype typeof=object tag=[object WeakRef] ctor=0 ext=1 proto=@globalThis.Object.prototype
+  "deref" W-C data fn("deref",0,0)
+  "constructor" W-C data ref(@globalThis.WeakRef)
+  @@Symbol.toStringTag --C data str:"WeakRef"
+@globalThis.FinalizationRegistry.prototype typeof=object tag=[object FinalizationRegistry] ctor=0 ext=1 proto=@globalThis.Object.prototype
+  "register" W-C data fn("register",2,0)
+  "unregister" W-C data fn("unregister",1,0)
+  "constructor" W-C data ref(@globalThis.FinalizationRegistry)
+  @@Symbol.toStringTag --C data str:"FinalizationRegistry"
+@globalThis.Intl.Collator typeof=function tag=[object Function] ctor=1 ext=1 proto=@globalThis.Function.prototype
+  "supportedLocalesOf" W-C data fn("supportedLocalesOf",1,0)
+  "length" --C data num:0
+  "name" --C data str:"Collator"
+  "prototype" --- data ref(@globalThis.Intl.Collator.prototype)
+@globalThis.Intl.DateTimeFormat typeof=function tag=[object Function] ctor=1 ext=1 proto=@globalThis.Function.prototype
+  "supportedLocalesOf" W-C data fn("supportedLocalesOf",1,0)
+  "length" --C data num:0
+  "name" --C data str:"DateTimeFormat"
+  "prototype" --- data ref(@globalThis.Intl.DateTimeFormat.prototype)
+@globalThis.Intl.DisplayNames typeof=function tag=[object Function] ctor=1 ext=1 proto=@globalThis.Function.prototype
+  "supportedLocalesOf" W-C data fn("supportedLocalesOf",1,0)
+  "length" --C data num:2
+  "name" --C data str:"DisplayNames"
+  "prototype" --- data ref(@globalThis.Intl.DisplayNames.prototype)
+@globalThis.Intl.DurationFormat typeof=function tag=[object Function] ctor=1 ext=1 proto=@globalThis.Function.prototype
+  "supportedLocalesOf" W-C data fn("supportedLocalesOf",1,0)
+  "length" --C data num:0
+  "name" --C data str:"DurationFormat"
+  "prototype" --- data ref(@globalThis.Intl.DurationFormat.prototype)
+@globalThis.Intl.ListFormat typeof=function tag=[object Function] ctor=1 ext=1 proto=@globalThis.Function.prototype
+  "supportedLocalesOf" W-C data fn("supportedLocalesOf",1,0)
+  "length" --C data num:0
+  "name" --C data str:"ListFormat"
+  "prototype" --- data ref(@globalThis.Intl.ListFormat.prototype)
+@globalThis.Intl.Locale typeof=function tag=[object Function] ctor=1 ext=1 proto=@globalThis.Function.prototype
+  "length" --C data num:1
+  "name" --C data str:"Locale"
+  "prototype" --- data ref(@globalThis.Intl.Locale.prototype)
+@globalThis.Intl.NumberFormat typeof=function tag=[object Function] ctor=1 ext=1 proto=@globalThis.Function.prototype
+  "supportedLocalesOf" W-C data fn("supportedLocalesOf",1,0)
+  "length" --C data num:0
+  "name" --C data str:"NumberFormat"
+  "prototype" --- data ref(@globalThis.Intl.NumberFormat.prototype)
+@globalThis.Intl.PluralRules typeof=function tag=[object Function] ctor=1 ext=1 proto=@globalThis.Function.prototype
+  "supportedLocalesOf" W-C data fn("supportedLocalesOf",1,0)
+  "length" --C data num:0
+  "name" --C data str:"PluralRules"
+  "prototype" --- data ref(@globalThis.Intl.PluralRules.prototype)
+@globalThis.Intl.RelativeTimeFormat typeof=function tag=[object Function] ctor=1 ext=1 proto=@globalThis.Function.prototype
+  "supportedLocalesOf" W-C data fn("supportedLocalesOf",1,0)
+  "length" --C data num:0
+  "name" --C data str:"RelativeTimeFormat"
+  "prototype" --- data ref(@globalThis.Intl.RelativeTimeFormat.prototype)
+@globalThis.Intl.Segmenter typeof=function tag=[object Function] ctor=1 ext=1 proto=@globalThis.Function.prototype
+  "supportedLocalesOf" W-C data fn("supportedLocalesOf",1,0)
+  "length" --C data num:0
+  "name" --C data str:"Segmenter"
+  "prototype" --- data ref(@globalThis.Intl.Segmenter.prototype)
+@globalThis.WebAssembly.CompileError typeof=function tag=[object Function] ctor=1 ext=1 proto=@globalThis.Error
+  "length" --C data num:1
+  "name" --C data str:"CompileError"
+  "prototype" --- data ref(@globalThis.WebAssembly.CompileError.prototype)
+@globalThis.WebAssembly.Exception typeof=function tag=[object Function] ctor=1 ext=1 proto=@globalThis.Function.prototype
+  "length" --C data num:1
+  "name" --C data str:"Exception"
+  "prototype" --- data ref(@globalThis.WebAssembly.Exception.prototype)
+@globalThis.WebAssembly.Global typeof=function tag=[object Function] ctor=1 ext=1 proto=@globalThis.Function.prototype
+  "length" --C data num:1
+  "name" --C data str:"Global"
+  "prototype" --- data ref(@globalThis.WebAssembly.Global.prototype)
+@globalThis.WebAssembly.Instance typeof=function tag=[object Function] ctor=1 ext=1 proto=@globalThis.Function.prototype
+  "length" --C data num:1
+  "name" --C data str:"Instance"
+  "prototype" --- data ref(@globalThis.WebAssembly.Instance.prototype)
+@globalThis.WebAssembly.LinkError typeof=function tag=[object Function] ctor=1 ext=1 proto=@globalThis.Error
+  "length" --C data num:1
+  "name" --C data str:"LinkError"
+  "prototype" --- data ref(@globalThis.WebAssembly.LinkError.prototype)
+@globalThis.WebAssembly.Memory typeof=function tag=[object Function] ctor=1 ext=1 proto=@globalThis.Function.prototype
+  "length" --C data num:1
+  "name" --C data str:"Memory"
+  "prototype" --- data ref(@globalThis.WebAssembly.Memory.prototype)
+@globalThis.WebAssembly.Module typeof=function tag=[object Function] ctor=1 ext=1 proto=@globalThis.Function.prototype
+  "customSections" WEC data fn("customSections",2,0)
+  "imports" WEC data fn("imports",1,0)
+  "exports" WEC data fn("exports",1,0)
+  "length" --C data num:1
+  "name" --C data str:"Module"
+  "prototype" --- data ref(@globalThis.WebAssembly.Module.prototype)
+@globalThis.WebAssembly.RuntimeError typeof=function tag=[object Function] ctor=1 ext=1 proto=@globalThis.Error
+  "length" --C data num:1
+  "name" --C data str:"RuntimeError"
+  "prototype" --- data ref(@globalThis.WebAssembly.RuntimeError.prototype)
+@globalThis.WebAssembly.Table typeof=function tag=[object Function] ctor=1 ext=1 proto=@globalThis.Function.prototype
+  "length" --C data num:1
+  "name" --C data str:"Table"
+  "prototype" --- data ref(@globalThis.WebAssembly.Table.prototype)
+@globalThis.WebAssembly.Tag typeof=function tag=[object Function] ctor=1 ext=1 proto=@globalThis.Function.prototype
+  "length" --C data num:1
+  "name" --C data str:"Tag"
+  "prototype" --- data ref(@globalThis.WebAssembly.Tag.prototype)
+@globalThis.Array.prototype.[Symbol.unscopables] typeof=object tag=[object Object] ctor=0 ext=1 proto=null
+  "at" WEC data bool:true
+  "copyWithin" WEC data bool:true
+  "entries" WEC data bool:true
+  "fill" WEC data bool:true
+  "find" WEC data bool:true
+  "findIndex" WEC data bool:true
+  "findLast" WEC data bool:true
+  "findLastIndex" WEC data bool:true
+  "flat" WEC data bool:true
+  "flatMap" WEC data bool:true
+  "includes" WEC data bool:true
+  "keys" WEC data bool:true
+  "toReversed" WEC data bool:true
+  "toSorted" WEC data bool:true
+  "toSpliced" WEC data bool:true
+  "values" WEC data bool:true
+@globalThis.Intl.Collator.prototype typeof=object tag=[object Intl.Collator] ctor=0 ext=1 proto=@globalThis.Object.prototype
+  "compare" --C acc get=fn("get compare",0,0) set=undefined
+  "resolvedOptions" W-C data fn("resolvedOptions",0,0)
+  "constructor" W-C data ref(@globalThis.Intl.Collator)
+  @@Symbol.toStringTag --C data str:"Intl.Collator"
+@globalThis.Intl.DateTimeFormat.prototype typeof=object tag=[object Intl.DateTimeFormat] ctor=0 ext=1 proto=@globalThis.Object.prototype
+  "format" --C acc get=fn("get format",0,0) set=undefined
+  "formatRange" W-C data fn("formatRange",2,0)
+  "formatRangeToParts" W-C data fn("formatRangeToParts",2,0)
+  "formatToParts" W-C data fn("formatToParts",1,0)
+  "resolvedOptions" W-C data fn("resolvedOptions",0,0)
+  "constructor" W-C data ref(@globalThis.Intl.DateTimeFormat)
+  @@Symbol.toStringTag --C data str:"Intl.DateTimeFormat"
+@globalThis.Intl.DisplayNames.prototype typeof=object tag=[object Intl.DisplayNames] ctor=0 ext=1 proto=@globalThis.Object.prototype
+  "of" W-C data fn("of",1,0)
+  "resolvedOptions" W-C data fn("resolvedOptions",0,0)
+  "constructor" W-C data ref(@globalThis.Intl.DisplayNames)
+  @@Symbol.toStringTag --C data str:"Intl.DisplayNames"
+@globalThis.Intl.DurationFormat.prototype typeof=object tag=[object Intl.DurationFormat] ctor=0 ext=1 proto=@globalThis.Object.prototype
+  "format" W-C data fn("format",1,0)
+  "formatToParts" W-C data fn("formatToParts",1,0)
+  "resolvedOptions" W-C data fn("resolvedOptions",0,0)
+  "constructor" W-C data ref(@globalThis.Intl.DurationFormat)
+  @@Symbol.toStringTag --C data str:"Intl.DurationFormat"
+@globalThis.Intl.ListFormat.prototype typeof=object tag=[object Intl.ListFormat] ctor=0 ext=1 proto=@globalThis.Object.prototype
+  "format" W-C data fn("format",1,0)
+  "formatToParts" W-C data fn("formatToParts",1,0)
+  "resolvedOptions" W-C data fn("resolvedOptions",0,0)
+  "constructor" W-C data ref(@globalThis.Intl.ListFormat)
+  @@Symbol.toStringTag --C data str:"Intl.ListFormat"
+@globalThis.Intl.Locale.prototype typeof=object tag=[object Intl.Locale] ctor=0 ext=1 proto=@globalThis.Object.prototype
+  "maximize" W-C data fn("maximize",0,0)
+  "minimize" W-C data fn("minimize",0,0)
+  "toString" W-C data fn("toString",0,0)
+  "getCalendars" W-C data fn("getCalendars",0,0)
+  "getCollations" W-C data fn("getCollations",0,0)
+  "getHourCycles" W-C data fn("getHourCycles",0,0)
+  "getNumberingSystems" W-C data fn("getNumberingSystems",0,0)
+  "getTimeZones" W-C data fn("getTimeZones",0,0)
+  "getTextInfo" W-C data fn("getTextInfo",0,0)
+  "getWeekInfo" W-C data fn("getWeekInfo",0,0)
+  "baseName" --C acc get=fn("get baseName",0,0) set=undefined
+  "calendar" --C acc get=fn("get calendar",0,0) set=undefined
+  "caseFirst" --C acc get=fn("get caseFirst",0,0) set=undefined
+  "collation" --C acc get=fn("get collation",0,0) set=undefined
+  "firstDayOfWeek" --C acc get=fn("get firstDayOfWeek",0,0) set=undefined
+  "hourCycle" --C acc get=fn("get hourCycle",0,0) set=undefined
+  "numeric" --C acc get=fn("get numeric",0,0) set=undefined
+  "numberingSystem" --C acc get=fn("get numberingSystem",0,0) set=undefined
+  "language" --C acc get=fn("get language",0,0) set=undefined
+  "script" --C acc get=fn("get script",0,0) set=undefined
+  "region" --C acc get=fn("get region",0,0) set=undefined
+  "variants" --C acc get=fn("get variants",0,0) set=undefined
+  "constructor" W-C data ref(@globalThis.Intl.Locale)
+  @@Symbol.toStringTag --C data str:"Intl.Locale"
+@globalThis.Intl.NumberFormat.prototype typeof=object tag=[object Intl.NumberFormat] ctor=0 ext=1 proto=@globalThis.Object.prototype
+  "format" --C acc get=fn("get format",0,0) set=undefined
+  "formatRange" W-C data fn("formatRange",2,0)
+  "formatRangeToParts" W-C data fn("formatRangeToParts",2,0)
+  "formatToParts" W-C data fn("formatToParts",1,0)
+  "resolvedOptions" W-C data fn("resolvedOptions",0,0)
+  "constructor" W-C data ref(@globalThis.Intl.NumberFormat)
+  @@Symbol.toStringTag --C data str:"Intl.NumberFormat"
+@globalThis.Intl.PluralRules.prototype typeof=object tag=[object Intl.PluralRules] ctor=0 ext=1 proto=@globalThis.Object.prototype
+  "select" W-C data fn("select",1,0)
+  "selectRange" W-C data fn("selectRange",2,0)
+  "resolvedOptions" W-C data fn("resolvedOptions",0,0)
+  "constructor" W-C data ref(@globalThis.Intl.PluralRules)
+  @@Symbol.toStringTag --C data str:"Intl.PluralRules"
+@globalThis.Intl.RelativeTimeFormat.prototype typeof=object tag=[object Intl.RelativeTimeFormat] ctor=0 ext=1 proto=@globalThis.Object.prototype
+  "format" W-C data fn("format",2,0)
+  "formatToParts" W-C data fn("formatToParts",2,0)
+  "resolvedOptions" W-C data fn("resolvedOptions",0,0)
+  "constructor" W-C data ref(@globalThis.Intl.RelativeTimeFormat)
+  @@Symbol.toStringTag --C data str:"Intl.RelativeTimeFormat"
+@globalThis.Intl.Segmenter.prototype typeof=object tag=[object Intl.Segmenter] ctor=0 ext=1 proto=@globalThis.Object.prototype
+  "segment" W-C data fn("segment",1,0)
+  "resolvedOptions" W-C data fn("resolvedOptions",0,0)
+  "constructor" W-C data ref(@globalThis.Intl.Segmenter)
+  @@Symbol.toStringTag --C data str:"Intl.Segmenter"
+@globalThis.WebAssembly.CompileError.prototype typeof=object tag=[object Object] ctor=0 ext=1 proto=@globalThis.Error.prototype
+  "name" W-C data str:"CompileError"
+  "message" W-C data str:""
+  "constructor" W-C data ref(@globalThis.WebAssembly.CompileError)
+@globalThis.WebAssembly.Exception.prototype typeof=object tag=[object WebAssembly.Exception] ctor=0 ext=1 proto=@globalThis.Object.prototype
+  "getArg" WEC data fn("getArg",2,0)
+  "is" WEC data fn("is",1,0)
+  "constructor" W-C data ref(@globalThis.WebAssembly.Exception)
+  @@Symbol.toStringTag --C data str:"WebAssembly.Exception"
+@globalThis.WebAssembly.Global.prototype typeof=object tag=[object WebAssembly.Global] ctor=0 ext=1 proto=@globalThis.Object.prototype
+  "valueOf" WEC data fn("valueOf",0,0)
+  "type" WEC data fn("type",0,0)
+  "value" -EC acc get=fn("get value",0,0) set=fn("set value",1,0)
+  "constructor" W-C data ref(@globalThis.WebAssembly.Global)
+  @@Symbol.toStringTag --C data str:"WebAssembly.Global"
+@globalThis.WebAssembly.Instance.prototype typeof=object tag=[object WebAssembly.Instance] ctor=0 ext=1 proto=@globalThis.Object.prototype
+  "exports" -EC acc get=fn("get exports",0,0) set=undefined
+  "constructor" W-C data ref(@globalThis.WebAssembly.Instance)
+  @@Symbol.toStringTag --C data str:"WebAssembly.Instance"
+@globalThis.WebAssembly.LinkError.prototype typeof=object tag=[object Object] ctor=0 ext=1 proto=@globalThis.Error.prototype
+  "name" W-C data str:"LinkError"
+  "message" W-C data str:""
+  "constructor" W-C data ref(@globalThis.WebAssembly.LinkError)
+@globalThis.WebAssembly.Memory.prototype typeof=object tag=[object WebAssembly.Memory] ctor=0 ext=1 proto=@globalThis.Object.prototype
+  "grow" WEC data fn("grow",1,0)
+  "buffer" -EC acc get=fn("get buffer",0,0) set=undefined
+  "type" WEC data fn("type",0,0)
+  "toFixedLengthBuffer" WEC data fn("toFixedLengthBuffer",0,0)
+  "toResizableBuffer" WEC data fn("toResizableBuffer",0,0)
+  "constructor" W-C data ref(@globalThis.WebAssembly.Memory)
+  @@Symbol.toStringTag --C data str:"WebAssembly.Memory"
+@globalThis.WebAssembly.Module.prototype typeof=object tag=[object WebAssembly.Module] ctor=0 ext=1 proto=@globalThis.Object.prototype
+  "constructor" W-C data ref(@globalThis.WebAssembly.Module)
+  @@Symbol.toStringTag --C data str:"WebAssembly.Module"
+@globalThis.WebAssembly.RuntimeError.prototype typeof=object tag=[object Object] ctor=0 ext=1 proto=@globalThis.Error.prototype
+  "name" W-C data str:"RuntimeError"
+  "message" W-C data str:""
+  "constructor" W-C data ref(@globalThis.WebAssembly.RuntimeError)
+@globalThis.WebAssembly.Table.prototype typeof=object tag=[object WebAssembly.Table] ctor=0 ext=1 proto=@globalThis.Object.prototype
+  "length" -EC acc get=fn("get length",0,0) set=undefined
+  "grow" WEC data fn("grow",1,0)
+  "get" WEC data fn("get",1,0)
+  "set" WEC data fn("set",1,0)
+  "type" WEC data fn("type",0,0)
+  "constructor" W-C data ref(@globalThis.WebAssembly.Table)
+  @@Symbol.toStringTag --C data str:"WebAssembly.Table"
+@globalThis.WebAssembly.Tag.prototype typeof=object tag=[object WebAssembly.Tag] ctor=0 ext=1 proto=@globalThis.Object.prototype
+  "type" WEC data fn("type",0,0)
+  "constructor" W-C data ref(@globalThis.WebAssembly.Tag)
+  @@Symbol.toStringTag --C data str:"WebAssembly.Tag"
+@%ThrowTypeError% typeof=function tag=[object Function] ctor=0 ext=0 proto=@globalThis.Function.prototype
+  "length" --- data num:0
+  "name" --- data str:""
+@%GeneratorFunction% typeof=function tag=[object Function] ctor=1 ext=1 proto=@globalThis.Function
+  "length" --C data num:1
+  "name" --C data str:"GeneratorFunction"
+  "prototype" --- data ref(@%GeneratorFunction%.prototype)
+@%GeneratorFunction%.prototype typeof=object tag=[object GeneratorFunction] ctor=0 ext=1 proto=@globalThis.Function.prototype
+  "constructor" --C data ref(@%GeneratorFunction%)
+  "prototype" --C data ref(@%GeneratorFunction%.prototype.prototype)
+  @@Symbol.toStringTag --C data str:"GeneratorFunction"
+@%GeneratorFunction%.prototype.prototype typeof=object tag=[object Generator] ctor=0 ext=1 proto=@globalThis.Iterator.prototype
+  "next" W-C data fn("next",1,0)
+  "return" W-C data fn("return",1,0)
+  "throw" W-C data fn("throw",1,0)
+  "constructor" --C data ref(@%GeneratorFunction%.prototype)
+  @@Symbol.toStringTag --C data str:"Generator"
+@%AsyncFunction% typeof=function tag=[object Function] ctor=1 ext=1 proto=@globalThis.Function
+  "length" --C data num:1
+  "name" --C data str:"AsyncFunction"
+  "prototype" --- data ref(@%AsyncFunction%.prototype)
+@%AsyncFunction%.prototype typeof=object tag=[object AsyncFunction] ctor=0 ext=1 proto=@globalThis.Function.prototype
+  "constructor" --C data ref(@%AsyncFunction%)
+  @@Symbol.toStringTag --C data str:"AsyncFunction"
+@%AsyncGeneratorFunction% typeof=function tag=[object Function] ctor=1 ext=1 proto=@globalThis.Function
+  "length" --C data num:1
+  "name" --C data str:"AsyncGeneratorFunction"
+  "prototype" --- data ref(@%AsyncGeneratorFunction%.prototype)
+@%AsyncGeneratorFunction%.prototype typeof=object tag=[object AsyncGeneratorFunction] ctor=0 ext=1 proto=@globalThis.Function.prototype
+  "constructor" --C data ref(@%AsyncGeneratorFunction%)
+  "prototype" --C data ref(@%AsyncGeneratorFunction%.prototype.prototype)
+  @@Symbol.toStringTag --C data str:"AsyncGeneratorFunction"
+@%AsyncGeneratorFunction%.prototype.prototype typeof=object tag=[object AsyncGenerator] ctor=0 ext=1 proto=@%AsyncIteratorPrototype%
+  "next" W-C data fn("next",1,0)
+  "return" W-C data fn("return",1,0)
+  "throw" W-C data fn("throw",1,0)
+  "constructor" --C data ref(@%AsyncGeneratorFunction%.prototype)
+  @@Symbol.toStringTag --C data str:"AsyncGenerator"
+@%ArrayIteratorPrototype% typeof=object tag=[object Array Iterator] ctor=0 ext=1 proto=@globalThis.Iterator.prototype
+  "next" W-C data fn("next",0,0)
+  @@Symbol.toStringTag --C data str:"Array Iterator"
+@%MapIteratorPrototype% typeof=object tag=[object Map Iterator] ctor=0 ext=1 proto=@globalThis.Iterator.prototype
+  "next" W-C data fn("next",0,0)
+  @@Symbol.toStringTag --C data str:"Map Iterator"
+@%SetIteratorPrototype% typeof=object tag=[object Set Iterator] ctor=0 ext=1 proto=@globalThis.Iterator.prototype
+  "next" W-C data fn("next",0,0)
+  @@Symbol.toStringTag --C data str:"Set Iterator"
+@%StringIteratorPrototype% typeof=object tag=[object String Iterator] ctor=0 ext=1 proto=@globalThis.Iterator.prototype
+  "next" W-C data fn("next",0,0)
+  @@Symbol.toStringTag --C data str:"String Iterator"
+@%RegExpStringIteratorPrototype% typeof=object tag=[object RegExp String Iterator] ctor=0 ext=1 proto=@globalThis.Iterator.prototype
+  "next" W-C data fn("next",0,0)
+  @@Symbol.toStringTag --C data str:"RegExp String Iterator"
+@%IteratorHelperPrototype% typeof=object tag=[object Iterator Helper] ctor=0 ext=1 proto=@globalThis.Iterator.prototype
+  "next" W-C data fn("next",0,0)
+  "return" W-C data fn("return",0,0)
+  @@Symbol.toStringTag --C data str:"Iterator Helper"
+@%WrapForValidIteratorPrototype% typeof=object tag=[object Iterator] ctor=0 ext=1 proto=@globalThis.Iterator.prototype
+  "next" W-C data fn("next",0,0)
+  "return" W-C data fn("return",0,0)
+  @@Symbol.toStringTag --C data str:"Iterator"
+@%SegmentsPrototype% typeof=object tag=[object Object] ctor=0 ext=1 proto=@globalThis.Object.prototype
+  "containing" W-C data fn("containing",1,0)
+  @@Symbol.iterator W-C data fn("[Symbol.iterator]",0,0)
+@%SegmentIteratorPrototype% typeof=object tag=[object Segment String Iterator] ctor=0 ext=1 proto=@globalThis.Iterator.prototype
+  "next" W-C data fn("next",0,0)
+  @@Symbol.toStringTag --C data str:"Segment String Iterator"

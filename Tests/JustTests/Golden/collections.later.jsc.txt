@@ -1,0 +1,13 @@
+|true
+|true
+|THROW TypeError: Map operation called on non-Map object
+|THROW TypeError: Set operation called on non-Set object
+|THROW TypeError: 5 is not an object (evaluating 'Object.getOwnPropertyDescriptor(Map.prototype, 'size').get.call(5)')
+|THROW TypeError: %MapIteratorPrototype%.next requires that |this| be an Map Iterator instance
+|THROW TypeError: %SetIteratorPrototype%.next requires that |this| be a Set Iterator instance
+|THROW TypeError: %MapIteratorPrototype%.next requires that |this| be an Map Iterator instance
+|true
+|true
+|false
+|true
+1,2,3|3

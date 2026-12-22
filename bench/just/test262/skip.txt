@@ -1,0 +1,12 @@
+# test262 skip list for run_just.sh (TEST-06). `feature: <name>` skips every test whose frontmatter lists the
+# feature; `path: <prefix>` skips by path under test/. A SKIP is not a FAIL: keep this list to what the runner or
+# the engine cannot run at all, not to what fails.
+#
+# Host hooks the runner does not provide.
+feature: IsHTMLDDA                  # $262.IsHTMLDDA (an [[IsHTMLDDA]] object) is not installed
+feature: tail-call-optimization     # deep recursion by design; Just (like jsc's interpreter tiers) has no PTC
+# Proposals not in scope for Just.
+feature: decorators
+feature: source-phase-imports
+feature: source-phase-imports-module-source
+feature: import-defer

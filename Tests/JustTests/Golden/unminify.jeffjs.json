@@ -1,0 +1,330 @@
+[
+ {
+  "src": "var a=1,b=2,c=3\na\n++b\nc;[a,b,c].join()",
+  "indent": 0,
+  "width": 0,
+  "pos": 0,
+  "ok": true,
+  "out": "var a = 1, b = 2, c = 3\na\n++b\nc;\n[a, b, c].join()\n"
+ },
+ {
+  "src": "function f(){return\n42}; String(f())",
+  "indent": 0,
+  "width": 0,
+  "pos": 0,
+  "ok": true,
+  "out": "function f() {\n  return\n  42\n};\nString(f())\n"
+ },
+ {
+  "src": "function g(){return(\n42)}; g()",
+  "indent": 0,
+  "width": 0,
+  "pos": 0,
+  "ok": true,
+  "out": "function g() {\n  return (42)\n};\ng()\n"
+ },
+ {
+  "src": "var x=function(){return 7}\n(function(){return 1})\n; typeof x",
+  "indent": 0,
+  "width": 0,
+  "pos": 0,
+  "ok": true,
+  "out": "var x = function () {\n  return 7\n}(function () {\n  return 1\n});\ntypeof x\n"
+ },
+ {
+  "src": "var y=[1,2]\n[0]\n; String(y)",
+  "indent": 0,
+  "width": 0,
+  "pos": 0,
+  "ok": true,
+  "out": "var y = [1, 2][0];\nString(y)\n"
+ },
+ {
+  "src": "var t=String.raw\n`a${1}`\n; t",
+  "indent": 0,
+  "width": 0,
+  "pos": 0,
+  "ok": true,
+  "out": "var t = String.raw`a${1}`;\nt\n"
+ },
+ {
+  "src": "var i=0;for(;;){if(++i>3)break\n}i",
+  "indent": 0,
+  "width": 0,
+  "pos": 0,
+  "ok": true,
+  "out": "var i = 0;\nfor (;;) {\n  if (++i > 3) break\n}\ni\n"
+ },
+ {
+  "src": "var k=0;a:for(;;){k++\nbreak a\n}k",
+  "indent": 0,
+  "width": 0,
+  "pos": 0,
+  "ok": true,
+  "out": "var k = 0;\na: for (;;) {\n  k++\n  break a\n}\nk\n"
+ },
+ {
+  "src": "function* h(){yield\n1}; String(h().next().value)",
+  "indent": 0,
+  "width": 0,
+  "pos": 0,
+  "ok": true,
+  "out": "function* h() {\n  yield\n  1\n};\nString(h().next().value)\n"
+ },
+ {
+  "src": "var o={a:1}\nvar p=o.a\n-1\n;p",
+  "indent": 0,
+  "width": 0,
+  "pos": 0,
+  "ok": true,
+  "out": "var o = { a: 1 }\nvar p = o.a - 1;\np\n"
+ },
+ {
+  "src": "var s='x'\n;/re/g.test(s)",
+  "indent": 0,
+  "width": 0,
+  "pos": 0,
+  "ok": true,
+  "out": "var s = 'x';\n/re/g.test(s)\n"
+ },
+ {
+  "src": "let q=1\nlet r=2\nq+r",
+  "indent": 0,
+  "width": 0,
+  "pos": 0,
+  "ok": true,
+  "out": "let q = 1\nlet r = 2\nq + r\n"
+ },
+ {
+  "src": "var u=1;u\n--\nu;u",
+  "indent": 0,
+  "width": 0,
+  "pos": 0,
+  "ok": true,
+  "out": "var u = 1;\nu\n--u;\nu\n"
+ },
+ {
+  "src": "var n=1;n++\n;n",
+  "indent": 0,
+  "width": 0,
+  "pos": 0,
+  "ok": true,
+  "out": "var n = 1;\nn++;\nn\n"
+ },
+ {
+  "src": "throw0=1;try{throw new Error('e'+\n1)}catch(e){e.message}",
+  "indent": 0,
+  "width": 0,
+  "pos": 0,
+  "ok": true,
+  "out": "throw0 = 1;\ntry {\n  throw new Error('e' + 1)\n} catch (e) {\n  e.message\n}\n"
+ },
+ {
+  "src": "async function af(){return await\n1}; typeof af",
+  "indent": 0,
+  "width": 0,
+  "pos": 0,
+  "ok": true,
+  "out": "async function af() {\n  return await 1\n};\ntypeof af\n"
+ },
+ {
+  "src": "var obj={get\nx(){return 5}}; obj.x",
+  "indent": 0,
+  "width": 0,
+  "pos": 0,
+  "ok": true,
+  "out": "var obj = {\n  get\n  x() {\n    return 5\n  }\n};\nobj.x\n"
+ },
+ {
+  "src": "var v = 1 /*\n*/ + 2; v",
+  "indent": 0,
+  "width": 0,
+  "pos": 0,
+  "ok": true,
+  "out": "var v = 1 /*\n*/ + 2;\nv\n"
+ },
+ {
+  "src": "var w=function(){return 2}\n/*c*/(w)\n;w",
+  "indent": 0,
+  "width": 0,
+  "pos": 0,
+  "ok": true,
+  "out": "var w = function () {\n  return 2\n}\n/*c*/ (w);\nw\n"
+ },
+ {
+  "src": "function f(){return aa0&&aa1&&aa2&&aa3&&aa4&&aa5&&aa6&&aa7&&aa8&&aa9&&aa10&&aa11&&aa12&&aa13&&aa14&&aa15}",
+  "indent": 0,
+  "width": 40,
+  "pos": 0,
+  "ok": true,
+  "out": "function f() {\n  return aa0 && aa1 && aa2 && aa3 && aa4 &&\n    aa5 && aa6 && aa7 && aa8 && aa9 && aa10 &&\n    aa11 && aa12 && aa13 && aa14 && aa15\n}\n"
+ },
+ {
+  "src": "function f(){throw new Error(\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\")}",
+  "indent": 0,
+  "width": 40,
+  "pos": 0,
+  "ok": true,
+  "out": "function f() {\n  throw new Error(\n    \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"\n  )\n}\n"
+ },
+ {
+  "src": "for(var i=0,j=aa0&&aa1&&aa2&&aa3&&aa4&&aa5&&aa6&&aa7&&aa8&&aa9&&aa10&&aa11;i<j;i++){}",
+  "indent": 0,
+  "width": 40,
+  "pos": 0,
+  "ok": true,
+  "out": "for (var i = 0, j = aa0 && aa1 && aa2 && aa3 && aa4 && aa5 && aa6 && aa7 && aa8 && aa9 && aa10 && aa11; i < j; i++) {}\n"
+ },
+ {
+  "src": "var a=1,b={c:2};var s=`x${a}y${`in${b.c}ner${`deep${a+1}`}`}z${{k:3}.k}w`,m=`line1\n  line2 ${a}\nline3`,t=String.raw`\\n${a}`;[s,m,t].join('|')",
+  "indent": 0,
+  "width": 0,
+  "pos": 0,
+  "ok": true,
+  "out": "var a = 1, b = { c: 2 };\nvar s = `x${a}y${`in${b.c}ner${`deep${a + 1}`}`}z${{ k: 3 }.k}w`,\n  m = `line1\n  line2 ${a}\nline3`,\n  t = String.raw`\\n${a}`;\n[s, m, t].join('|')\n"
+ },
+ {
+  "src": "var a=4,b=2,g=1,x='a/b';if(a)/a\\/b/.test(x)&&(g=a/b/g);var r=[/[/]/,/=/g,a/=b,x.replace(/\\//g,'|')];function f(){return/z+/i.test('ZZ')}var o={k:1}/2;{}/foo/.test('foo');var c=a++/2;typeof/x/;var d=(a)/b/1;String([g,r,f(),o,c,d])",
+  "indent": 0,
+  "width": 0,
+  "pos": 0,
+  "ok": true,
+  "out": "var a = 4, b = 2, g = 1, x = 'a/b';\nif (a) /a\\/b/.test(x) && (g = a / b / g);\nvar r = [/[/]/, /=/g, a /= b, x.replace(/\\//g, '|')];\nfunction f() {\n  return /z+/i.test('ZZ')\n}\nvar o = { k: 1 } / 2;\n{}\n/foo/.test('foo');\nvar c = a++ / 2;\ntypeof /x/;\nvar d = (a) / b / 1;\nString([g, r, f(), o, c, d])\n"
+ },
+ {
+  "src": "\"use strict\";class A extends Object{#p=1;static s=2;static{A.t=3}get v(){return this.#p}set v(x){this.#p=x}static async*gen(){yield*[1,2]}#m(){return #p in this}m(){return this.#m()}['comp'+1](){return 1}}const{a:aa=1,...rest}={b:2},[p1,,p3=3]=[1,2];let n=1_000_000+0x1F+0b11+0o7+1n.toString().length;var oc={d:{e:null}}?.d?.e??'dflt',lbl=0;outer:for(const k of[1,2]){for(const j in{z:1}){if(k>1)break outer;else if(j)continue outer;else{lbl++}}}switch(n){case 1:case 2:lbl+=2;break;default:lbl+=1}do{lbl++}while(lbl<5);try{null.x}catch{lbl++}finally{lbl++}var fnE=function*(){},arrow=async(x,y=2)=>({x,y}),iife=(function(){return this})(),nt=function(){return new.target}();var obj={async*ag(){},get [Symbol.iterator](){return null},set z(v){},if:1,class:2,default:3,'q-r':4,5:6};label2:{break label2}if(!n)n=-(-n)+ +n- -n;var del=delete obj.if,vo=void 0,io='if'in obj,ins=obj instanceof Object;[new A().v,A.s,A.t,aa,rest.b,p1,p3,n,oc,lbl,obj.default,obj.class,del,vo,io,ins,typeof nt].join()",
+  "indent": 0,
+  "width": 0,
+  "pos": 0,
+  "ok": true,
+  "out": "\"use strict\";\nclass A extends Object {\n  #p = 1;\n  static s = 2;\n  static {\n    A.t = 3\n  }\n  get v() {\n    return this.#p\n  }\n  set v(x) {\n    this.#p = x\n  }\n  static async *gen() {\n    yield* [1, 2]\n  }\n  #m() {\n    return #p in this\n  }\n  m() {\n    return this.#m()\n  }\n  ['comp' + 1]() {\n    return 1\n  }\n}\nconst { a: aa = 1, ...rest } = { b: 2 },\n  [p1, , p3 = 3] = [1, 2];\nlet n = 1_000_000 + 0x1F + 0b11 + 0o7 + 1n.toString().length;\nvar oc = { d: { e: null } }?.d?.e ?? 'dflt',\n  lbl = 0;\nouter: for (const k of[1, 2]) {\n  for (const j in { z: 1 }) {\n    if (k > 1) break outer;\n    else if (j) continue outer;\n    else {\n      lbl++\n    }\n  }\n}\nswitch (n) {\n  case 1:\n  case 2:\n    lbl += 2;\n    break;\n  default:\n    lbl += 1\n}\ndo {\n  lbl++\n} while (lbl < 5);\ntry {\n  null.x\n} catch {\n  lbl++\n} finally {\n  lbl++\n}\nvar fnE = function* () {},\n  arrow = async (x, y = 2) => ({ x, y }),\n  iife = (function () {\n    return this\n  })(),\n  nt = function () {\n    return new.target\n  }();\nvar obj = {\n  async *ag() {},\n  get[Symbol.iterator]() {\n    return null\n  },\n  set z(v) {},\n  if: 1,\n  class: 2,\n  default: 3,\n  'q-r': 4,\n  5: 6\n};\nlabel2: {\n  break label2\n}\nif (!n) n = -(-n) + +n - -n;\nvar del = delete obj.if,\n  vo = void 0,\n  io = 'if' in obj,\n  ins = obj instanceof Object;\n[\n  new A().v, A.s, A.t, aa, rest.b, p1, p3, n, oc, lbl, obj.default, obj.class, del, vo, io, ins, typeof nt\n].join()\n"
+ },
+ {
+  "src": "/*! license */\nvar a=1;// trailing\nvar b=/*inline*/2;\n/* block\n   two lines */\nfunction f(){return a+b}f()",
+  "indent": 0,
+  "width": 0,
+  "pos": 0,
+  "ok": true,
+  "out": "/*! license */ var a = 1; // trailing\nvar b = /*inline*/ 2;\n/* block\n   two lines */\nfunction f() {\n  return a + b\n}\nf()\n"
+ },
+ {
+  "src": "var a=1;var b=2;var c=3;var d=4;function f(){return a}",
+  "indent": 0,
+  "width": 0,
+  "pos": 2,
+  "ok": true,
+  "out": "var a = 1;\nvar b = 2; // <1:9>\nvar c = 3;\nvar d = 4; // <1:25>\nfunction f() {\n  return a // <1:46>\n}\n"
+ },
+ {
+  "src": "function f(a,b){if(a){return b}else{return{x:1,y:[1,2,3]}}}",
+  "indent": 0,
+  "width": 0,
+  "pos": 0,
+  "ok": true,
+  "out": "function f(a, b) {\n  if (a) {\n    return b\n  } else {\n    return { x: 1, y: [1, 2, 3] }\n  }\n}\n"
+ },
+ {
+  "src": "switch(x){case 1:a();break;default:b()}",
+  "indent": 0,
+  "width": 0,
+  "pos": 0,
+  "ok": true,
+  "out": "switch (x) {\n  case 1:\n    a();\n    break;\n  default:\n    b()\n}\n"
+ },
+ {
+  "src": "var a=1;function outer(x){var y=x+1;function inner(z){return z.missing.deep}return inner(y)}outer(a)",
+  "indent": 0,
+  "width": 0,
+  "pos": 0,
+  "ok": true,
+  "out": "var a = 1;\nfunction outer(x) {\n  var y = x + 1;\n  function inner(z) {\n    return z.missing.deep\n  }\n  return inner(y)\n}\nouter(a)\n"
+ },
+ {
+  "src": "var o={m(a){return[1].map(v=>{return v.q.w})}};o.m()",
+  "indent": 0,
+  "width": 0,
+  "pos": 0,
+  "ok": true,
+  "out": "var o = {\n  m(a) {\n    return [1].map(v => {\n      return v.q.w\n    })\n  }\n};\no.m()\n"
+ },
+ {
+  "src": "function f(){var é='ü';return null.x}function g(){return f()}var s;try{g()}catch(e){s=e.stack}s",
+  "indent": 0,
+  "width": 0,
+  "pos": 0,
+  "ok": true,
+  "out": "function f() {\n  var é = 'ü';\n  return null.x\n}\nfunction g() {\n  return f()\n}\nvar s;\ntry {\n  g()\n} catch (e) {\n  s = e.stack\n}\ns\n"
+ },
+ {
+  "src": "fetch(u).then(function(r){return r.json()}).then(function(j){return j.data.items.map(function(x){return x.id})}).catch(function(e){console.error(e)})",
+  "indent": 0,
+  "width": 0,
+  "pos": 0,
+  "ok": true,
+  "out": "fetch(u).then(function (r) {\n  return r.json()\n}).then(function (j) {\n  return j.data.items.map(function (x) {\n    return x.id\n  })\n}).catch(function (e) {\n  console.error(e)\n})\n"
+ },
+ {
+  "src": "var cfg={alpha:1,beta:'two',gamma:[1,2,3,4,5,6,7,8,9,10],delta:{epsilon:true,zeta:null,eta:function(){return 1}},theta:\"a long string value here\"}",
+  "indent": 4,
+  "width": 60,
+  "pos": 0,
+  "ok": true,
+  "out": "var cfg = {\n    alpha: 1,\n    beta: 'two',\n    gamma: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],\n    delta: {\n        epsilon: true,\n        zeta: null,\n        eta: function () {\n            return 1\n        }\n    },\n    theta: \"a long string value here\"\n}\n"
+ },
+ {
+  "src": "!function(e){var t={};function n(r){if(t[r])return t[r].exports;var o=t[r]={i:r,l:!1,exports:{}};return e[r].call(o.exports,o,o.exports,n),o.l=!0,o.exports}n.m=e,n.c=t,n.d=function(e,t,r){n.o(e,t)||Object.defineProperty(e,t,{enumerable:!0,get:r})},n(n.s=0)}([function(e,t){e.exports=function(a,b){return a?b:a+b*2-(a/b)%3}}]);",
+  "indent": 0,
+  "width": 0,
+  "pos": 0,
+  "ok": true,
+  "out": "!function (e) {\n  var t = {};\n  function n(r) {\n    if (t[r]) return t[r].exports;\n    var o = t[r] = { i: r, l: !1, exports: {} };\n    return e[r].call(o.exports, o, o.exports, n), o.l = !0, o.exports\n  }\n  n.m = e,\n    n.c = t,\n    n.d = function (e, t, r) {\n      n.o(e, t) || Object.defineProperty(e, t, { enumerable: !0, get: r })\n    },\n    n(n.s = 0)\n}([\n  function (e, t) {\n    e.exports = function (a, b) {\n      return a ? b : a + b * 2 - (a / b) % 3\n    }\n  }\n]);\n"
+ },
+ {
+  "src": "#!/usr/bin/env node\nx = 1 <!-- html comment\n--> close\ny = a ? b : c ? d : e; z = a?.[0]?.(1) ?? b ** 2 >>> 1",
+  "indent": 0,
+  "width": 0,
+  "pos": 0,
+  "ok": true,
+  "out": "#!/usr/bin/env node\nx = 1 <!-- html comment\n--> close\ny = a ? b : c ? d : e;\nz = a?.[0]?.(1) ?? b ** 2 >>> 1\n"
+ },
+ {
+  "src": "export default class extends B{static #x;accessor y=1}import{a as b}from'm';export*from'n';label:while(1)continue label",
+  "indent": 0,
+  "width": 0,
+  "pos": 0,
+  "ok": true,
+  "out": "export default class extends B {\n  static #x;\n  accessor y = 1\n}\nimport { a as b } from 'm';\nexport * from 'n';\nlabel: while (1) continue label\n"
+ },
+ {
+  "src": "var s = 'unterminated",
+  "indent": 0,
+  "width": 0,
+  "pos": 0,
+  "ok": false,
+  "out": "var s = 'unterminated"
+ },
+ {
+  "src": "a\n// trailing\n/* end */",
+  "indent": 0,
+  "width": 0,
+  "pos": 0,
+  "ok": true,
+  "out": "a\n// trailing\n/* end */\n// trailing\n/* end */\n"
+ },
+ {
+  "src": "if(a)b();else if(c)d();else{e()}while(x)y();do z();while(w)",
+  "indent": 2,
+  "width": 100,
+  "pos": 0,
+  "ok": true,
+  "out": "if (a) b();\nelse if (c) d();\nelse {\n  e()\n}\nwhile (x) y();\ndo z();\nwhile (w)\n"
+ },
+ {
+  "src": "var x=1.5.toFixed(1)+1..toString()+1 .toString()+a+ +b-(-c)+-d",
+  "indent": 0,
+  "width": 0,
+  "pos": 0,
+  "ok": true,
+  "out": "var x = 1.5.toFixed(1) + 1..toString() + 1 .toString() + a + +b - (-c) + -d\n"
+ }
+]

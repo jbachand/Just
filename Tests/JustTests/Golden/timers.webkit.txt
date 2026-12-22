@@ -1,0 +1,35 @@
+return Object.getOwnPropertyNames(window).filter(function(k){return /^(setTimeout|setInterval|clearTimeout|clearInterval|queueMicrotask|reportError|structuredClone|atob|btoa|fetch|requestAnimationFrame|cancelAnimationFrame|requestIdleCallback|createImageBitmap|crossOriginIsolated|isSecureContext|origin|caches|indexedDB|crypto|performance|scheduler)$/.test(k)}).join()	=> OK origin,isSecureContext,crypto,performance,requestAnimationFrame,cancelAnimationFrame,reportError,atob,btoa,setTimeout,clearTimeout,setInterval,clearInterval,queueMicrotask,createImageBitmap,structuredClone,fetch,crossOriginIsolated,caches,indexedDB
+return Object.getOwnPropertyNames(window).indexOf('setTimeout') + ' of ' + Object.getOwnPropertyNames(window).length	=> OK 670 of 1028
+return JSON.stringify(Object.getOwnPropertyDescriptor(window,'setTimeout'))	=> OK {"writable":true,"enumerable":true,"configurable":true}
+return JSON.stringify(Object.getOwnPropertyDescriptor(window,'queueMicrotask'))	=> OK {"writable":true,"enumerable":true,"configurable":true}
+return [setTimeout.length, setInterval.length, clearTimeout.length, clearInterval.length, queueMicrotask.length].join()	=> OK 1,1,0,0,1
+return [setTimeout.name, setInterval.name, clearTimeout.name, clearInterval.name].join()	=> OK setTimeout,setInterval,clearTimeout,clearInterval
+return Object.getOwnPropertyNames(setTimeout).join()	=> OK length,name
+return setTimeout()	=> TypeError: Not enough arguments
+return setInterval()	=> TypeError: Not enough arguments
+return setTimeout.call({}, function(){})	=> TypeError: Can only call Window.setTimeout on instances of Window
+return typeof setTimeout.call(undefined, function(){})	=> OK number
+return setTimeout(function(){}) - setTimeout(function(){})	=> OK -1
+return clearTimeout()	=> OK undefined
+return clearTimeout('x')	=> OK undefined
+return clearTimeout(Symbol())	=> TypeError: Cannot convert a symbol to a number
+return clearInterval({valueOf(){throw new Error('v')}})	=> Error: v
+return setTimeout(Symbol())	=> TypeError: Cannot convert a symbol to a string
+return setTimeout(function(){}, Symbol())	=> TypeError: Cannot convert a symbol to a number
+return setTimeout(function(){}, {valueOf(){throw new RangeError('d')}})	=> RangeError: d
+return setTimeout({toString(){throw new Error('s')}})	=> Error: s
+return typeof setTimeout('1+1')	=> OK number
+return typeof setTimeout(undefined)	=> OK number
+return typeof setTimeout(null, 1)	=> OK number
+return clearTimeout.call({}, 1)	=> TypeError: Can only call Window.clearTimeout on instances of Window
+return setInterval.call(1, function(){})	=> TypeError: Can only call Window.setInterval on instances of Window
+return Object.prototype.toString.call(setTimeout)	=> OK [object Function]
+return setTimeout.toString()	=> OK function setTimeout() {
+    [native code]
+}
+return setTimeout(function(){}) > 0	=> OK true
+return clearTimeout(1, 2, 3)	=> OK undefined
+return 'setTimeout' in Window.prototype	=> OK false
+return Object.getOwnPropertyNames(window).indexOf('queueMicrotask') - Object.getOwnPropertyNames(window).indexOf('setTimeout')	=> OK 4
+return Object.getOwnPropertyNames(window).slice(Object.getOwnPropertyNames(window).indexOf('setTimeout')-6, Object.getOwnPropertyNames(window).indexOf('setTimeout')+12).join()	=> OK scrollTo,scrollBy,getSelection,reportError,atob,btoa,setTimeout,clearTimeout,setInterval,clearInterval,queueMicrotask,createImageBitmap,structuredClone,fetch,isNaN,isFinite,escape,unescape
+return new setTimeout(function(){})	=> TypeError: function is not a constructor (evaluating 'new setTimeout(function(){})')

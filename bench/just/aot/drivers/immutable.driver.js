@@ -1,0 +1,10 @@
+var I = Immutable;
+var m = I.Map({ a: 1, b: 2 }).set('c', 3).update('a', function (v) { return v + 10; });
+out(JSON.stringify(m.toJS()) + ' ' + m.size + ' ' + m.has('b') + ' ' + I.is(m, I.Map({ a: 11, b: 2, c: 3 })));
+var l = I.List([3, 1, 2]).push(9).sort().map(function (x) { return x * x; });
+out(l.join() + ' ' + l.first() + ' ' + l.last() + ' ' + l.reduce(function (a, b) { return a + b; }, 0));
+var nested = I.fromJS({ users: [{ name: 'a', tags: ['x'] }, { name: 'b', tags: [] }] });
+out(JSON.stringify(nested.setIn(['users', 1, 'tags', 0], 'y').getIn(['users', 1])) + ' ' + nested.hashCode() + ' ' + I.Set([1, 2, 2, 3]).union([3, 4]).size);
+var R = I.Record({ x: 0, y: 0 }, 'Point'); var p = new R({ x: 5 });
+out(String(p) + ' ' + p.set('y', 7).y + ' ' + I.Range(0, 1000).filter(function (n) { return n % 7 == 0; }).take(5).toArray().join());
+out(I.OrderedMap([['z', 1], ['a', 2]]).keySeq().join() + ' ' + I.Seq([1, 2, 3]).zip(I.Seq(['a', 'b', 'c'])).map(function (t) { return t.join(''); }).join());

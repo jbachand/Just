@@ -1,0 +1,22 @@
+// Generated from the system jsc (Function.prototype.toString of each function): see PositionsTests.
+nonisolated let positionsToStringCases: [(source: String, texts: [String])] = [
+    ("function  f ( a , b )  { return a+b }  ", ["function  f ( a , b )  { return a+b }"]),
+    ("var g = function  ( a ){ return a }", ["function  ( a ){ return a }"]),
+    ("var h = function nm( a ){ return a }", ["function nm( a ){ return a }"]),
+    ("var ar = (a, b) => a + b ;", ["(a, b) => a + b"]),
+    ("var ar1 = a=>a", ["a=>a"]),
+    ("var ar2 = async  ( a ) => { await a }", ["async  ( a ) => { await a }"]),
+    ("var ar3 = async x => x", ["async x => x"]),
+    ("async function  af ( ) { }", ["async function  af ( ) { }"]),
+    ("function *  gf ( ) { yield 1 }", ["function *  gf ( ) { yield 1 }"]),
+    ("async function * agf ( ) { }", ["async function * agf ( ) { }"]),
+    ("var o = { m ( ) { }, get  g ( ) { return 1 }, set s ( v ) { }, async am ( ) { }, * gm ( ) { }, async * agm ( ) { }, [ 'k' + 1 ] ( ) { }, 'str' ( ) { }, 12 ( ) { }, f : function ( ) { }, a : ( ) => 1 }", ["m ( ) { }", "get  g ( ) { return 1 }", "set s ( v ) { }", "async am ( ) { }", "* gm ( ) { }", "async * agm ( ) { }", "[ 'k' + 1 ] ( ) { }", "'str' ( ) { }", "12 ( ) { }", "function ( ) { }", "( ) => 1"]),
+    ("class  C  extends  Object  { constructor ( ) { super() } m ( ) { } static sm ( ) { } get  x ( ) { return 1 } static  async  * ag ( ) { } #p ( ) { } }; globalThis.C = C", ["class  C  extends  Object  { constructor ( ) { super() } m ( ) { } static sm ( ) { } get  x ( ) { return 1 } static  async  * ag ( ) { } #p ( ) { } }", "m ( ) { }", "sm ( ) { }", "get  x ( ) { return 1 }", "async  * ag ( ) { }"]),
+    ("class  D { }; globalThis.D = D", ["class  D { }"]),
+    ("var E = class  { m ( ) { } }", ["class  { m ( ) { } }", "m ( ) { }"]),
+    ("class  F2 { static { } x = 1; y = () => 2 }; globalThis.F2 = F2", ["class  F2 { static { } x = 1; y = () => 2 }", "() => 2"]),
+    ("function f3(a = function () { }) { }", ["function f3(a = function () { }) { }"]),
+    ("var q = ( function ( ) { } )", ["function ( ) { }"]),
+    ("var r = /* c */ function /* d */ ( /* e */ ) /* f */ { /* g */ } /* h */", ["function /* d */ ( /* e */ ) /* f */ { /* g */ }"]),
+    ("function \\u0061bc ( ) { }", ["function \\u0061bc ( ) { }"]),
+]

@@ -1,0 +1,22 @@
+setTimeout(function(){L('a')},10); setTimeout(function(){L('b')},0); setTimeout(function(){L('c')},0); Promise.resolve().then(function(){L('m')}); L('s')	=> s,m,b,c,a
+setTimeout(function(){L('t1'); Promise.resolve().then(function(){L('p1')}); queueMicrotask(function(){L('q1')})},0); setTimeout(function(){L('t2')},0)	=> t1,p1,q1,t2
+var n=0; var id=setInterval(function(){n++; L('i'+n); if(n==3) clearInterval(id)},1)	=> i1,i2,i3
+var b; setTimeout(function(){L('a'); clearTimeout(b)},0); b=setTimeout(function(){L('b')},0); setTimeout(function(){L('c')},0)	=> a,c
+setTimeout(function(a,b){L(a+b+arguments.length)},0,'x','y')	=> xy2
+setTimeout(function(){L(this===window)},0); setTimeout(function(){'use strict'; L(this===window)},0); setTimeout(()=>L(this===window),0)	=> true,true,true
+setTimeout("var q9=7; L('s'+typeof q9)",0); setTimeout(function(){L(window.q9)},0)	=> snumber,7
+window.onerror=function(m){L('err:'+m); return true}; setTimeout(function(){throw new Error('x')},0); setTimeout(function(){L('after')},0)	=> err:Error: x,after
+var a=setTimeout(function(){},0), b=setInterval(function(){},100), c=setTimeout(function(){},0); L(b-a); L(c-b); clearTimeout(b); clearInterval(a)	=> 1,1
+var i=setInterval(function(){L('iv'); clearTimeout(i)},0)	=> iv
+setTimeout(function(){L('neg')},-5); setTimeout(function(){L('nan')},NaN); setTimeout(function(){L('str')},'0'); L('s')	=> s,neg,nan,str
+setTimeout(function(){L('big')},2147483648); setTimeout(function(){L('small')},5)	=> big,small
+setTimeout(function(){L('huge')},4294967297); setTimeout(function(){L('one')},0)	=> one,huge
+Promise.resolve().then(function(){ setTimeout(function(){L('fromMicro')},0) }); setTimeout(function(){L('first')},0)	=> first,fromMicro
+var k=0; var id=setInterval(function(){ k++; L('i'+k); if(k==1) setTimeout(function(){L('t')},0); if(k==3) clearInterval(id) },0)	=> i1,t,i2,i3
+setTimeout(function(){L('x'+arguments.length)})	=> x0
+setTimeout('L(typeof this + (this===window))',0)	=> objecttrue
+setTimeout("L('e1'); throw 1",0); setTimeout(function(){L('e2')},0); window.onerror=function(m){L('oe:'+m);return true}	=> e1,oe:1,e2
+setTimeout('syntax error here',0); setTimeout(function(){L('after-syntax')},0); window.onerror=function(m){L('oe:'+m);return true}	=> oe:SyntaxError: Unexpected identifier 'error',after-syntax
+var f=function(){L('same')}; setTimeout(f,0); setTimeout(f,0)	=> same,same
+setTimeout(function(){ L('o'); setTimeout(function(){L('inner')},0); Promise.resolve().then(function(){L('om')}) },0); setTimeout(function(){L('o2')},0)	=> o,om,o2,inner
+var id=setTimeout(function(){L('never')},0); clearInterval(id); L(clearTimeout(id))	=> undefined

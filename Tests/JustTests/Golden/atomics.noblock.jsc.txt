@@ -1,0 +1,10 @@
+THROW TypeError: Atomics.wait cannot be called from the current thread.
+THROW TypeError: Atomics.wait cannot be called from the current thread.
+THROW TypeError: Atomics.wait cannot be called from the current thread.
+i,v,t,TypeError: Atomics.wait cannot be called from the current thread.
+THROW RangeError: Access index out of bounds for atomic access.
+THROW TypeError: Typed array for wait/waitAsync/notify must wrap a SharedArrayBuffer.
+THROW TypeError: Cannot convert a symbol to a number
+{"async":false,"value":"not-equal"}
+{"async":false,"value":"timed-out"}
+0

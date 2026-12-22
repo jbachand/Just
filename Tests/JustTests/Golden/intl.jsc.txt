@@ -1,0 +1,639 @@
+typeof Intl	object
+Object.prototype.toString.call(Intl)	[object Intl]
+Object.getOwnPropertyNames(Intl).join()	getCanonicalLocales,supportedValuesOf,Collator,DateTimeFormat,DisplayNames,DurationFormat,ListFormat,Locale,NumberFormat,PluralRules,RelativeTimeFormat,Segmenter
+Intl.getCanonicalLocales()	[]
+Intl.getCanonicalLocales('EN')	["en"]
+Intl.getCanonicalLocales(['EN-us','zh-hant-tw','en-US'])	["en-US","zh-Hant-TW"]
+Intl.getCanonicalLocales(null)	THROW TypeError: null is not an object (evaluating 'Intl.getCanonicalLocales(null)')
+Intl.getCanonicalLocales([1])	THROW TypeError: locale value must be a string or object
+Intl.getCanonicalLocales(['x_'])	THROW RangeError: invalid language tag: x_
+Intl.getCanonicalLocales('')	THROW RangeError: invalid language tag: 
+Intl.getCanonicalLocales('en-u-ca-gregory-nu-latn')	["en-u-ca-gregory-nu-latn"]
+Intl.getCanonicalLocales('iw')	["he"]
+Intl.getCanonicalLocales('in')	["id"]
+Intl.getCanonicalLocales('en-US-u-va-posix')	["en-US-u-va-posix"]
+Intl.getCanonicalLocales('EN-latn-US-x-Private')	["en-Latn-US-x-private"]
+Intl.getCanonicalLocales('en-a-bbb-u-ccc')	["en-a-bbb-u-ccc"]
+Intl.getCanonicalLocales('de-u-co-phonebk-ka-shifted')	["de-u-co-phonebk-ka-shifted"]
+Intl.getCanonicalLocales('und-Latn')	["und-Latn"]
+Intl.getCanonicalLocales('en-u-kn-true')	["en-u-kn"]
+Intl.getCanonicalLocales('en-u-kn-true-kf-upper')	["en-u-kf-upper-kn"]
+Intl.getCanonicalLocales('en-x')	THROW RangeError: invalid language tag: en-x
+Intl.getCanonicalLocales('en--US')	THROW RangeError: invalid language tag: en--US
+Intl.getCanonicalLocales('en-US-')	THROW RangeError: invalid language tag: en-US-
+Intl.getCanonicalLocales('abcdefghi')	THROW RangeError: invalid language tag: abcdefghi
+Intl.getCanonicalLocales('en-u-u-ca')	THROW RangeError: invalid language tag: en-u-u-ca
+Intl.getCanonicalLocales('en-a-x-b')	THROW RangeError: invalid language tag: en-a-x-b
+Intl.getCanonicalLocales('en-a-foo-a-bar')	THROW RangeError: invalid language tag: en-a-foo-a-bar
+Intl.getCanonicalLocales('sr-cyrl-rs')	["sr-Cyrl-RS"]
+Intl.getCanonicalLocales(['fr','FR'])	["fr"]
+Intl.getCanonicalLocales({length:2, 0:'de', 1:'ja'})	["de","ja"]
+Intl.getCanonicalLocales(new Intl.Locale('fr-CA'))	["fr-CA"]
+Intl.getCanonicalLocales(1)	[]
+Intl.getCanonicalLocales(true)	[]
+Intl.getCanonicalLocales(Symbol())	[]
+Intl.getCanonicalLocales('en-US-POSIX')	["en-US-u-va-posix"]
+Intl.getCanonicalLocales('en-1994')	["en-1994"]
+Intl.getCanonicalLocales('es-419')	["es-419"]
+Intl.supportedValuesOf()	THROW RangeError: Unknown key for Intl.supportedValuesOf
+Intl.supportedValuesOf('x')	THROW RangeError: Unknown key for Intl.supportedValuesOf
+Intl.supportedValuesOf('calendar')	["bangla","buddhist","chinese","coptic","dangi","ethioaa","ethiopic","gregory","gujarati","hebrew","indian","islamic","islamic-civil","islamic-rgsa","islamic-tbla","islamic-umalqura","iso8601","japanese","kannada","marathi","odia","persian","roc","tamil","telugu","vikram"]
+Intl.supportedValuesOf('collation')	["compat","dict","emoji","eor","phonebk","phonetic","pinyin","searchjl","stroke","trad","unihan","zhuyin"]
+Intl.supportedValuesOf('currency').length	307
+Intl.supportedValuesOf('currency').slice(0,8)	["ADP","AED","AFA","AFN","ALK","ALL","AMD","ANG"]
+Intl.supportedValuesOf('numberingSystem').slice(0,10)	["adlm","ahom","arab","arabext","bali","beng","bhks","brah","cakm","cham"]
+Intl.supportedValuesOf('numberingSystem').length	78
+Intl.supportedValuesOf('timeZone').length > 300	true
+Intl.supportedValuesOf('timeZone').slice(0,5)	["Africa/Abidjan","Africa/Accra","Africa/Addis_Ababa","Africa/Algiers","Africa/Asmera"]
+Intl.supportedValuesOf('unit')	["acre","bit","byte","celsius","centimeter","day","degree","fahrenheit","fluid-ounce","foot","gallon","gigabit","gigabyte","gram","hectare","hour","inch","kilobit","kilobyte","kilogram","kilometer","liter","megabit","megabyte","meter","microsecond","mile","mile-scandinavian","milliliter","millimeter","millisecond","minute","month","nanosecond","ounce","percent","petabyte","pound","second","stone","terabit","terabyte","week","yard","year"]
+Intl.supportedValuesOf({toString(){return 'unit'}}).length	45
+Intl.Collator.supportedLocalesOf()	[]
+Intl.Collator.supportedLocalesOf('en')	["en"]
+Intl.Collator.supportedLocalesOf(['en-US-u-nu-thai','de-x-foo','ja-JP','tlh','zz'])	["en-US-u-nu-thai","de-x-foo","ja-JP"]
+Intl.Collator.supportedLocalesOf('en',{localeMatcher:'x'})	THROW RangeError: localeMatcher must be either "lookup" or "best fit"
+Intl.Collator.supportedLocalesOf('en',{localeMatcher:'lookup'})	["en"]
+Intl.Collator.supportedLocalesOf('en',null)	THROW TypeError: null is not an object (evaluating 'Intl.Collator.supportedLocalesOf('en',null)')
+Intl.Collator.supportedLocalesOf('x_')	THROW RangeError: invalid language tag: x_
+Object.prototype.toString.call(new Intl.Collator('en'))	[object Intl.Collator]
+Object.getOwnPropertyNames(new Intl.Collator('en')).length	0
+Intl.Collator.prototype.resolvedOptions.call({})	THROW TypeError: Intl.Collator.prototype.resolvedOptions called on value that's not a Collator
+Intl.Collator.prototype.resolvedOptions.call(1)	THROW TypeError: Intl.Collator.prototype.resolvedOptions called on value that's not a Collator
+Intl.Collator.prototype.resolvedOptions.call(Intl.Collator.prototype)	THROW TypeError: Intl.Collator.prototype.resolvedOptions called on value that's not a Collator
+new Intl.Collator('x_')	THROW RangeError: invalid language tag: x_
+new Intl.Collator('en', null)	THROW TypeError: null is not an object (evaluating 'new Intl.Collator('en', null)')
+new Intl.Collator(null)	THROW TypeError: null is not an object (evaluating 'new Intl.Collator(null)')
+new Intl.Collator('en',{localeMatcher:'bogus'})	THROW RangeError: localeMatcher must be either "lookup" or "best fit"
+class X extends Intl.Collator {}; Object.getPrototypeOf(new X('en')) === X.prototype	true
+var o=new Intl.Collator('en'); Object.getPrototypeOf(o.resolvedOptions()) === Object.prototype	true
+Intl.NumberFormat.supportedLocalesOf()	[]
+Intl.NumberFormat.supportedLocalesOf('en')	["en"]
+Intl.NumberFormat.supportedLocalesOf(['en-US-u-nu-thai','de-x-foo','ja-JP','tlh','zz'])	["en-US-u-nu-thai","de-x-foo","ja-JP"]
+Intl.NumberFormat.supportedLocalesOf('en',{localeMatcher:'x'})	THROW RangeError: localeMatcher must be either "lookup" or "best fit"
+Intl.NumberFormat.supportedLocalesOf('en',{localeMatcher:'lookup'})	["en"]
+Intl.NumberFormat.supportedLocalesOf('en',null)	THROW TypeError: null is not an object (evaluating 'Intl.NumberFormat.supportedLocalesOf('en',null)')
+Intl.NumberFormat.supportedLocalesOf('x_')	THROW RangeError: invalid language tag: x_
+Object.prototype.toString.call(new Intl.NumberFormat('en'))	[object Intl.NumberFormat]
+Object.getOwnPropertyNames(new Intl.NumberFormat('en')).length	0
+Intl.NumberFormat.prototype.resolvedOptions.call({})	THROW TypeError: Intl.NumberFormat.prototype.resolvedOptions called on value that's not a NumberFormat
+Intl.NumberFormat.prototype.resolvedOptions.call(1)	THROW TypeError: Intl.NumberFormat.prototype.resolvedOptions called on value that's not a NumberFormat
+Intl.NumberFormat.prototype.resolvedOptions.call(Intl.NumberFormat.prototype)	THROW TypeError: Intl.NumberFormat.prototype.resolvedOptions called on value that's not a NumberFormat
+new Intl.NumberFormat('x_')	THROW RangeError: invalid language tag: x_
+new Intl.NumberFormat('en', null)	THROW TypeError: null is not an object (evaluating 'new Intl.NumberFormat('en', null)')
+new Intl.NumberFormat(null)	THROW TypeError: null is not an object (evaluating 'new Intl.NumberFormat(null)')
+new Intl.NumberFormat('en',{localeMatcher:'bogus'})	THROW RangeError: localeMatcher must be either "lookup" or "best fit"
+class X extends Intl.NumberFormat {}; Object.getPrototypeOf(new X('en')) === X.prototype	true
+var o=new Intl.NumberFormat('en'); Object.getPrototypeOf(o.resolvedOptions()) === Object.prototype	true
+Intl.DateTimeFormat.supportedLocalesOf()	[]
+Intl.DateTimeFormat.supportedLocalesOf('en')	["en"]
+Intl.DateTimeFormat.supportedLocalesOf(['en-US-u-nu-thai','de-x-foo','ja-JP','tlh','zz'])	["en-US-u-nu-thai","de-x-foo","ja-JP"]
+Intl.DateTimeFormat.supportedLocalesOf('en',{localeMatcher:'x'})	THROW RangeError: localeMatcher must be either "lookup" or "best fit"
+Intl.DateTimeFormat.supportedLocalesOf('en',{localeMatcher:'lookup'})	["en"]
+Intl.DateTimeFormat.supportedLocalesOf('en',null)	THROW TypeError: null is not an object (evaluating 'Intl.DateTimeFormat.supportedLocalesOf('en',null)')
+Intl.DateTimeFormat.supportedLocalesOf('x_')	THROW RangeError: invalid language tag: x_
+Object.prototype.toString.call(new Intl.DateTimeFormat('en'))	[object Intl.DateTimeFormat]
+Object.getOwnPropertyNames(new Intl.DateTimeFormat('en')).length	0
+Intl.DateTimeFormat.prototype.resolvedOptions.call({})	THROW TypeError: Intl.DateTimeFormat.prototype.resolvedOptions called on value that's not a DateTimeFormat
+Intl.DateTimeFormat.prototype.resolvedOptions.call(1)	THROW TypeError: Intl.DateTimeFormat.prototype.resolvedOptions called on value that's not a DateTimeFormat
+Intl.DateTimeFormat.prototype.resolvedOptions.call(Intl.DateTimeFormat.prototype)	THROW TypeError: Intl.DateTimeFormat.prototype.resolvedOptions called on value that's not a DateTimeFormat
+new Intl.DateTimeFormat('x_')	THROW RangeError: invalid language tag: x_
+new Intl.DateTimeFormat('en', null)	THROW TypeError: null is not an object (evaluating 'new Intl.DateTimeFormat('en', null)')
+new Intl.DateTimeFormat(null)	THROW TypeError: null is not an object (evaluating 'new Intl.DateTimeFormat(null)')
+new Intl.DateTimeFormat('en',{localeMatcher:'bogus'})	THROW RangeError: localeMatcher must be either "lookup" or "best fit"
+class X extends Intl.DateTimeFormat {}; Object.getPrototypeOf(new X('en')) === X.prototype	true
+var o=new Intl.DateTimeFormat('en'); Object.getPrototypeOf(o.resolvedOptions()) === Object.prototype	true
+Intl.PluralRules.supportedLocalesOf()	[]
+Intl.PluralRules.supportedLocalesOf('en')	["en"]
+Intl.PluralRules.supportedLocalesOf(['en-US-u-nu-thai','de-x-foo','ja-JP','tlh','zz'])	["en-US-u-nu-thai","de-x-foo","ja-JP"]
+Intl.PluralRules.supportedLocalesOf('en',{localeMatcher:'x'})	THROW RangeError: localeMatcher must be either "lookup" or "best fit"
+Intl.PluralRules.supportedLocalesOf('en',{localeMatcher:'lookup'})	["en"]
+Intl.PluralRules.supportedLocalesOf('en',null)	THROW TypeError: null is not an object (evaluating 'Intl.PluralRules.supportedLocalesOf('en',null)')
+Intl.PluralRules.supportedLocalesOf('x_')	THROW RangeError: invalid language tag: x_
+Object.prototype.toString.call(new Intl.PluralRules('en'))	[object Intl.PluralRules]
+Object.getOwnPropertyNames(new Intl.PluralRules('en')).length	0
+Intl.PluralRules.prototype.resolvedOptions.call({})	THROW TypeError: Intl.PluralRules.prototype.resolvedOptions called on value that's not a PluralRules
+Intl.PluralRules.prototype.resolvedOptions.call(1)	THROW TypeError: Intl.PluralRules.prototype.resolvedOptions called on value that's not a PluralRules
+Intl.PluralRules.prototype.resolvedOptions.call(Intl.PluralRules.prototype)	THROW TypeError: Intl.PluralRules.prototype.resolvedOptions called on value that's not a PluralRules
+new Intl.PluralRules('x_')	THROW RangeError: invalid language tag: x_
+new Intl.PluralRules('en', null)	THROW TypeError: null is not an object (evaluating 'new Intl.PluralRules('en', null)')
+new Intl.PluralRules(null)	THROW TypeError: null is not an object (evaluating 'new Intl.PluralRules(null)')
+new Intl.PluralRules('en',{localeMatcher:'bogus'})	THROW RangeError: localeMatcher must be either "lookup" or "best fit"
+class X extends Intl.PluralRules {}; Object.getPrototypeOf(new X('en')) === X.prototype	true
+var o=new Intl.PluralRules('en'); Object.getPrototypeOf(o.resolvedOptions()) === Object.prototype	true
+Intl.RelativeTimeFormat.supportedLocalesOf()	[]
+Intl.RelativeTimeFormat.supportedLocalesOf('en')	["en"]
+Intl.RelativeTimeFormat.supportedLocalesOf(['en-US-u-nu-thai','de-x-foo','ja-JP','tlh','zz'])	["en-US-u-nu-thai","de-x-foo","ja-JP"]
+Intl.RelativeTimeFormat.supportedLocalesOf('en',{localeMatcher:'x'})	THROW RangeError: localeMatcher must be either "lookup" or "best fit"
+Intl.RelativeTimeFormat.supportedLocalesOf('en',{localeMatcher:'lookup'})	["en"]
+Intl.RelativeTimeFormat.supportedLocalesOf('en',null)	THROW TypeError: null is not an object (evaluating 'Intl.RelativeTimeFormat.supportedLocalesOf('en',null)')
+Intl.RelativeTimeFormat.supportedLocalesOf('x_')	THROW RangeError: invalid language tag: x_
+Object.prototype.toString.call(new Intl.RelativeTimeFormat('en'))	[object Intl.RelativeTimeFormat]
+Object.getOwnPropertyNames(new Intl.RelativeTimeFormat('en')).length	0
+Intl.RelativeTimeFormat.prototype.resolvedOptions.call({})	THROW TypeError: Intl.RelativeTimeFormat.prototype.resolvedOptions called on value that's not a RelativeTimeFormat
+Intl.RelativeTimeFormat.prototype.resolvedOptions.call(1)	THROW TypeError: Intl.RelativeTimeFormat.prototype.resolvedOptions called on value that's not a RelativeTimeFormat
+Intl.RelativeTimeFormat.prototype.resolvedOptions.call(Intl.RelativeTimeFormat.prototype)	THROW TypeError: Intl.RelativeTimeFormat.prototype.resolvedOptions called on value that's not a RelativeTimeFormat
+new Intl.RelativeTimeFormat('x_')	THROW RangeError: invalid language tag: x_
+new Intl.RelativeTimeFormat('en', null)	THROW TypeError: null is not an object (evaluating 'new Intl.RelativeTimeFormat('en', null)')
+new Intl.RelativeTimeFormat(null)	THROW TypeError: null is not an object (evaluating 'new Intl.RelativeTimeFormat(null)')
+new Intl.RelativeTimeFormat('en',{localeMatcher:'bogus'})	THROW RangeError: localeMatcher must be either "lookup" or "best fit"
+class X extends Intl.RelativeTimeFormat {}; Object.getPrototypeOf(new X('en')) === X.prototype	true
+var o=new Intl.RelativeTimeFormat('en'); Object.getPrototypeOf(o.resolvedOptions()) === Object.prototype	true
+Intl.ListFormat.supportedLocalesOf()	[]
+Intl.ListFormat.supportedLocalesOf('en')	["en"]
+Intl.ListFormat.supportedLocalesOf(['en-US-u-nu-thai','de-x-foo','ja-JP','tlh','zz'])	["en-US-u-nu-thai","de-x-foo","ja-JP"]
+Intl.ListFormat.supportedLocalesOf('en',{localeMatcher:'x'})	THROW RangeError: localeMatcher must be either "lookup" or "best fit"
+Intl.ListFormat.supportedLocalesOf('en',{localeMatcher:'lookup'})	["en"]
+Intl.ListFormat.supportedLocalesOf('en',null)	THROW TypeError: null is not an object (evaluating 'Intl.ListFormat.supportedLocalesOf('en',null)')
+Intl.ListFormat.supportedLocalesOf('x_')	THROW RangeError: invalid language tag: x_
+Object.prototype.toString.call(new Intl.ListFormat('en'))	[object Intl.ListFormat]
+Object.getOwnPropertyNames(new Intl.ListFormat('en')).length	0
+Intl.ListFormat.prototype.resolvedOptions.call({})	THROW TypeError: Intl.ListFormat.prototype.resolvedOptions called on value that's not a ListFormat
+Intl.ListFormat.prototype.resolvedOptions.call(1)	THROW TypeError: Intl.ListFormat.prototype.resolvedOptions called on value that's not a ListFormat
+Intl.ListFormat.prototype.resolvedOptions.call(Intl.ListFormat.prototype)	THROW TypeError: Intl.ListFormat.prototype.resolvedOptions called on value that's not a ListFormat
+new Intl.ListFormat('x_')	THROW RangeError: invalid language tag: x_
+new Intl.ListFormat('en', null)	THROW TypeError: options argument is not an object or undefined
+new Intl.ListFormat(null)	THROW TypeError: null is not an object (evaluating 'new Intl.ListFormat(null)')
+new Intl.ListFormat('en',{localeMatcher:'bogus'})	THROW RangeError: localeMatcher must be either "lookup" or "best fit"
+class X extends Intl.ListFormat {}; Object.getPrototypeOf(new X('en')) === X.prototype	true
+var o=new Intl.ListFormat('en'); Object.getPrototypeOf(o.resolvedOptions()) === Object.prototype	true
+Intl.Segmenter.supportedLocalesOf()	[]
+Intl.Segmenter.supportedLocalesOf('en')	["en"]
+Intl.Segmenter.supportedLocalesOf(['en-US-u-nu-thai','de-x-foo','ja-JP','tlh','zz'])	["en-US-u-nu-thai","de-x-foo","ja-JP"]
+Intl.Segmenter.supportedLocalesOf('en',{localeMatcher:'x'})	THROW RangeError: localeMatcher must be either "lookup" or "best fit"
+Intl.Segmenter.supportedLocalesOf('en',{localeMatcher:'lookup'})	["en"]
+Intl.Segmenter.supportedLocalesOf('en',null)	THROW TypeError: null is not an object (evaluating 'Intl.Segmenter.supportedLocalesOf('en',null)')
+Intl.Segmenter.supportedLocalesOf('x_')	THROW RangeError: invalid language tag: x_
+Object.prototype.toString.call(new Intl.Segmenter('en'))	[object Intl.Segmenter]
+Object.getOwnPropertyNames(new Intl.Segmenter('en')).length	0
+Intl.Segmenter.prototype.resolvedOptions.call({})	THROW TypeError: Intl.Segmenter.prototype.resolvedOptions called on value that's not a Segmenter
+Intl.Segmenter.prototype.resolvedOptions.call(1)	THROW TypeError: Intl.Segmenter.prototype.resolvedOptions called on value that's not a Segmenter
+Intl.Segmenter.prototype.resolvedOptions.call(Intl.Segmenter.prototype)	THROW TypeError: Intl.Segmenter.prototype.resolvedOptions called on value that's not a Segmenter
+new Intl.Segmenter('x_')	THROW RangeError: invalid language tag: x_
+new Intl.Segmenter('en', null)	THROW TypeError: options argument is not an object or undefined
+new Intl.Segmenter(null)	THROW TypeError: null is not an object (evaluating 'new Intl.Segmenter(null)')
+new Intl.Segmenter('en',{localeMatcher:'bogus'})	THROW RangeError: localeMatcher must be either "lookup" or "best fit"
+class X extends Intl.Segmenter {}; Object.getPrototypeOf(new X('en')) === X.prototype	true
+var o=new Intl.Segmenter('en'); Object.getPrototypeOf(o.resolvedOptions()) === Object.prototype	true
+Intl.DisplayNames.supportedLocalesOf()	[]
+Intl.DisplayNames.supportedLocalesOf('en')	["en"]
+Intl.DisplayNames.supportedLocalesOf(['en-US-u-nu-thai','de-x-foo','ja-JP','tlh','zz'])	["en-US-u-nu-thai","de-x-foo","ja-JP"]
+Intl.DisplayNames.supportedLocalesOf('en',{localeMatcher:'x'})	THROW RangeError: localeMatcher must be either "lookup" or "best fit"
+Intl.DisplayNames.supportedLocalesOf('en',{localeMatcher:'lookup'})	["en"]
+Intl.DisplayNames.supportedLocalesOf('en',null)	THROW TypeError: null is not an object (evaluating 'Intl.DisplayNames.supportedLocalesOf('en',null)')
+Intl.DisplayNames.supportedLocalesOf('x_')	THROW RangeError: invalid language tag: x_
+Object.prototype.toString.call(new Intl.DisplayNames('en',{type:'region'}))	[object Intl.DisplayNames]
+Object.getOwnPropertyNames(new Intl.DisplayNames('en',{type:'region'})).length	0
+Intl.DisplayNames.prototype.resolvedOptions.call({})	THROW TypeError: Intl.DisplayNames.prototype.resolvedOptions called on value that's not a DisplayNames
+Intl.DisplayNames.prototype.resolvedOptions.call(1)	THROW TypeError: Intl.DisplayNames.prototype.resolvedOptions called on value that's not a DisplayNames
+Intl.DisplayNames.prototype.resolvedOptions.call(Intl.DisplayNames.prototype)	THROW TypeError: Intl.DisplayNames.prototype.resolvedOptions called on value that's not a DisplayNames
+new Intl.DisplayNames('x_')	THROW RangeError: invalid language tag: x_
+new Intl.DisplayNames('en', null)	THROW TypeError: options argument is not an object or undefined
+new Intl.DisplayNames(null)	THROW TypeError: null is not an object (evaluating 'new Intl.DisplayNames(null)')
+new Intl.DisplayNames('en',{localeMatcher:'bogus'})	THROW RangeError: localeMatcher must be either "lookup" or "best fit"
+class X extends Intl.DisplayNames {}; Object.getPrototypeOf(new X('en',{type:'region'})) === X.prototype	true
+var o=new Intl.DisplayNames('en',{type:'region'}); Object.getPrototypeOf(o.resolvedOptions()) === Object.prototype	true
+Intl.Collator()	{}
+Intl.NumberFormat()	{}
+Intl.DateTimeFormat()	{}
+Intl.PluralRules()	THROW TypeError: calling PluralRules constructor without new is invalid
+Intl.RelativeTimeFormat()	THROW TypeError: calling RelativeTimeFormat constructor without new is invalid
+Intl.ListFormat()	THROW TypeError: calling ListFormat constructor without new is invalid
+Intl.Segmenter()	THROW TypeError: calling Segmenter constructor without new is invalid
+Intl.DisplayNames()	THROW TypeError: calling DisplayNames constructor without new is invalid
+Intl.Locale()	THROW TypeError: calling Locale constructor without new is invalid
+typeof Intl.Collator()	object
+typeof Intl.NumberFormat()	object
+typeof Intl.DateTimeFormat()	object
+Intl.Collator() instanceof Intl.Collator	true
+Intl.NumberFormat('de').resolvedOptions().locale	de
+new Intl.Collator().resolvedOptions()	{"locale":"en-US","usage":"sort","sensitivity":"variant","ignorePunctuation":false,"collation":"default","numeric":false,"caseFirst":"false"}
+new Intl.Collator('en').resolvedOptions()	{"locale":"en","usage":"sort","sensitivity":"variant","ignorePunctuation":false,"collation":"default","numeric":false,"caseFirst":"false"}
+new Intl.Collator('de-u-co-phonebk').resolvedOptions()	{"locale":"de-u-co-phonebk","usage":"sort","sensitivity":"variant","ignorePunctuation":false,"collation":"phonebk","numeric":false,"caseFirst":"false"}
+new Intl.Collator('en-u-kn-true-kf-upper').resolvedOptions()	{"locale":"en-u-kf-upper-kn","usage":"sort","sensitivity":"variant","ignorePunctuation":false,"collation":"default","numeric":true,"caseFirst":"upper"}
+new Intl.Collator('en-u-kn-false').resolvedOptions()	{"locale":"en-u-kn-false","usage":"sort","sensitivity":"variant","ignorePunctuation":false,"collation":"default","numeric":false,"caseFirst":"false"}
+new Intl.Collator('en-u-kn',{numeric:false}).resolvedOptions()	{"locale":"en","usage":"sort","sensitivity":"variant","ignorePunctuation":false,"collation":"default","numeric":false,"caseFirst":"false"}
+new Intl.Collator('en-u-kf-lower',{caseFirst:'upper'}).resolvedOptions()	{"locale":"en","usage":"sort","sensitivity":"variant","ignorePunctuation":false,"collation":"default","numeric":false,"caseFirst":"upper"}
+new Intl.Collator('en-u-co-search').resolvedOptions()	{"locale":"en","usage":"sort","sensitivity":"variant","ignorePunctuation":false,"collation":"default","numeric":false,"caseFirst":"false"}
+new Intl.Collator('en',{collation:'phonebk'}).resolvedOptions()	{"locale":"en","usage":"sort","sensitivity":"variant","ignorePunctuation":false,"collation":"default","numeric":false,"caseFirst":"false"}
+new Intl.Collator('en',{collation:'x'})	THROW RangeError: collation is not a well-formed collation value
+new Intl.Collator('en',{usage:'x'})	THROW RangeError: usage must be either "sort" or "search"
+new Intl.Collator('en',{sensitivity:'x'})	THROW RangeError: sensitivity must be either "base", "accent", "case", or "variant"
+new Intl.Collator('en',{caseFirst:'x'})	THROW RangeError: caseFirst must be either "upper", "lower", or "false"
+new Intl.Collator('en',{usage:'search'}).resolvedOptions()	{"locale":"en","usage":"search","sensitivity":"variant","ignorePunctuation":false,"collation":"default","numeric":false,"caseFirst":"false"}
+new Intl.Collator('en',{sensitivity:'base',ignorePunctuation:true,numeric:true,caseFirst:'lower'}).resolvedOptions()	{"locale":"en","usage":"sort","sensitivity":"base","ignorePunctuation":true,"collation":"default","numeric":true,"caseFirst":"lower"}
+new Intl.Collator('th').resolvedOptions().ignorePunctuation	true
+new Intl.Collator('fr-CA').resolvedOptions().locale	fr-CA
+new Intl.Collator('en-US-u-ca-gregory').resolvedOptions().locale	en-US
+new Intl.Collator(['tlh','fr']).resolvedOptions().locale	fr
+new Intl.Collator('tlh').resolvedOptions().locale	en-US
+new Intl.Collator('en-x-foo').resolvedOptions().locale	en
+new Intl.Collator().compare.length	2
+new Intl.Collator().compare.name	
+var c=new Intl.Collator(); c.compare===c.compare	true
+Object.getOwnPropertyDescriptor(Intl.Collator.prototype,'compare').get.call({})	THROW TypeError: Intl.Collator.prototype.compare called on value that's not a Collator
+Intl.Collator.prototype.compare	THROW TypeError: Intl.Collator.prototype.compare called on value that's not a Collator
+new Intl.Collator().compare('a','b')	-1
+new Intl.Collator().compare('b','a')	1
+new Intl.Collator().compare('a','a')	0
+new Intl.Collator().compare('a','A')	-1
+new Intl.Collator().compare('A','a')	1
+new Intl.Collator().compare()	0
+new Intl.Collator().compare('a')	-1
+new Intl.Collator().compare(1,2)	-1
+new Intl.Collator().compare('résumé','resume')	1
+new Intl.Collator('en',{sensitivity:'base'}).compare('a','A')	0
+new Intl.Collator('en',{sensitivity:'base'}).compare('a','á')	0
+new Intl.Collator('en',{sensitivity:'accent'}).compare('a','á')	-1
+new Intl.Collator('en',{sensitivity:'accent'}).compare('a','A')	0
+new Intl.Collator('en',{sensitivity:'case'}).compare('a','á')	0
+new Intl.Collator('en',{sensitivity:'case'}).compare('a','A')	-1
+new Intl.Collator('en',{numeric:true}).compare('2','10')	-1
+new Intl.Collator('en').compare('2','10')	1
+new Intl.Collator('en',{ignorePunctuation:true}).compare('a-b','ab')	0
+new Intl.Collator('en',{caseFirst:'upper'}).compare('a','A')	1
+new Intl.Collator('sv').compare('ä','z')	1
+new Intl.Collator('de').compare('ä','z')	-1
+['z','a','Z','ä','A','b','á'].sort(new Intl.Collator('en').compare).join()	a,A,á,ä,b,z,Z
+['z','a','Z','ä','A','b'].sort(new Intl.Collator('sv').compare).join()	a,A,b,z,Z,ä
+['item10','item2','item1'].sort(new Intl.Collator('en',{numeric:true}).compare).join()	item1,item2,item10
+new Intl.Collator('en',{usage:'search', sensitivity:'base'}).compare('Ä','a')	0
+'a'.localeCompare('b')	-1
+'b'.localeCompare('a')	1
+'a'.localeCompare('a')	0
+'a'.localeCompare('B')	-1
+'a'.localeCompare()	-1
+'undefined'.localeCompare()	0
+'a'.localeCompare('A')	-1
+'ä'.localeCompare('a','de',{sensitivity:'base'})	0
+'ä'.localeCompare('z','sv')	1
+'a'.localeCompare('b','x_')	THROW RangeError: invalid language tag: x_
+'a'.localeCompare('b','en',{usage:'x'})	THROW RangeError: usage must be either "sort" or "search"
+'a'.localeCompare('b',null)	THROW TypeError: null is not an object (evaluating ''a'.localeCompare('b',null)')
+'a'.localeCompare('b','en',null)	THROW TypeError: null is not an object (evaluating ''a'.localeCompare('b','en',null)')
+String.prototype.localeCompare.call(null,'a')	THROW TypeError: String.prototype.localeCompare requires that |this| not be null or undefined
+String.prototype.localeCompare.call(undefined,'a')	THROW TypeError: String.prototype.localeCompare requires that |this| not be null or undefined
+String.prototype.localeCompare.call(1,'1')	0
+'10'.localeCompare('2',undefined,{numeric:true})	1
+'a'.localeCompare({toString(){return 'a'}})	0
+''.localeCompare('')	0
+'Å'.localeCompare('Å')	0
+String.prototype.localeCompare.length	1
+'résumé'.localeCompare('resume','en',{sensitivity:'base'})	0
+'I'.toLocaleLowerCase()	i
+'I'.toLocaleLowerCase('tr')	ı
+'I'.toLocaleLowerCase('en')	i
+'İ'.toLocaleLowerCase('tr')	i
+'İ'.toLocaleLowerCase('en').length	2
+'i'.toLocaleUpperCase('tr')	İ
+'i'.toLocaleUpperCase('az')	İ
+'i'.toLocaleUpperCase(['lt','tr'])	I
+'i'.toLocaleUpperCase(['tr','lt'])	İ
+'i'.toLocaleUpperCase('x_')	THROW RangeError: invalid language tag: x_
+'i'.toLocaleUpperCase([])	I
+'i'.toLocaleUpperCase(null)	THROW TypeError: null is not an object (evaluating ''i'.toLocaleUpperCase(null)')
+'i'.toLocaleUpperCase([1])	THROW TypeError: locale value must be a string or object
+'i̇'.toLocaleUpperCase('lt')	I
+'İ'.toLocaleLowerCase('lt')	i̇̇
+'Ì'.toLocaleLowerCase('lt')	i̇̀
+'J'.toLocaleLowerCase('lt')	j
+'ß'.toLocaleUpperCase('de')	SS
+'ΑΣ'.toLocaleLowerCase('el')	ας
+'ά'.toLocaleUpperCase('el')	Α
+'ǆ'.toLocaleUpperCase('en')	Ǆ
+'TITLE'.toLocaleLowerCase('tr-TR')	tıtle
+'title'.toLocaleUpperCase('TR')	TİTLE
+'iI'.toLocaleUpperCase('az-Latn')	İI
+'iI'.toLocaleLowerCase(new Intl.Locale('tr'))	iı
+String.prototype.toLocaleUpperCase.call(null)	THROW TypeError: Type error
+String.prototype.toLocaleLowerCase.length	0
+'abc'.toLocaleUpperCase('en-u-x')	THROW RangeError: invalid language tag: en-u-x
+new Intl.NumberFormat().resolvedOptions()	{"locale":"en-US","numberingSystem":"latn","style":"decimal","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":3,"useGrouping":"auto","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+new Intl.NumberFormat('de').resolvedOptions()	{"locale":"de","numberingSystem":"latn","style":"decimal","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":3,"useGrouping":"auto","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+new Intl.NumberFormat('en',{style:'currency',currency:'eur'}).resolvedOptions()	{"locale":"en","numberingSystem":"latn","style":"currency","currency":"EUR","currencyDisplay":"symbol","currencySign":"standard","minimumIntegerDigits":1,"minimumFractionDigits":2,"maximumFractionDigits":2,"useGrouping":"auto","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+new Intl.NumberFormat('en',{style:'unit',unit:'kilometer-per-hour'}).resolvedOptions()	{"locale":"en","numberingSystem":"latn","style":"unit","unit":"kilometer-per-hour","unitDisplay":"short","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":3,"useGrouping":"auto","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+new Intl.NumberFormat('en',{style:'percent'}).resolvedOptions()	{"locale":"en","numberingSystem":"latn","style":"percent","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":0,"useGrouping":"auto","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+new Intl.NumberFormat('en',{notation:'compact'}).resolvedOptions()	{"locale":"en","numberingSystem":"latn","style":"decimal","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":0,"minimumSignificantDigits":1,"maximumSignificantDigits":2,"useGrouping":"min2","notation":"compact","compactDisplay":"short","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"morePrecision","trailingZeroDisplay":"auto"}
+new Intl.NumberFormat('en',{maximumSignificantDigits:3}).resolvedOptions()	{"locale":"en","numberingSystem":"latn","style":"decimal","minimumIntegerDigits":1,"minimumSignificantDigits":1,"maximumSignificantDigits":3,"useGrouping":"auto","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+new Intl.NumberFormat('en-u-nu-arab').resolvedOptions().locale	en-u-nu-arab
+new Intl.NumberFormat('en-u-nu-arab').resolvedOptions().numberingSystem	arab
+new Intl.NumberFormat('en-u-ca-gregory').resolvedOptions().locale	en
+new Intl.NumberFormat('en',{style:'currency'})	THROW TypeError: currency must be a string
+new Intl.NumberFormat('en',{style:'x'})	THROW RangeError: style must be either "decimal", "percent", "currency", or "unit"
+new Intl.NumberFormat('en',{currency:'EURO'})	THROW RangeError: currency is not a well-formed currency code
+new Intl.NumberFormat('en',{minimumFractionDigits:5,maximumFractionDigits:2})	THROW RangeError: Computed minimumFractionDigits is larger than maximumFractionDigits
+new Intl.NumberFormat('en',{maximumFractionDigits:101})	THROW RangeError: maximumFractionDigits is out of range
+new Intl.NumberFormat().format.length	1
+new Intl.NumberFormat().format.name	
+var f=new Intl.NumberFormat(); f.format===f.format	true
+new Intl.NumberFormat().format(1234567.891)	1,234,567.891
+new Intl.NumberFormat('de').format(1234567.891)	1.234.567,891
+new Intl.NumberFormat('en-IN').format(1234567.891)	12,34,567.891
+new Intl.NumberFormat().format()	NaN
+new Intl.NumberFormat().format('12.5')	12.5
+new Intl.NumberFormat().format(12345678901234567890n)	12,345,678,901,234,567,890
+new Intl.NumberFormat().format(-0)	-0
+new Intl.NumberFormat().format(NaN)	NaN
+new Intl.NumberFormat().format(Infinity)	∞
+new Intl.NumberFormat().format(Symbol())	THROW TypeError: Cannot convert a symbol to a number
+var f=new Intl.NumberFormat('en').format; f(5)	5
+[1,2,3].map(new Intl.NumberFormat('en',{style:'percent'}).format).join('|')	100%|200%|300%
+new Intl.NumberFormat('en',{style:'currency',currency:'USD'}).format(-1234.5)	-$1,234.50
+new Intl.NumberFormat('ja',{style:'currency',currency:'JPY'}).format(1234.5)	¥1,235
+new Intl.NumberFormat('en',{notation:'compact'}).format(1234567)	1.2M
+new Intl.NumberFormat('en',{notation:'scientific'}).format(1234567)	1.235E6
+new Intl.NumberFormat('en',{style:'unit',unit:'kilometer-per-hour',unitDisplay:'long'}).format(50)	50 kilometers per hour
+new Intl.NumberFormat().formatToParts(-1234.5)	[{"type":"minusSign","value":"-"},{"type":"integer","value":"1"},{"type":"group","value":","},{"type":"integer","value":"234"},{"type":"decimal","value":"."},{"type":"fraction","value":"5"}]
+new Intl.NumberFormat('en',{style:'currency',currency:'USD'}).formatToParts(1234.5)	[{"type":"currency","value":"$"},{"type":"integer","value":"1"},{"type":"group","value":","},{"type":"integer","value":"234"},{"type":"decimal","value":"."},{"type":"fraction","value":"50"}]
+new Intl.NumberFormat().formatToParts()	[{"type":"nan","value":"NaN"}]
+new Intl.NumberFormat('en',{style:'percent'}).formatToParts(0.25)	[{"type":"integer","value":"25"},{"type":"percentSign","value":"%"}]
+new Intl.NumberFormat().formatRange(1,5)	1–5
+new Intl.NumberFormat('en',{style:'currency',currency:'USD'}).formatRange(3,5)	$3.00 – $5.00
+new Intl.NumberFormat().formatRange(5,5)	~5
+new Intl.NumberFormat().formatRange(5,1)	5–1
+new Intl.NumberFormat().formatRange(1)	THROW TypeError: start or end is undefined
+new Intl.NumberFormat().formatRange(undefined,1)	THROW TypeError: start or end is undefined
+new Intl.NumberFormat().formatRange(NaN,1)	THROW RangeError: Passed numbers are out of range
+new Intl.NumberFormat().formatRangeToParts(1,5)	[{"type":"integer","value":"1","source":"startRange"},{"type":"literal","value":"–","source":"shared"},{"type":"integer","value":"5","source":"endRange"}]
+Intl.NumberFormat.prototype.formatRange.call({},1,2)	THROW TypeError: Intl.NumberFormat.prototype.formatRange called on value that's not a NumberFormat
+Intl.NumberFormat.prototype.formatToParts.call({})	THROW TypeError: Intl.NumberFormat.prototype.formatToParts called on value that's not a NumberFormat
+Object.getOwnPropertyDescriptor(Intl.NumberFormat.prototype,'format').get.call({})	THROW TypeError: Intl.NumberFormat.prototype.format called on value that's not a NumberFormat
+(1234.5).toLocaleString() === new Intl.NumberFormat().format(1234.5)	true
+new Intl.DateTimeFormat('en',{timeZone:'UTC'}).resolvedOptions()	{"locale":"en","calendar":"gregory","numberingSystem":"latn","timeZone":"UTC","year":"numeric","month":"numeric","day":"numeric"}
+new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',dateStyle:'full',timeStyle:'long'}).resolvedOptions()	{"locale":"en-US","calendar":"gregory","numberingSystem":"latn","timeZone":"America/New_York","hourCycle":"h12","hour12":true,"dateStyle":"full","timeStyle":"long"}
+new Intl.DateTimeFormat('en',{timeZone:'utc',hour:'numeric'}).resolvedOptions()	{"locale":"en","calendar":"gregory","numberingSystem":"latn","timeZone":"UTC","hourCycle":"h12","hour12":true,"dayPeriod":"short","hour":"numeric"}
+new Intl.DateTimeFormat('de',{timeZone:'Europe/Berlin',hour:'2-digit',minute:'2-digit'}).resolvedOptions()	{"locale":"de","calendar":"gregory","numberingSystem":"latn","timeZone":"Europe/Berlin","hourCycle":"h23","hour12":false,"hour":"2-digit","minute":"2-digit"}
+new Intl.DateTimeFormat('en-u-ca-japanese',{timeZone:'UTC'}).resolvedOptions().locale	en-u-ca-japanese
+new Intl.DateTimeFormat('en-u-hc-h23',{timeZone:'UTC',hour:'numeric'}).resolvedOptions()	{"locale":"en-u-hc-h23","calendar":"gregory","numberingSystem":"latn","timeZone":"UTC","hourCycle":"h23","hour12":false,"hour":"2-digit"}
+new Intl.DateTimeFormat('en',{timeZone:'Mars/Phobos'})	THROW RangeError: invalid time zone: Mars/Phobos
+new Intl.DateTimeFormat('en',{dateStyle:'x'})	THROW RangeError: dateStyle must be "full", "long", "medium", or "short"
+new Intl.DateTimeFormat('en',{dateStyle:'short',hour:'numeric'})	THROW TypeError: dateStyle and timeStyle may not be used with other DateTimeFormat options
+new Intl.DateTimeFormat().format.length	1
+new Intl.DateTimeFormat().format.name	
+var f=new Intl.DateTimeFormat(); f.format===f.format	true
+new Intl.DateTimeFormat('en',{timeZone:'UTC'}).format(1700000000123)	11/14/2023
+new Intl.DateTimeFormat('en',{timeZone:'UTC',dateStyle:'full',timeStyle:'full'}).format(1700000000123)	Tuesday, November 14, 2023 at 10:13:20 PM Coordinated Universal Time
+new Intl.DateTimeFormat('de',{timeZone:'Europe/Berlin',dateStyle:'medium',timeStyle:'short'}).format(1700000000123)	14.11.2023, 23:13
+new Intl.DateTimeFormat('en',{timeZone:'UTC'}).format(new Date(1700000000123))	11/14/2023
+new Intl.DateTimeFormat('en',{timeZone:'UTC'}).format(NaN)	THROW RangeError: date value is not finite in DateTimeFormat format()
+new Intl.DateTimeFormat('en',{timeZone:'UTC'}).format(8.64e15+1)	THROW RangeError: date value is not finite in DateTimeFormat format()
+new Intl.DateTimeFormat('en',{timeZone:'UTC'}).format('1')	1/1/1970
+typeof new Intl.DateTimeFormat('en',{timeZone:'UTC'}).format()	string
+new Intl.DateTimeFormat('en',{timeZone:'UTC'}).format(1n)	THROW TypeError: Conversion from 'BigInt' to 'number' is not allowed.
+new Intl.DateTimeFormat('en',{timeZone:'UTC',hour:'numeric',minute:'numeric'}).formatToParts(1700000000123)	[{"type":"hour","value":"10"},{"type":"literal","value":":"},{"type":"minute","value":"13"},{"type":"literal","value":" "},{"type":"dayPeriod","value":"PM"}]
+new Intl.DateTimeFormat('en',{timeZone:'UTC'}).formatToParts(1700000000123)	[{"type":"month","value":"11"},{"type":"literal","value":"/"},{"type":"day","value":"14"},{"type":"literal","value":"/"},{"type":"year","value":"2023"}]
+new Intl.DateTimeFormat('en',{timeZone:'UTC'}).formatRange(1700000000123,1700100000000)	11/14/2023 – 11/16/2023
+new Intl.DateTimeFormat('en',{timeZone:'UTC'}).formatRange(1700000000123,1700000000123)	11/14/2023
+new Intl.DateTimeFormat('en',{timeZone:'UTC',dateStyle:'medium'}).formatRange(1700000000123,1710000000000)	Nov 14, 2023 – Mar 9, 2024
+new Intl.DateTimeFormat('en',{timeZone:'UTC'}).formatRange()	THROW TypeError: startDate or endDate is undefined
+new Intl.DateTimeFormat('en',{timeZone:'UTC'}).formatRange(1)	THROW TypeError: startDate or endDate is undefined
+new Intl.DateTimeFormat('en',{timeZone:'UTC'}).formatRange(NaN,1)	THROW RangeError: Passed date is out of range
+new Intl.DateTimeFormat('en',{timeZone:'UTC'}).formatRangeToParts(1700000000123,1700100000000)	[{"type":"month","value":"11","source":"startRange"},{"type":"literal","value":"/","source":"startRange"},{"type":"day","value":"14","source":"startRange"},{"type":"literal","value":"/","source":"startRange"},{"type":"year","value":"2023","source":"startRange"},{"type":"literal","value":" – ","source":"shared"},{"type":"month","value":"11","source":"endRange"},{"type":"literal","value":"/","source":"endRange"},{"type":"day","value":"16","source":"endRange"},{"type":"literal","value":"/","source":"endRange"},{"type":"year","value":"2023","source":"endRange"}]
+new Intl.DateTimeFormat('en',{timeZone:'UTC'}).formatRangeToParts(1700000000123,1700000000123)	[{"type":"month","value":"11","source":"shared"},{"type":"literal","value":"/","source":"shared"},{"type":"day","value":"14","source":"shared"},{"type":"literal","value":"/","source":"shared"},{"type":"year","value":"2023","source":"shared"}]
+Intl.DateTimeFormat.prototype.formatRange.call({},1,2)	THROW TypeError: Intl.DateTimeFormat.prototype.formatRange called on value that's not a DateTimeFormat
+Object.getOwnPropertyDescriptor(Intl.DateTimeFormat.prototype,'format').get.call(1)	THROW TypeError: Intl.DateTimeFormat.prototype.format called on value that's not a DateTimeFormat
+new Date(1700000000123).toLocaleString('en',{timeZone:'UTC'}) === new Intl.DateTimeFormat('en',{timeZone:'UTC',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric'}).format(1700000000123)	true
+new Intl.PluralRules().resolvedOptions()	{"locale":"en-US","type":"cardinal","notation":"standard","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":3,"pluralCategories":["one","other"],"roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+new Intl.PluralRules('en',{type:'ordinal'}).resolvedOptions()	{"locale":"en","type":"ordinal","notation":"standard","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":3,"pluralCategories":["one","two","few","other"],"roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+new Intl.PluralRules('ar').resolvedOptions().pluralCategories	["zero","one","two","few","many","other"]
+new Intl.PluralRules('en',{minimumFractionDigits:2}).resolvedOptions()	{"locale":"en","type":"cardinal","notation":"standard","minimumIntegerDigits":1,"minimumFractionDigits":2,"maximumFractionDigits":3,"pluralCategories":["one","other"],"roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+new Intl.PluralRules('en',{type:'x'})	THROW RangeError: type must be "cardinal" or "ordinal"
+new Intl.PluralRules('en').select(1)	one
+new Intl.PluralRules('en').select(0)	other
+new Intl.PluralRules('en').select(2)	other
+new Intl.PluralRules('en').select('1')	one
+new Intl.PluralRules('en').select()	other
+new Intl.PluralRules('en').select(1.5)	other
+new Intl.PluralRules('en',{minimumFractionDigits:1}).select(1)	other
+new Intl.PluralRules('en',{type:'ordinal'}).select(1)	one
+new Intl.PluralRules('en',{type:'ordinal'}).select(2)	two
+new Intl.PluralRules('en',{type:'ordinal'}).select(3)	few
+new Intl.PluralRules('en',{type:'ordinal'}).select(11)	other
+new Intl.PluralRules('en',{type:'ordinal'}).select(22)	two
+new Intl.PluralRules('ar').select(3)	few
+new Intl.PluralRules('ru').select(21)	one
+new Intl.PluralRules('ru').select(5)	many
+new Intl.PluralRules('ja').select(1)	other
+new Intl.PluralRules('fr').select(1.5)	one
+new Intl.PluralRules('en').select(Infinity)	other
+new Intl.PluralRules('en').select(NaN)	other
+new Intl.PluralRules('en').select(1n)	THROW TypeError: Conversion from 'BigInt' to 'number' is not allowed.
+new Intl.PluralRules('en').selectRange(1,2)	other
+new Intl.PluralRules('en').selectRange(1,1)	other
+new Intl.PluralRules('en').selectRange(2,1)	other
+new Intl.PluralRules('en').selectRange(1)	THROW TypeError: start or end is undefined
+new Intl.PluralRules('en').selectRange(NaN,1)	THROW RangeError: Passed numbers are out of range
+new Intl.PluralRules('fr').selectRange(0,1)	one
+Intl.PluralRules.prototype.select.call({},1)	THROW TypeError: Intl.PluralRules.prototype.select called on value that's not a PluralRules
+Intl.PluralRules.prototype.selectRange.call({},1,2)	THROW TypeError: Intl.PluralRules.prototype.selectRange called on value that's not a PluralRules
+new Intl.RelativeTimeFormat().resolvedOptions()	{"locale":"en-US","style":"long","numeric":"always","numberingSystem":"latn"}
+new Intl.RelativeTimeFormat('en',{style:'narrow',numeric:'auto'}).resolvedOptions()	{"locale":"en","style":"narrow","numeric":"auto","numberingSystem":"latn"}
+new Intl.RelativeTimeFormat('en-u-nu-arab').resolvedOptions()	{"locale":"en-u-nu-arab","style":"long","numeric":"always","numberingSystem":"arab"}
+new Intl.RelativeTimeFormat('en',{style:'x'})	THROW RangeError: style must be either "long", "short", or "narrow"
+new Intl.RelativeTimeFormat('en',{numeric:'x'})	THROW RangeError: numeric must be either "always" or "auto"
+new Intl.RelativeTimeFormat('en',{numberingSystem:'x!'})	THROW RangeError: numberingSystem is not a well-formed numbering system value
+new Intl.RelativeTimeFormat('en').format(-1,'day')	1 day ago
+new Intl.RelativeTimeFormat('en').format(1,'days')	in 1 day
+new Intl.RelativeTimeFormat('en').format(2,'hours')	in 2 hours
+new Intl.RelativeTimeFormat('en').format(-1234.5,'day')	1,234.5 days ago
+new Intl.RelativeTimeFormat('en').format(0,'second')	in 0 seconds
+new Intl.RelativeTimeFormat('en').format(-0,'second')	0 seconds ago
+new Intl.RelativeTimeFormat('en').format(1,'quarter')	in 1 quarter
+new Intl.RelativeTimeFormat('en').format(-3,'quarters')	3 quarters ago
+new Intl.RelativeTimeFormat('en').format(1,'x')	THROW RangeError: unit argument is not a recognized unit type
+new Intl.RelativeTimeFormat('en').format(1)	THROW RangeError: unit argument is not a recognized unit type
+new Intl.RelativeTimeFormat('en').format()	THROW RangeError: number argument must be finite
+new Intl.RelativeTimeFormat('en').format(Infinity,'day')	THROW RangeError: number argument must be finite
+new Intl.RelativeTimeFormat('en').format(NaN,'day')	THROW RangeError: number argument must be finite
+new Intl.RelativeTimeFormat('en').format('2','week')	in 2 weeks
+new Intl.RelativeTimeFormat('en').format(1n,'day')	THROW TypeError: Conversion from 'BigInt' to 'number' is not allowed.
+new Intl.RelativeTimeFormat('en',{numeric:'auto'}).format(-1,'day')	yesterday
+new Intl.RelativeTimeFormat('en',{numeric:'auto'}).format(0,'day')	today
+new Intl.RelativeTimeFormat('en',{numeric:'auto'}).format(1,'day')	tomorrow
+new Intl.RelativeTimeFormat('en',{numeric:'auto'}).format(2,'day')	in 2 days
+new Intl.RelativeTimeFormat('en',{numeric:'auto'}).format(0,'second')	now
+new Intl.RelativeTimeFormat('en',{numeric:'auto'}).format(-1,'week')	last week
+new Intl.RelativeTimeFormat('en',{numeric:'auto'}).format(0,'year')	this year
+new Intl.RelativeTimeFormat('en',{numeric:'auto'}).format(1,'quarter')	next quarter
+new Intl.RelativeTimeFormat('en',{numeric:'auto'}).format(0,'minute')	this minute
+new Intl.RelativeTimeFormat('en',{numeric:'auto'}).format(-1,'hour')	1 hour ago
+new Intl.RelativeTimeFormat('en',{style:'short'}).format(-16,'hour')	16 hr. ago
+new Intl.RelativeTimeFormat('en',{style:'narrow'}).format(-16,'hour')	16h ago
+new Intl.RelativeTimeFormat('en',{style:'short'}).format(3,'month')	in 3 mo.
+new Intl.RelativeTimeFormat('en',{style:'narrow'}).format(3,'month')	in 3mo
+new Intl.RelativeTimeFormat('en',{style:'short'}).format(1,'quarter')	in 1 qtr.
+new Intl.RelativeTimeFormat('en',{style:'short'}).format(-2,'year')	2 yr. ago
+new Intl.RelativeTimeFormat('de').format(-1,'day')	vor 1 Tag
+new Intl.RelativeTimeFormat('de',{numeric:'auto'}).format(-1,'day')	gestern
+new Intl.RelativeTimeFormat('fr').format(3,'week')	dans 3 semaines
+new Intl.RelativeTimeFormat('es',{numeric:'auto'}).format(1,'day')	mañana
+new Intl.RelativeTimeFormat('ja').format(-5,'minute')	5 分前
+new Intl.RelativeTimeFormat('en').formatToParts(-1,'day')	[{"type":"integer","value":"1","unit":"day"},{"type":"literal","value":" day ago"}]
+new Intl.RelativeTimeFormat('en').formatToParts(-1234.5,'day')	[{"type":"integer","value":"1","unit":"day"},{"type":"group","value":",","unit":"day"},{"type":"integer","value":"234","unit":"day"},{"type":"decimal","value":".","unit":"day"},{"type":"fraction","value":"5","unit":"day"},{"type":"literal","value":" days ago"}]
+new Intl.RelativeTimeFormat('en',{numeric:'auto'}).formatToParts(-1,'day')	[{"type":"literal","value":"yesterday"}]
+new Intl.RelativeTimeFormat('en').formatToParts(100,'second')	[{"type":"literal","value":"in "},{"type":"integer","value":"100","unit":"second"},{"type":"literal","value":" seconds"}]
+new Intl.RelativeTimeFormat('en').formatToParts(1,'x')	THROW RangeError: unit argument is not a recognized unit type
+Intl.RelativeTimeFormat.prototype.format.call({},1,'day')	THROW TypeError: Intl.RelativeTimeFormat.prototype.format called on value that's not a RelativeTimeFormat
+Intl.RelativeTimeFormat.prototype.formatToParts.call({},1,'day')	THROW TypeError: Intl.RelativeTimeFormat.prototype.formatToParts called on value that's not a RelativeTimeFormat
+new Intl.ListFormat().resolvedOptions()	{"locale":"en-US","type":"conjunction","style":"long"}
+new Intl.ListFormat('en',{type:'unit',style:'narrow'}).resolvedOptions()	{"locale":"en","type":"unit","style":"narrow"}
+new Intl.ListFormat('en',{type:'x'})	THROW RangeError: type must be either "conjunction", "disjunction", or "unit"
+new Intl.ListFormat('en',{style:'x'})	THROW RangeError: style must be either "long", "short", or "narrow"
+new Intl.ListFormat('en').format(['a','b','c'])	a, b, and c
+new Intl.ListFormat('en').format(['a','b'])	a and b
+new Intl.ListFormat('en').format(['a'])	a
+new Intl.ListFormat('en').format([])	
+new Intl.ListFormat('en').format()	
+new Intl.ListFormat('en').format('abc')	a, b, and c
+new Intl.ListFormat('en').format([1,2])	THROW TypeError: Iterable passed to ListFormat includes non String
+new Intl.ListFormat('en').format(null)	THROW TypeError: null is not an object (evaluating 'new Intl.ListFormat('en').format(null)')
+new Intl.ListFormat('en').format(new Set(['x','y']))	x and y
+new Intl.ListFormat('en').format({})	THROW TypeError: Type error
+new Intl.ListFormat('en',{type:'disjunction'}).format(['a','b','c'])	a, b, or c
+new Intl.ListFormat('en',{type:'unit'}).format(['a','b','c'])	a, b, c
+new Intl.ListFormat('en',{type:'unit',style:'narrow'}).format(['a','b','c'])	a b c
+new Intl.ListFormat('en',{style:'short'}).format(['a','b','c'])	a, b, & c
+new Intl.ListFormat('en',{style:'narrow'}).format(['a','b','c'])	a, b, c
+new Intl.ListFormat('en',{type:'unit',style:'short'}).format(['a','b','c'])	a, b, c
+new Intl.ListFormat('de').format(['a','b','c'])	a, b und c
+new Intl.ListFormat('fr',{type:'disjunction'}).format(['a','b','c'])	a, b ou c
+new Intl.ListFormat('es').format(['a','b','c'])	a, b y c
+new Intl.ListFormat('ja').format(['a','b','c'])	a、b、c
+new Intl.ListFormat('en').formatToParts(['a','b','c'])	[{"type":"element","value":"a"},{"type":"literal","value":", "},{"type":"element","value":"b"},{"type":"literal","value":", and "},{"type":"element","value":"c"}]
+new Intl.ListFormat('en').formatToParts([])	[]
+new Intl.ListFormat('en',{type:'disjunction'}).formatToParts(['a','b'])	[{"type":"element","value":"a"},{"type":"literal","value":" or "},{"type":"element","value":"b"}]
+new Intl.ListFormat('en').formatToParts(['x, y','z'])	[{"type":"element","value":"x, y"},{"type":"literal","value":" and "},{"type":"element","value":"z"}]
+Intl.ListFormat.prototype.format.call({},[])	THROW TypeError: Intl.ListFormat.prototype.format called on value that's not a ListFormat
+Intl.ListFormat.prototype.formatToParts.call({},[])	THROW TypeError: Intl.ListFormat.prototype.formatToParts called on value that's not a ListFormat
+new Intl.Segmenter().resolvedOptions()	{"locale":"en-US","granularity":"grapheme"}
+new Intl.Segmenter('en',{granularity:'word'}).resolvedOptions()	{"locale":"en","granularity":"word"}
+new Intl.Segmenter('en',{granularity:'x'})	THROW RangeError: granularity must be either "grapheme", "word", or "sentence"
+[...new Intl.Segmenter().segment('ab')]	[{"segment":"a","index":0,"input":"ab"},{"segment":"b","index":1,"input":"ab"}]
+[...new Intl.Segmenter().segment('é👨‍👩‍👧x')].map(s=>s.segment+'@'+s.index).join()	é@0,👨‍👩‍👧@2,x@10
+[...new Intl.Segmenter('en',{granularity:'word'}).segment('Hello, world! It\'s 3.14.')]	[{"segment":"Hello","index":0,"input":"Hello, world! It's 3.14.","isWordLike":true},{"segment":",","index":5,"input":"Hello, world! It's 3.14.","isWordLike":false},{"segment":" ","index":6,"input":"Hello, world! It's 3.14.","isWordLike":false},{"segment":"world","index":7,"input":"Hello, world! It's 3.14.","isWordLike":true},{"segment":"!","index":12,"input":"Hello, world! It's 3.14.","isWordLike":false},{"segment":" ","index":13,"input":"Hello, world! It's 3.14.","isWordLike":false},{"segment":"It's","index":14,"input":"Hello, world! It's 3.14.","isWordLike":true},{"segment":" ","index":18,"input":"Hello, world! It's 3.14.","isWordLike":false},{"segment":"3.14","index":19,"input":"Hello, world! It's 3.14.","isWordLike":false},{"segment":".","index":23,"input":"Hello, world! It's 3.14.","isWordLike":false}]
+[...new Intl.Segmenter('en',{granularity:'sentence'}).segment('Hi there. How are you? Fine!')]	[{"segment":"Hi there. ","index":0,"input":"Hi there. How are you? Fine!"},{"segment":"How are you? ","index":10,"input":"Hi there. How are you? Fine!"},{"segment":"Fine!","index":23,"input":"Hi there. How are you? Fine!"}]
+[...new Intl.Segmenter('en',{granularity:'word'}).segment('')].length	0
+[...new Intl.Segmenter().segment()].map(s=>s.segment).join('|')	u|n|d|e|f|i|n|e|d
+[...new Intl.Segmenter().segment(12)].length	2
+var s=new Intl.Segmenter().segment('abc'); s.containing(1)	{"segment":"b","index":1,"input":"abc"}
+var s=new Intl.Segmenter().segment('abc'); s.containing()	{"segment":"a","index":0,"input":"abc"}
+var s=new Intl.Segmenter().segment('abc'); s.containing(-1)	undefined
+var s=new Intl.Segmenter().segment('abc'); s.containing(3)	undefined
+var s=new Intl.Segmenter().segment('abc'); s.containing('2')	{"segment":"c","index":2,"input":"abc"}
+var s=new Intl.Segmenter('en',{granularity:'word'}).segment('foo bar'); s.containing(5)	{"segment":"bar","index":4,"input":"foo bar","isWordLike":true}
+var s=new Intl.Segmenter().segment('abc'); s.containing(1.9)	{"segment":"b","index":1,"input":"abc"}
+var s=new Intl.Segmenter().segment('ab'); var i=s[Symbol.iterator](); [i.next(), i.next(), i.next()]	[{"value":{"segment":"a","index":0,"input":"ab"},"done":false},{"value":{"segment":"b","index":1,"input":"ab"},"done":false},{"done":true}]
+var s=new Intl.Segmenter().segment('ab'); typeof s[Symbol.iterator]	function
+var s=new Intl.Segmenter().segment('ab'); Object.getOwnPropertyNames(s).length	0
+var s=new Intl.Segmenter().segment('ab'); Object.prototype.toString.call(s)	[object Object]
+var s=new Intl.Segmenter().segment('ab'); Object.prototype.toString.call(s[Symbol.iterator]())	[object Segment String Iterator]
+var p=Object.getPrototypeOf(new Intl.Segmenter().segment('a')); Object.getOwnPropertyNames(p).join()+'|'+Object.getOwnPropertySymbols(p).length	containing|1
+var p=Object.getPrototypeOf(new Intl.Segmenter().segment('a')[Symbol.iterator]()); Object.getOwnPropertyNames(p).join()+'|'+Object.getOwnPropertySymbols(p).map(String).join()	next|Symbol(Symbol.toStringTag)
+var p=Object.getPrototypeOf(new Intl.Segmenter().segment('a')[Symbol.iterator]()); Object.getPrototypeOf(p) === Object.getPrototypeOf(Object.getPrototypeOf([][Symbol.iterator]()))	true
+var p=Object.getPrototypeOf(new Intl.Segmenter().segment('a')); p.containing.call({})	THROW TypeError: %Segments.prototype%.containing called on value that's not a Segments
+var p=Object.getPrototypeOf(new Intl.Segmenter().segment('a')[Symbol.iterator]()); p.next.call({})	THROW TypeError: Intl.SegmentIterator.prototype.next called on value that's not a SegmentIterator
+var p=Object.getPrototypeOf(new Intl.Segmenter().segment('a')); p[Symbol.iterator].call({})	THROW TypeError: %Segments.prototype%[@@iterator] called on value that's not a Segments
+var s=new Intl.Segmenter().segment('ab'); s[Symbol.iterator]() === s[Symbol.iterator]()	false
+var s=new Intl.Segmenter().segment('ab'); var i=s[Symbol.iterator](); i[Symbol.iterator]() === i	true
+[...new Intl.Segmenter('ja',{granularity:'word'}).segment('今日は')].map(s=>s.segment).join('|')	今日|は
+new Intl.DisplayNames()	THROW TypeError: type must not be undefined
+new Intl.DisplayNames('en')	THROW TypeError: type must not be undefined
+new Intl.DisplayNames('en',{})	THROW TypeError: type must not be undefined
+new Intl.DisplayNames('en',{type:'x'})	THROW RangeError: type must be either "language", "region", "script", "currency", "calendar", or "dateTimeField"
+new Intl.DisplayNames('en',{type:'region',style:'x'})	THROW RangeError: style must be either "narrow", "short", or "long"
+new Intl.DisplayNames('en',{type:'region',fallback:'x'})	THROW RangeError: fallback must be either "code" or "none"
+new Intl.DisplayNames('en',{type:'language',languageDisplay:'x'})	THROW RangeError: languageDisplay must be either "dialect" or "standard"
+new Intl.DisplayNames('en',{type:'region'}).resolvedOptions()	{"locale":"en","style":"long","type":"region","fallback":"code"}
+new Intl.DisplayNames('en',{type:'language'}).resolvedOptions()	{"locale":"en","style":"long","type":"language","fallback":"code","languageDisplay":"dialect"}
+new Intl.DisplayNames('en-US',{type:'currency',style:'short',fallback:'none'}).resolvedOptions()	{"locale":"en-US","style":"short","type":"currency","fallback":"none"}
+new Intl.DisplayNames('en',{type:'region'}).of('US')	United States
+new Intl.DisplayNames('en',{type:'region'}).of('us')	United States
+new Intl.DisplayNames('en',{type:'region'}).of('419')	Latin America
+new Intl.DisplayNames('en',{type:'region'}).of('ZZ')	Unknown Region
+new Intl.DisplayNames('en',{type:'region'}).of('XQ')	XQ
+new Intl.DisplayNames('en',{type:'region',fallback:'none'}).of('XQ')	undefined
+new Intl.DisplayNames('en',{type:'region'}).of('USA')	THROW RangeError: argument is not a region subtag
+new Intl.DisplayNames('en',{type:'region'}).of()	THROW RangeError: argument is not a region subtag
+new Intl.DisplayNames('de',{type:'region'}).of('US')	Vereinigte Staaten
+new Intl.DisplayNames('en',{type:'language'}).of('en-US')	American English
+new Intl.DisplayNames('en',{type:'language'}).of('fr')	French
+new Intl.DisplayNames('en',{type:'language'}).of('zh-Hant')	Chinese, Traditional
+new Intl.DisplayNames('en',{type:'language',languageDisplay:'standard'}).of('en-US')	English (US)
+new Intl.DisplayNames('en',{type:'language'}).of('x_')	THROW RangeError: argument is not a language id
+new Intl.DisplayNames('en',{type:'language'}).of('qaa')	qaa
+new Intl.DisplayNames('fr',{type:'language'}).of('de')	allemand
+new Intl.DisplayNames('en',{type:'script'}).of('Latn')	Latin
+new Intl.DisplayNames('en',{type:'script'}).of('latn')	Latin
+new Intl.DisplayNames('en',{type:'script'}).of('Lat')	THROW RangeError: argument is not a script subtag
+new Intl.DisplayNames('en',{type:'currency'}).of('EUR')	Euro
+new Intl.DisplayNames('en',{type:'currency'}).of('usd')	US Dollar
+new Intl.DisplayNames('en',{type:'currency'}).of('XYZ')	XYZ
+new Intl.DisplayNames('en',{type:'currency'}).of('EURO')	THROW RangeError: argument is not a well-formed currency code
+new Intl.DisplayNames('en',{type:'currency',style:'short'}).of('USD')	$
+new Intl.DisplayNames('en',{type:'calendar'}).of('gregory')	Gregorian Calendar
+new Intl.DisplayNames('en',{type:'calendar'}).of('japanese')	Japanese Calendar
+new Intl.DisplayNames('en',{type:'calendar'}).of('x')	THROW RangeError: argument is not a calendar code
+new Intl.DisplayNames('en',{type:'dateTimeField'}).of('era')	era
+new Intl.DisplayNames('en',{type:'dateTimeField'}).of('weekOfYear')	week
+new Intl.DisplayNames('en',{type:'dateTimeField'}).of('x')	THROW RangeError: argument is not a dateTimeField code
+new Intl.DisplayNames('en',{type:'dateTimeField',style:'short'}).of('month')	mo.
+new Intl.DisplayNames('en',{type:'dateTimeField'}).of('dayPeriod')	AM/PM
+Intl.DisplayNames.prototype.of.call({},'US')	THROW TypeError: Intl.DisplayNames.prototype.of called on value that's not a DisplayNames
+new Intl.Locale()	THROW TypeError: First argument to Intl.Locale must be a string or an object
+new Intl.Locale('x_')	THROW RangeError: invalid language tag
+new Intl.Locale(1)	THROW TypeError: First argument to Intl.Locale must be a string or an object
+new Intl.Locale('en').toString()	en
+new Intl.Locale('EN-latn-us-u-ca-gregory').toString()	en-Latn-US-u-ca-gregory
+String(new Intl.Locale('fr-CA'))	fr-CA
+JSON.stringify(new Intl.Locale('fr-CA'))	{}
+Object.keys(new Intl.Locale('fr-CA')).length	0
+new Intl.Locale(new Intl.Locale('de-DE')).toString()	de-DE
+new Intl.Locale('en',{region:'GB'}).toString()	en-GB
+new Intl.Locale('en-US',{language:'fr'}).toString()	fr-US
+new Intl.Locale('en',{script:'Cyrl',calendar:'buddhist',hourCycle:'h23',numeric:true,caseFirst:'upper',collation:'emoji',numberingSystem:'arab'}).toString()	en-Cyrl-u-ca-buddhist-co-emoji-hc-h23-kf-upper-kn-nu-arab
+new Intl.Locale('en',{region:'x'})	THROW RangeError: region is not a well-formed region value
+new Intl.Locale('en',{hourCycle:'h25'})	THROW RangeError: hourCycle must be "h11", "h12", "h23", or "h24"
+new Intl.Locale('en',{calendar:'a'})	THROW RangeError: calendar is not a well-formed calendar value
+new Intl.Locale('en',{language:'e1'})	THROW RangeError: language is not a well-formed language value
+var l=new Intl.Locale('zh-Hant-TW-u-ca-chinese-co-pinyin-hc-h12-kf-upper-kn-nu-hanidec-fw-mon'); [l.baseName,l.calendar,l.caseFirst,l.collation,l.hourCycle,l.numeric,l.numberingSystem,l.language,l.script,l.region,l.firstDayOfWeek,l.variants]	["zh-Hant-TW","chinese","upper","pinyin","h12",true,"hanidec","zh","Hant","TW","mon",null]
+var l=new Intl.Locale('en'); [l.baseName,l.calendar,l.caseFirst,l.collation,l.hourCycle,l.numeric,l.numberingSystem,l.language,l.script,l.region,l.firstDayOfWeek,l.variants]	["en",null,null,null,null,false,null,"en",null,null,null,null]
+var l=new Intl.Locale('sl-rozaj-biske-1994'); [l.baseName,l.variants]	["sl-1994-biske-rozaj","1994-biske-rozaj"]
+new Intl.Locale('en-u-kn').numeric	true
+new Intl.Locale('en-u-kn-false').numeric	false
+new Intl.Locale('en').maximize().toString()	en-Latn-US
+new Intl.Locale('zh').maximize().toString()	zh-Hans-CN
+new Intl.Locale('zh-TW').maximize().toString()	zh-Hant-TW
+new Intl.Locale('und').maximize().toString()	en-Latn-US
+new Intl.Locale('en-u-ca-gregory').maximize().toString()	en-Latn-US-u-ca-gregory
+new Intl.Locale('en-Latn-US').minimize().toString()	en
+new Intl.Locale('zh-Hant-TW').minimize().toString()	zh-TW
+new Intl.Locale('sr-Cyrl-RS').minimize().toString()	sr
+new Intl.Locale('en-GB-u-hc-h12').minimize().toString()	en-GB-u-hc-h12
+new Intl.Locale('und').minimize().toString()	en
+new Intl.Locale('en').maximize() instanceof Intl.Locale	true
+new Intl.Locale('en-US').getCalendars()	["gregory"]
+new Intl.Locale('ja-JP').getCalendars()	["gregory","japanese"]
+new Intl.Locale('en-u-ca-buddhist').getCalendars()	["buddhist"]
+new Intl.Locale('en-US').getCollations()	["emoji","eor"]
+new Intl.Locale('de').getCollations()	["phonebk","emoji","eor"]
+new Intl.Locale('en-US').getHourCycles()	["h12"]
+new Intl.Locale('ja').getHourCycles()	["h23"]
+new Intl.Locale('de-DE').getHourCycles()	["h23"]
+new Intl.Locale('en-US').getNumberingSystems()	["latn"]
+new Intl.Locale('ar-EG').getNumberingSystems()	["arab"]
+new Intl.Locale('en-US').getTimeZones().slice(0,3)	["America/Adak","America/Anchorage","America/Boise"]
+new Intl.Locale('en').getTimeZones()	undefined
+new Intl.Locale('fr-FR').getTimeZones()	["Europe/Paris"]
+new Intl.Locale('en-US').getTextInfo()	{"direction":"ltr"}
+new Intl.Locale('ar').getTextInfo()	{"direction":"rtl"}
+new Intl.Locale('en-US').getWeekInfo()	{"firstDay":7,"weekend":[6,7]}
+new Intl.Locale('de-DE').getWeekInfo()	{"firstDay":1,"weekend":[6,7]}
+new Intl.Locale('en-u-fw-mon').getWeekInfo()	{"firstDay":1,"weekend":[6,7]}
+new Intl.Locale('fr-u-fw-sun').firstDayOfWeek	sun
+new Intl.Locale('en',{firstDayOfWeek:'tue'}).toString()	en-u-fw-tue
+new Intl.Locale('en',{firstDayOfWeek:3}).toString()	en-u-fw-wed
+Intl.Locale.prototype.maximize.call({})	THROW TypeError: Intl.Locale.prototype.maximize called on value that's not a Locale
+Intl.Locale.prototype.getWeekInfo.call({})	THROW TypeError: Intl.Locale.prototype.getWeekInfo called on value that's not a Locale
+Object.getOwnPropertyDescriptor(Intl.Locale.prototype,'baseName').get.call(1)	THROW TypeError: Intl.Locale.prototype.baseName called on value that's not a Locale
+new Intl.NumberFormat(new Intl.Locale('de')).resolvedOptions().locale	de
+Intl.getCanonicalLocales([new Intl.Locale('ja-jp'), 'fr'])	["ja-JP","fr"]
+new Intl.Locale('en', null)	THROW TypeError: null is not an object (evaluating 'new Intl.Locale('en', null)')
+new Intl.Locale('en', 1).toString()	en

@@ -1,0 +1,106 @@
+Reflect.ownKeys(WeakMap.prototype).map(String).join()	R delete,get,has,set,getOrInsert,getOrInsertComputed,constructor,Symbol(Symbol.toStringTag)
+Reflect.ownKeys(WeakSet.prototype).map(String).join()	R delete,has,add,constructor,Symbol(Symbol.toStringTag)
+Reflect.ownKeys(WeakRef.prototype).map(String).join()	R deref,constructor,Symbol(Symbol.toStringTag)
+Reflect.ownKeys(FinalizationRegistry.prototype).map(String).join()	R register,unregister,constructor,Symbol(Symbol.toStringTag)
+Reflect.ownKeys(WeakRef).join()	R length,name,prototype
+[WeakMap.length, WeakSet.length, WeakRef.length, FinalizationRegistry.length].join()	R 0,0,1,1
+[WeakMap.name, WeakSet.name, WeakRef.name, FinalizationRegistry.name].join()	R WeakMap,WeakSet,WeakRef,FinalizationRegistry
+[WeakRef.prototype.deref.length, FinalizationRegistry.prototype.register.length, FinalizationRegistry.prototype.unregister.length, WeakMap.prototype.set.length, WeakMap.prototype.getOrInsertComputed.length, WeakSet.prototype.add.length].join()	R 0,2,1,2,2,1
+var d = Object.getOwnPropertyDescriptor(WeakRef.prototype, Symbol.toStringTag); [d.value, d.writable, d.enumerable, d.configurable].join()	R WeakRef,false,false,true
+var d = Object.getOwnPropertyDescriptor(FinalizationRegistry.prototype, 'register'); [typeof d.value, d.writable, d.enumerable, d.configurable].join()	R function,true,false,true
+var d = Object.getOwnPropertyDescriptor(WeakMap, 'prototype'); [d.writable, d.enumerable, d.configurable].join()	R false,false,false
+Object.prototype.toString.call(new WeakRef({}))	R [object WeakRef]
+Object.prototype.toString.call(new FinalizationRegistry(function(){}))	R [object FinalizationRegistry]
+Object.prototype.toString.call(new WeakMap())	R [object WeakMap]
+Object.prototype.toString.call(new WeakSet())	R [object WeakSet]
+WeakRef.prototype.constructor === WeakRef && FinalizationRegistry.prototype.constructor === FinalizationRegistry	R true
+Object.getPrototypeOf(WeakRef) === Function.prototype && Object.getPrototypeOf(WeakRef.prototype) === Object.prototype	R true
+WeakRef({})	E TypeError: calling WeakRef constructor without new is invalid
+FinalizationRegistry(function(){})	E TypeError: calling FinalizationRegistry constructor without new is invalid
+WeakMap()	E TypeError: calling WeakMap constructor without new is invalid
+WeakSet()	E TypeError: calling WeakSet constructor without new is invalid
+new WeakRef()	E TypeError: First argument to WeakRef should be an object or a non-registered symbol
+new WeakRef(1)	E TypeError: First argument to WeakRef should be an object or a non-registered symbol
+new WeakRef('s')	E TypeError: First argument to WeakRef should be an object or a non-registered symbol
+new WeakRef(null)	E TypeError: First argument to WeakRef should be an object or a non-registered symbol
+new WeakRef(Symbol.for('a'))	E TypeError: First argument to WeakRef should be an object or a non-registered symbol
+typeof new WeakRef(Symbol.iterator).deref()	R symbol
+new WeakRef(Symbol('d')).deref().description	R d
+var o = {}; new WeakRef(o).deref() === o	R true
+WeakRef.prototype.deref.call(1)	E TypeError: Called WeakRef function on non-object
+WeakRef.prototype.deref.call({})	E TypeError: Called WeakRef function on a non-WeakRef object
+WeakRef.prototype.deref.call(new WeakMap)	E TypeError: Called WeakRef function on a non-WeakRef object
+new FinalizationRegistry()	E TypeError: First argument to FinalizationRegistry should be a function
+new FinalizationRegistry({})	E TypeError: First argument to FinalizationRegistry should be a function
+new FinalizationRegistry(Symbol())	E TypeError: First argument to FinalizationRegistry should be a function
+var f = new FinalizationRegistry(function(){}); f.register(1)	E TypeError: register requires an object or a non-registered symbol as the target
+var f = new FinalizationRegistry(function(){}); f.register(Symbol.for('q'), 1)	E TypeError: register requires an object or a non-registered symbol as the target
+var f = new FinalizationRegistry(function(){}); var o = {}; f.register(o, o)	E TypeError: register expects the target object and the holdings parameter are not the same. Otherwise, the target can never be collected
+var f = new FinalizationRegistry(function(){}); var s = Symbol(); f.register(s, s)	E TypeError: register expects the target object and the holdings parameter are not the same. Otherwise, the target can never be collected
+var f = new FinalizationRegistry(function(){}); var o = {}; f.register(o, o, 1)	E TypeError: register expects the target object and the holdings parameter are not the same. Otherwise, the target can never be collected
+var f = new FinalizationRegistry(function(){}); f.register({}, 1, 1)	E TypeError: register requires an object or a non-registered symbol as the unregistration token
+var f = new FinalizationRegistry(function(){}); f.register({}, 1, null)	E TypeError: register requires an object or a non-registered symbol as the unregistration token
+var f = new FinalizationRegistry(function(){}); f.register({}, 1, Symbol.for('t'))	E TypeError: register requires an object or a non-registered symbol as the unregistration token
+var f = new FinalizationRegistry(function(){}); String(f.register({}, 1, undefined))	R undefined
+var f = new FinalizationRegistry(function(){}); String(f.register({}))	R undefined
+var f = new FinalizationRegistry(function(){}); var o = {}; String(f.register(o, 1, o))	R undefined
+var f = new FinalizationRegistry(function(){}); var s = Symbol(); String(f.register(s, 1, s))	R undefined
+var f = new FinalizationRegistry(function(){}); f.register(Symbol.iterator, 1, Symbol.asyncIterator); f.unregister(Symbol.asyncIterator)	R true
+var f = new FinalizationRegistry(function(){}); f.unregister()	E TypeError: unregister requires an object or a non-registered symbol as the unregistration token
+var f = new FinalizationRegistry(function(){}); f.unregister(1)	E TypeError: unregister requires an object or a non-registered symbol as the unregistration token
+var f = new FinalizationRegistry(function(){}); f.unregister(Symbol.for('u'))	E TypeError: unregister requires an object or a non-registered symbol as the unregistration token
+var f = new FinalizationRegistry(function(){}); f.unregister({})	R false
+var f = new FinalizationRegistry(function(){}); var k = {}; var t1 = {}, t2 = {}; f.register(t1, 1, k); f.register(t2, 2, k); [f.unregister(k), f.unregister(k)].join()	R true,false
+var f = new FinalizationRegistry(function(){}); var k = {}; var t1 = {}, t2 = {}; f.register(t1, 1, k); f.register(t2, 2); [f.unregister(k), f.unregister(t2)].join()	R true,false
+FinalizationRegistry.prototype.register.call(1)	E TypeError: Called FinalizationRegistry function on non-object
+FinalizationRegistry.prototype.register.call({})	E TypeError: Called FinalizationRegistry function on a non-FinalizationRegistry object
+FinalizationRegistry.prototype.unregister.call(new WeakRef({}))	E TypeError: Called FinalizationRegistry function on a non-FinalizationRegistry object
+var log = []; var nt = new Proxy(function(){}, {get: function(t, k){ log.push(String(k)); return t[k] }}); try { Reflect.construct(WeakRef, [1], nt) } catch (e) { log.push(e.name) } log.join()	R TypeError
+var log = []; var nt = new Proxy(function(){}, {get: function(t, k){ log.push(String(k)); return t[k] }}); try { Reflect.construct(FinalizationRegistry, [1], nt) } catch (e) { log.push(e.name) } log.join()	R TypeError
+var log = []; var nt = new Proxy(function(){}, {get: function(t, k){ log.push(String(k)); return t[k] }}); Reflect.construct(WeakRef, [{}], nt); log.join()	R prototype
+var log = []; var nt = new Proxy(function(){}, {get: function(t, k){ log.push(String(k)); return t[k] }}); try { Reflect.construct(WeakMap, [5], nt) } catch (e) { log.push(e.message) } log.join()	R prototype,'set' property of a WeakMap should be callable.
+Object.getPrototypeOf(Reflect.construct(WeakRef, [{}], Object)) === Object.prototype	R true
+var nt = function(){}; nt.prototype = 1; Object.getPrototypeOf(Reflect.construct(FinalizationRegistry, [function(){}], nt)) === FinalizationRegistry.prototype	R true
+var nt = function(){}; nt.prototype = null; Object.getPrototypeOf(Reflect.construct(WeakSet, [], nt)) === WeakSet.prototype	R true
+function W(x){ return Reflect.construct(WeakRef, [x], W) } W.prototype = Object.create(WeakRef.prototype); var w = W({}); [w instanceof W, w instanceof WeakRef, typeof w.deref()].join()	R true,true,object
+new WeakMap().set(1, 1)	E TypeError: WeakMap keys must be objects or non-registered symbols
+new WeakMap().set(Symbol.for('k'), 1)	E TypeError: WeakMap keys must be objects or non-registered symbols
+new WeakMap().set(null, 1)	E TypeError: WeakMap keys must be objects or non-registered symbols
+new WeakSet().add(1)	E TypeError: WeakSet values must be objects or non-registered symbols
+new WeakSet().add(Symbol.for('k'))	E TypeError: WeakSet values must be objects or non-registered symbols
+var s = Symbol.iterator; new WeakMap().set(s, 3).get(s)	R 3
+var s = Symbol('x'); var m = new WeakMap(); m.set(s, 4); [m.has(s), m.get(s), m.delete(s), m.has(s), m.delete(s)].join()	R true,4,true,false,false
+var k = {}; var m = new WeakMap(); m.set(k, 1).set(k, 2); m.get(k)	R 2
+var k = {}; var m = new WeakMap(); [m.get(1), m.has(1), m.delete(1), m.get(k), m.has(k), m.delete(k)].join()	R ,false,false,,false,false
+var k = {}; var m = new WeakMap(); [m.getOrInsert(k, 1), m.getOrInsert(k, 2), m.get(k)].join()	R 1,1,1
+var k = {}; var m = new WeakMap(); [m.getOrInsertComputed(k, function(x){ return x === k ? 5 : 0 }), m.getOrInsertComputed(k, function(){ return 6 })].join()	R 5,5
+var k = {}; var m = new WeakMap(); m.getOrInsertComputed(k, function(){ m.set(k, 9); return 7 }); m.get(k)	R 7
+new WeakMap().getOrInsert(1, 1)	E TypeError: WeakMap keys must be objects or non-registered symbols
+new WeakMap().getOrInsertComputed(1, 1)	E TypeError: WeakMap keys must be objects or non-registered symbols
+new WeakMap().getOrInsertComputed({}, 1)	E TypeError: WeakMap.prototype.getOrInsertComputed requires the callback argument to be callable.
+var k = {}; var s = new WeakSet([k, k]); [s.has(k), s.delete(k), s.has(k), s.delete(k), s.has(1), s.delete(1)].join()	R true,true,false,false,false,false
+var s = new WeakSet(); var o = {}; s.add(o) === s	R true
+var m = new WeakMap(); m.set({}, 1) === m	R true
+var k = {}; var m = new WeakMap([[k, 1]]); var s = new WeakSet([k]); [m.has(k), s.has(k), m.get(k)].join()	R true,true,1
+var w = new WeakMap(null); var w2 = new WeakSet(undefined); w instanceof WeakMap && w2 instanceof WeakSet	R true
+new WeakMap([1])	E TypeError: WeakMap requires that an entry be an Object.
+new WeakMap(5)	E TypeError: Type error
+new WeakSet(5)	E TypeError: Type error
+new WeakMap([[1, 2]])	E TypeError: WeakMap keys must be objects or non-registered symbols
+new WeakSet([1])	E TypeError: WeakSet values must be objects or non-registered symbols
+WeakMap.prototype.get.call({})	E TypeError: Called WeakMap function on a non-WeakMap object
+WeakMap.prototype.set.call(1)	E TypeError: Called WeakMap function on non-object
+WeakMap.prototype.has.call(new Map)	E TypeError: Called WeakMap function on a non-WeakMap object
+WeakMap.prototype.delete.call(new WeakSet)	E TypeError: Called WeakMap function on a non-WeakMap object
+WeakSet.prototype.add.call({})	E TypeError: Called WeakSet function on a non-WeakSet object
+WeakSet.prototype.has.call(1)	E TypeError: Called WeakSet function on non-object
+WeakSet.prototype.delete.call(new Set)	E TypeError: Called WeakSet function on a non-WeakSet object
+WeakMap.prototype.getOrInsert.call({})	E TypeError: Called WeakMap function on a non-WeakMap object
+WeakMap.prototype.getOrInsertComputed.call(1)	E TypeError: Called WeakMap function on non-object
+var log = []; var p = WeakMap.prototype.set; var calls = 0; WeakMap.prototype.set = function(k, v){ calls++; return p.call(this, k, v) }; var a = {}, b = {}; var m = new WeakMap([[a, 1], [b, 2]]); WeakMap.prototype.set = p; [calls, m.get(b)].join()	R 2,2
+var p = WeakSet.prototype.add; WeakSet.prototype.add = 1; var r; try { new WeakSet([]) } catch (e) { r = e.message } WeakSet.prototype.add = p; r	R 'add' property of a WeakSet should be callable.
+var p = WeakMap.prototype.set; WeakMap.prototype.set = 1; var r; try { new WeakMap() ; r = 'ok' } catch (e) { r = e.message } WeakMap.prototype.set = p; r	R ok
+var closed = 0; var it = {}; it[Symbol.iterator] = function(){ return {next: function(){ return {done: false, value: 1} }, return: function(){ closed++; return {} }} }; try { new WeakSet(it) } catch (e) { closed + ':' + e.message }	R 1:WeakSet values must be objects or non-registered symbols
+var closed = 0; var it = {}; it[Symbol.iterator] = function(){ return {next: function(){ return {done: false, value: [1, 2]} }, return: function(){ closed++; return {} }} }; try { new WeakMap(it) } catch (e) { closed + ':' + e.message }	R 1:WeakMap keys must be objects or non-registered symbols
+var closed = 0; var it = {}; it[Symbol.iterator] = function(){ return {next: function(){ return {done: false, value: 1} }, return: function(){ closed++; return {} }} }; try { new WeakMap(it) } catch (e) { closed + ':' + e.message }	R 1:WeakMap requires that an entry be an Object.
+var log = []; var fr = new FinalizationRegistry(function(h){ log.push(h) }); fr.register({}, 'x'); log.length	R 0
