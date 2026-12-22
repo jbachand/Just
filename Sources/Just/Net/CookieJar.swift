@@ -29,6 +29,9 @@
 // same third-party host embedded on two sites holds two independent cookies.
 
 import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
 
 nonisolated extension Character {
     fileprivate var isASCIIDigit: Bool { self >= "0" && self <= "9" }

@@ -462,6 +462,7 @@ nonisolated extension JustIntlHost {
     private func formatUnit(_ spec: JustNumberSpec, _ unit: String, _ body: String, _ value: Double) -> String {
         // ECMA-402 §16.5.9 through CLDR (MeasurementFormatter: long = "10,000 bits",
         // short = "16 hr", narrow = "16h"), the number part from this spec's formatter.
+        #if canImport(Darwin)
         if spec.notation != "compact", spec.notation != "engineering", spec.signDisplay == "auto",
            let dim = Self.foundationUnit(unit) {
             let m = MeasurementFormatter()
@@ -472,6 +473,7 @@ nonisolated extension JustIntlHost {
             m.numberFormatter = numberFormatter(spec)
             return m.string(from: Measurement(value: value, unit: dim))
         }
+        #endif
         let one = abs(value) == 1
         if JustIntlLocale.language(spec.locale) != "en", unit == "day" || unit == "week", true {
             let w: Duration.UnitsFormatStyle.UnitWidth = spec.unitDisplay == "long" ? .wide : (spec.unitDisplay == "narrow" ? .narrow : .abbreviated)

@@ -25,6 +25,9 @@
 // lowering) is the reference it is measured against (bench/just/compare.sh).
 
 import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
 import Just
 
 nonisolated func readSource(_ path: String) -> String? {

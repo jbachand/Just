@@ -17,6 +17,9 @@
 // Lifetime: rooted while not CLOSED with any event listener (custom event types count, as in WebKit's pending activity).
 
 import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
 
 /// WebKit's default reconnection delay (ms).
 nonisolated let justEventSourceDefaultRetry = 3000

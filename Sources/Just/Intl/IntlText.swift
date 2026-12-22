@@ -274,6 +274,39 @@ nonisolated extension JustIntlHost {
         var out: [JustSegment] = []
         if n == 0 { return out }
         switch granularity {
+        #if !canImport(Darwin)
+        case "word":
+            // Android / Linux (no CFStringTokenizer): runs of letters / digits / marks / connectors are words.
+            let units = Array(text.utf16)
+            func isWordUnit(_ u: UInt16) -> Bool {
+                if u >= 0xD800 && u <= 0xDFFF { return true }
+                guard let sc = Unicode.Scalar(u) else { return false }
+                return CharacterSet.alphanumerics.contains(sc) || u == 0x5F || u == 0x27
+            }
+            var pos = 0
+            while pos < n {
+                let w = isWordUnit(units[pos])
+                var e = pos + 1
+                if w { while e < n && isWordUnit(units[e]) { e += 1 } }
+                let piece = ns.substring(with: NSRange(location: pos, length: e - pos))
+                let wordLike = w && piece.unicodeScalars.contains { CharacterSet.letters.contains($0) }
+                out.append(JustSegment(start: pos, end: e, wordLike: wordLike))
+                pos = e
+            }
+        case "sentence":
+            // Sentence ends after . ! ? (and closing quotes / brackets) plus the following spaces.
+            let units = Array(text.utf16)
+            var pos = 0, i = 0
+            while i < n {
+                let u = units[i]; i += 1
+                if u == 0x2E || u == 0x21 || u == 0x3F || u == 0x0A {
+                    while i < n, [0x2E, 0x21, 0x3F, 0x22, 0x27, 0x29, 0x5D, 0x201D].contains(units[i]) { i += 1 }
+                    while i < n, units[i] == 0x20 || units[i] == 0x0A || units[i] == 0x09 { i += 1 }
+                    out.append(JustSegment(start: pos, end: i, wordLike: false)); pos = i
+                }
+            }
+            if pos < n { out.append(JustSegment(start: pos, end: n, wordLike: false)) }
+        #else
         case "word":
             let cf = text as CFString
             let tok = CFStringTokenizerCreate(nil, cf, CFRangeMake(0, n), kCFStringTokenizerUnitWordBoundary,
@@ -299,6 +332,7 @@ nonisolated extension JustIntlHost {
                 pos = er.location + er.length
             }
             if pos < n { out.append(JustSegment(start: pos, end: n, wordLike: false)) }
+        #endif
         default:
             var pos = 0
             for c in text {

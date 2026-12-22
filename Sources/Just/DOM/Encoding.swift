@@ -222,6 +222,7 @@ nonisolated private func justDecodeXUserDefined(_ b: UnsafeRawBufferPointer, _ o
     for byte in b { out.units.append(byte < 0x80 ? UInt16(byte) : 0xF780 + UInt16(byte - 0x80)) }
 }
 
+#if canImport(CoreFoundation) && canImport(Darwin)
 /// The CoreFoundation encoding of a multi-byte kind. GBK decodes as gb18030 (Encoding §10.1.1: one decoder).
 nonisolated private func justCFEncoding(_ k: JustEncodingKind) -> CFStringEncoding {
     let e: CFStringEncodings
@@ -241,6 +242,25 @@ nonisolated private func justCFDecode(_ bytes: UnsafeBufferPointer<UInt8>, _ enc
     guard let s = CFStringCreateWithBytes(nil, bytes.baseAddress, bytes.count, enc, false) else { return nil }
     return s as String
 }
+
+#else
+/// Android / Linux: corelibs Foundation has no public CoreFoundation, so the multi-byte legacy decoders go through
+/// `String(bytes:encoding:)` for the Japanese encodings it knows and are unsupported (nil, then U+FFFD) for the rest.
+private typealias CFStringEncoding = String.Encoding?
+nonisolated private func justCFEncoding(_ k: JustEncodingKind) -> CFStringEncoding {
+    switch k {
+    case .eucJP: return .japaneseEUC
+    case .iso2022JP: return .iso2022JP
+    case .shiftJIS: return .shiftJIS
+    default: return nil
+    }
+}
+nonisolated private func justCFDecode(_ bytes: UnsafeBufferPointer<UInt8>, _ enc: CFStringEncoding) -> String? {
+    if bytes.isEmpty { return "" }
+    guard let enc else { return nil }
+    return String(bytes: bytes, encoding: enc)
+}
+#endif
 
 /// Multi-byte legacy decoders through CoreFoundation (see the file header for what differs from the WHATWG ones).
 nonisolated private func justDecodeMultiByte(_ r: inout JustTextDecoderRecord, _ b: UnsafeRawBufferPointer, kind: JustEncodingKind,
@@ -288,6 +308,7 @@ nonisolated private func justDecodeMultiByteRun(_ r: inout JustTextDecoderRecord
     }
     if let s = decoded { out.units.append(contentsOf: s.utf16); return true }
     if r.fatal { return false }
+#if canImport(CoreFoundation) && canImport(Darwin)
     var lossy: NSString?
     var usedLossy: ObjCBool = false
     let ns = CFStringConvertEncodingToNSStringEncoding(enc)
@@ -297,6 +318,10 @@ nonisolated private func justDecodeMultiByteRun(_ r: inout JustTextDecoderRecord
     ], convertedString: &lossy, usedLossyConversion: &usedLossy)
     if let l = lossy { out.units.append(contentsOf: (l as String).utf16) } else { out.units.append(0xFFFD) }
     return true
+    #else
+    out.units.append(0xFFFD)
+    return true
+    #endif
 }
 
 // MARK: - Generated impl contract (Bindings/Web.generated.swift)

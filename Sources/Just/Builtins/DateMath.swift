@@ -854,7 +854,7 @@ import Foundation
 /// runtime (this struct holds two small slots).
 nonisolated struct JustSystemZone: JustDateHost {
     private let tz: TimeZone
-    init(_ tz: TimeZone = TimeZone.current) { self.tz = tz }
+    init(_ tz: TimeZone = justSystemTimeZone) { self.tz = tz }
 
     func localOffsetMs(atUTC t: Double) -> Double {
         Double(tz.secondsFromGMT(for: Date(timeIntervalSince1970: t / 1000.0))) * 1000.0

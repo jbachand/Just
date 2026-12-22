@@ -1847,6 +1847,7 @@ nonisolated private func justLoop(_ h: JustHeapPtr, _ base: UnsafeMutablePointer
             if r.d == 0 { break unwind }
             ip += r.d
         case .binSlow where ip[1] >= JustStrChainSub.base:          // PERF-STRINGS: string chain / template step
+            h.pointee.vmSP = sp; h.pointee.vmFP = fp + 1            // ToPrimitive / toString may re-enter: nest above
             guard let nsp = justStrChainStep(h, sp, locs, ip[1]) else { break unwind }
             sp = nsp; ip += 2
         case .binSlow:

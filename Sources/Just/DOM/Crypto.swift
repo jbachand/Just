@@ -21,8 +21,14 @@
 //   * Errors of promise-returning operations (brand, argument conversion) reject (generated `justIDLPromiseResult`).
 
 import Foundation
+#if canImport(CryptoKit)
 import Security
 import CryptoKit
+#elseif canImport(Android)
+import Android
+#elseif canImport(Glibc)
+import Glibc
+#endif
 
 // MARK: - Crypto
 
@@ -38,9 +44,13 @@ nonisolated func justImpl_Crypto_getRandomValues(_ h: JustHeapPtr, _ o: UnsafeMu
     }
     guard let bytes = justIDLBufferBytes(array) else { return justDupped(array) }     // detached / out of bounds
     if bytes.count > 65536 { return justThrowDOMException(h, "QuotaExceededError", "The quota has been exceeded.") }
+    #if canImport(CryptoKit)
     if bytes.count > 0, SecRandomCopyBytes(kSecRandomDefault, bytes.count, bytes.baseAddress!) != errSecSuccess {
         return justThrowDOMException(h, "OperationError", "The operation failed for an operation-specific reason")
     }
+    #else
+    if bytes.count > 0 { arc4random_buf(bytes.baseAddress!, bytes.count) }   // bionic / glibc 2.36 CSPRNG
+    #endif
     return justDupped(array)
 }
 
@@ -124,6 +134,7 @@ nonisolated let justDigestTask: JustTaskHandler = { hp, _, payload, run in
 
 /// SHA digest of `data` for an upper-cased algorithm name, nil when the name is not a digest algorithm.
 nonisolated func justCryptoDigest(_ name: String, _ data: UnsafeRawBufferPointer) -> [UInt8]? {
+    #if canImport(CryptoKit)
     switch name {
     case "SHA-1": return Array(Insecure.SHA1.hash(data: data))
     case "SHA-256": return Array(SHA256.hash(data: data))
@@ -131,6 +142,16 @@ nonisolated func justCryptoDigest(_ name: String, _ data: UnsafeRawBufferPointer
     case "SHA-512": return Array(SHA512.hash(data: data))
     default: return nil
     }
+    #else
+    let bytes = Array(data)
+    switch name {
+    case "SHA-1": return PortableSHA.sha1(bytes)
+    case "SHA-256": return PortableSHA.sha256(bytes)
+    case "SHA-384": return PortableSHA.sha384(bytes)
+    case "SHA-512": return PortableSHA.sha512(bytes)
+    default: return nil
+    }
+    #endif
 }
 
 nonisolated func justImpl_SubtleCrypto_digest(_ h: JustHeapPtr, _ o: UnsafeMutablePointer<JustObject>, _ alg: JustIDLUnion,

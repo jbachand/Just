@@ -102,7 +102,7 @@ nonisolated let justNativeStackBudget: UInt = 5 << 20
 /// passes through user code without VM frames (join -> toString -> join ...) stops with JSC's RangeError instead of
 /// overflowing.
 nonisolated func justNativeStackLow() -> Bool {
-    #if canImport(Darwin)
+    #if canImport(Darwin) || os(Android)
     let t = pthread_self()
     let top = UInt(bitPattern: pthread_get_stackaddr_np(t)), size = min(UInt(pthread_get_stacksize_np(t)), justNativeStackBudget)
     var x: UInt8 = 0
@@ -117,10 +117,13 @@ nonisolated func justNativeStackLow() -> Bool {
 /// join of one of them yields "". Thread-local: a heap runs on one thread at a time and an object belongs to one heap.
 nonisolated struct JustJoinStack { var buf: UnsafeMutablePointer<UInt64>?; var count: Int; var cap: Int }
 
-#if canImport(Darwin)
+#if canImport(Darwin) || os(Android)
 nonisolated let justJoinKey: pthread_key_t = {
     var k = pthread_key_t()
     pthread_key_create(&k) { p in
+        #if os(Android)
+        guard let p else { return }
+        #endif
         let s = p.assumingMemoryBound(to: JustJoinStack.self)
         s.pointee.buf?.deallocate()
         s.deallocate()

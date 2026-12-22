@@ -753,7 +753,7 @@ let sdk = try await host.load(.text(script), page: "https://app.example.com/") {
 let status = try await sdk.call("analytics.track", ["checkout", ["total": 42]])
 print(status)                                   // 204
 let agent = try await sdk.evaluate("navigator.userAgent")
-print(agent.stringValue == host.userAgent, host.userAgent.hasSuffix("Just/0.1 MyApp/3.1"))   // true true
+print(agent.stringValue == host.userAgent, host.userAgent.hasSuffix("Just/0.2 MyApp/3.1"))   // true true
 ```
 
 What the script gets: `window`, `document` with `head` and `body`, `location`, `navigator`, timers, promises,

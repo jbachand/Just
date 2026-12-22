@@ -11,6 +11,9 @@
 // host as many as it wants. Pages of the same origin share localStorage, as tabs of one site do.
 
 import Foundation
+#if canImport(Android)
+import Android
+#endif
 import Just
 #if canImport(UIKit) && !os(watchOS)
 import UIKit
@@ -78,14 +81,14 @@ nonisolated public enum WebSDKError: Error, CustomStringConvertible {
 nonisolated public final class WebSDKHost: @unchecked Sendable {
 
     /// The version of this package (part of the default User-Agent).
-    public static let version = "0.1"
+    public static let version = "0.2"
 
     public struct Configuration: Sendable {
         /// The app's name and version, as the default User-Agent states them.
         public var appName: String
         public var appVersion: String
         /// The User-Agent of every request and of `navigator.userAgent`. nil = an honest default naming Just, the OS
-        /// and the app: `Mozilla/5.0 (iOS 18.2) Just/0.1 MyApp/3.1`. This runtime is not a browser and does not
+        /// and the app: `Mozilla/5.0 (iOS 18.2) Just/0.2 MyApp/3.1`. This runtime is not a browser and does not
         /// claim to be one; set this to your app's own UA string, not to a browser's.
         public var userAgent: String?
         /// `navigator.languages`.
@@ -151,6 +154,8 @@ nonisolated public final class WebSDKHost: @unchecked Sendable {
         return "visionOS"
         #elseif os(macOS)
         return "macOS"
+        #elseif os(Android)
+        return "Android"
         #else
         return "Linux"
         #endif
@@ -159,8 +164,15 @@ nonisolated public final class WebSDKHost: @unchecked Sendable {
     /// `navigator.userAgent` and the `User-Agent` header.
     public var userAgent: String {
         if let ua = configuration.userAgent { return ua }
+        #if os(Android)
+        // operatingSystemVersion is the kernel's on Android; the user-facing release is ro.build.version.release.
+        var buf = [CChar](repeating: 0, count: 92)
+        let release = __system_property_get("ro.build.version.release", &buf) > 0 ? String(cString: buf) : "0"
+        let os = "Android \(release)"
+        #else
         let v = ProcessInfo.processInfo.operatingSystemVersion
         let os = "\(WebSDKHost.platformName) \(v.majorVersion).\(v.minorVersion)" + (v.patchVersion > 0 ? ".\(v.patchVersion)" : "")
+        #endif
         let app = configuration.appName.filter { !$0.isWhitespace && $0 != "/" }
         return "Mozilla/5.0 (\(os)) Just/\(WebSDKHost.version) \(app.isEmpty ? "App" : app)/\(configuration.appVersion)"
     }

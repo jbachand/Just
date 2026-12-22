@@ -1,6 +1,8 @@
 // Geometry Interfaces Level 1. One column-major value backs the mutable and read-only wrappers.
 import Foundation
+#if canImport(simd)
 import simd
+#endif
 
 nonisolated struct JustMatrixValue {
     var m = matrix_identity_double4x4

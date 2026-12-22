@@ -25,9 +25,9 @@ final class PublicAPITests: XCTestCase {
     // MARK: 1 Version
 
     func testVersion() {
-        XCTAssertEqual(JustVersion.string, "0.1.0")
+        XCTAssertEqual(JustVersion.string, "0.2.0")
         XCTAssertEqual(JustVersion.string, "\(JustVersion.major).\(JustVersion.minor).\(JustVersion.patch)")
-        XCTAssertEqual([JustVersion.major, JustVersion.minor, JustVersion.patch], [0, 1, 0])
+        XCTAssertEqual([JustVersion.major, JustVersion.minor, JustVersion.patch], [0, 2, 0])
     }
 
     // MARK: 2 Value tests and constants

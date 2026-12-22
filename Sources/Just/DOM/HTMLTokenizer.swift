@@ -1,4 +1,10 @@
+#if canImport(Darwin)
 import Darwin
+#elseif canImport(Android)
+import Android
+#elseif canImport(Glibc)
+import Glibc
+#endif
 // HTMLTokenizer.swift: the HTML Standard §13.2.5 tokenizer (DOM-01), pull driven, zero per-token allocation.
 //
 // Input is a UTF-8 (or UTF-16, transcoded once) buffer the caller keeps alive. `next()` produces one token into

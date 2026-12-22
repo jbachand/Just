@@ -17,6 +17,9 @@
 // post while that count is > 0.
 
 import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
 
 /// Host task kind of WebSocket / EventSource reports (BRG-14).
 nonisolated let justSocketTaskKind: UInt16 = 0x1401

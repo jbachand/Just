@@ -7,7 +7,12 @@
 // the script used. WebSocket and EventSource connections are reported when they open.
 
 import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
+#if canImport(CryptoKit)
 import CryptoKit
+#endif
 import Just
 
 /// Request ids for events: one counter per process, so ids are unique across hosts.
@@ -201,11 +206,19 @@ nonisolated final class PageNetwork: JustFetchHost, @unchecked Sendable {
         guard best > 0 else { return true }
         let data = Data(body)
         let digest: Data
+        #if canImport(CryptoKit)
         switch best {
         case 256: digest = Data(SHA256.hash(data: data))
         case 384: digest = Data(SHA384.hash(data: data))
         default: digest = Data(SHA512.hash(data: data))
         }
+        #else
+        switch best {
+        case 256: digest = Data(PortableSHA.sha256(Array(body)))
+        case 384: digest = Data(PortableSHA.sha384(Array(body)))
+        default: digest = Data(PortableSHA.sha512(Array(body)))
+        }
+        #endif
         return hashes.contains(digest.base64EncodedString())
     }
 

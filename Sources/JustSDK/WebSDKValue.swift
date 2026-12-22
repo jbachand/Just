@@ -51,7 +51,12 @@ nonisolated public enum WebSDKValue: Sendable, Equatable {
         case is NSNull: self = .null
         case let n as NSNumber:
             // JSONSerialization hands booleans back as the CFBoolean singletons.
+            #if canImport(Darwin)
             if CFGetTypeID(n) == CFBooleanGetTypeID() { self = .bool(n.boolValue) } else { self = .number(n.doubleValue) }
+            #else
+            // corelibs Foundation: JSONSerialization's booleans are NSNumber(value: Bool), objCType "c".
+            if String(cString: n.objCType) == "c" { self = .bool(n.boolValue) } else { self = .number(n.doubleValue) }
+            #endif
         case let s as String: self = .string(s)
         case let a as [Any]: self = .array(a.map { WebSDKValue(jsonObject: $0) })
         case let d as [String: Any]: self = .object(d.mapValues { WebSDKValue(jsonObject: $0) })

@@ -21,7 +21,7 @@ static let patch = 0
 static let string = "\(major).\(minor).\(patch)"
 ```
 
-`JustVersion.string` is `"0.1.0"`. `just --version` prints it.
+`JustVersion.string` is `"0.2.0"`. `just --version` prints it.
 
 ## Runtime
 
@@ -570,7 +570,7 @@ All of these types are Sendable and may be used from any thread; the engine runs
 
 ```swift signature
 final class WebSDKHost
-static let version = "0.1"
+static let version = "0.2"
 struct Configuration: Sendable
 var appName: String
 var appVersion: String

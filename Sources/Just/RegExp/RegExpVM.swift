@@ -12,6 +12,8 @@
 
 #if canImport(Darwin)
 import Darwin
+#elseif canImport(Android)
+import Android
 #elseif canImport(Glibc)
 import Glibc
 #endif
@@ -61,7 +63,7 @@ nonisolated struct RegExpScratch {
     init() {}
 
     mutating func free() {
-        Darwin.free(stack); Darwin.free(vstack); Darwin.free(snaps); Darwin.free(saved)
+        justCFree(stack); justCFree(vstack); justCFree(snaps); justCFree(saved)
         stack = nil; vstack = nil; snaps = nil; saved = nil
         stackCount = 0; stackCap = 0; vCount = 0; vCap = 0; snapCount = 0; snapCap = 0; savedCount = 0; savedCap = 0
     }

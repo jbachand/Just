@@ -2,7 +2,46 @@
 
 Notable changes to Just. Versions will follow semantic versioning once the first one is tagged.
 
-## Unreleased / 0.1.0
+## 0.2.0
+
+No tag yet; the API can still change.
+
+### Breaking: bytecode files
+
+- The bytecode engine identity changed (the interpreter fix below). `.justbc` files written by 0.1.0 do not load in
+  0.2.0: compile them again with `just --compile` or `JustBytecode.compile`, or ship the `.js` source as the
+  fallback. `just --bc-info file.justbc` says whether a build can load a file.
+
+### Fixes
+
+- Interpreter: a template literal or string concatenation chain whose piece runs JavaScript during conversion (a
+  user `toString`, `valueOf` or `Symbol.toPrimitive`) could corrupt the calling function's operands and locals.
+  The loop's direct string-chain step called into the conversion without first publishing the current stack and
+  frame pointers, so the nested call laid its frame over the caller's. Results were wrong strings, a script that
+  stopped silently after the first call, or a crash. The step now publishes both first, like every other
+  instruction that can run JavaScript.
+
+### Platforms
+
+- Android, experimental (arm64, API 28 and later): the same Swift sources built with the swift.org toolchain and its
+  Android SDK, as `libJustAndroid.so`. See [ANDROID.md](ANDROID.md).
+  - Kotlin API: `dev.just.JustRuntime` (eval, JSON results, registered Kotlin functions, console, timers),
+    `dev.just.JustBytecode` and `evalBytecode` for `.justbc` files, and JustSDK as `dev.just.sdk.WebSDKHost`,
+    `WebSDK` and `WebSDKScript` with the Swift API's features, `loadErrors` included.
+  - A C ABI under it (`Sources/JustC`), usable from C, C++ or Rust, and the JNI glue (`Sources/JustJNI`).
+  - One `.justbc` file for both platforms: the sources behind the bytecode identity are the same on iOS and
+    Android, so a file compiled by `just --compile` on a Mac loads on both.
+  - Platform shims off Darwin: locks, clocks and thread stack bounds over pthreads and `clock_gettime`; SHA digests
+    without CryptoKit; the slice of `simd` that DOMMatrix uses; the system time zone read from `TZ` or the Android
+    system property (Foundation reports a fixed zone there); heap pointer tagging turned off, because values
+    keep pointers in 48 bits.
+  - Fixes found on the way: the stack bounds of a thread are cached per thread (reading them on Android parses
+    `/proc/self/maps`, which made every call from Kotlin take milliseconds); deep recursion through array
+    callbacks and other native-to-script calls throws `RangeError` instead of overflowing the native stack.
+  - Gaps: some legacy multi-byte text decoders, `Intl` unit, relative-time and list formatting (English only),
+    and `Intl.Segmenter` word and sentence rules are simpler than on Apple platforms.
+
+## 0.1.0
 
 First public version. No tag yet; the API can still change.
 
@@ -81,7 +120,6 @@ First public version. No tag yet; the API can still change.
 ### Platforms
 
 - iOS 18, macOS 15, watchOS 11, tvOS 18, visionOS 2. Linux is not supported.
-
 ### Known limitations
 
 - No automatic release of values and no wrapper type for them.

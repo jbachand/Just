@@ -77,9 +77,11 @@ final class FunctionTests: XCTestCase {
         }
         defer { rt.interruptHook = nil }
         XCTAssertEqual(evalString("[count(...armedSource()), items.length].join(',')"), "3,1")
-        var polls = 0
-        rt.interruptHook = { polls += 1; return polls >= 2 }
-        let stopped = evalString("const none = []; function loop() { return loop(...none); } loop();") ?? ""
+        // The hook is polled when an interrupt is requested (the watch timer asks every few ms). Request it from
+        // inside the forwarded recursion, so the test does not race the timer against the call-depth limit.
+        ctx.registerNativeFunction("armInterrupt", length: 0) { _, _, _ in justRequestInterrupt(self.rt.heap); return .undefined }
+        rt.interruptHook = { true }
+        let stopped = evalString("const none = []; let n = 0; function loop() { if (++n === 50) armInterrupt(); return loop(...none); } loop();") ?? ""
         XCTAssertTrue(stopped.contains("terminated"), stopped)
     }
 
@@ -171,9 +173,11 @@ final class FunctionTests: XCTestCase {
             const first = depth();
             first > 20 && first === depth()
             """), "true")
-        var polls = 0
-        rt.interruptHook = { polls += 1; return polls >= 2 }
-        let stopped = evalString("function loop() { return loop.apply(null, []); } loop();") ?? ""
+        // As in testSingleSpreadSnapshotsBeforeHostInterrupt: request the interrupt from inside the recursion rather
+        // than race the watch timer against the call-depth limit (a release build reaches the limit first).
+        ctx.registerNativeFunction("armInterrupt", length: 0) { _, _, _ in justRequestInterrupt(self.rt.heap); return .undefined }
+        rt.interruptHook = { true }
+        let stopped = evalString("let n = 0; function loop() { if (++n === 50) armInterrupt(); return loop.apply(null, []); } loop();") ?? ""
         XCTAssertTrue(stopped.contains("terminated"), stopped)
         rt.interruptHook = nil
         XCTAssertEqual(evalString("40 + 2"), "42")

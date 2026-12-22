@@ -11,18 +11,20 @@ handles reference cycles. The only dependency is Foundation.
   and other page scripts headless inside a native app
 - Command-line tools: `just` and `just-sdk`
 - Guides: [Getting started](GETTING_STARTED.md), [API reference](API.md), [JustSDK](SDK.md),
-  [bytecode files](docs/JUST_BYTECODE.md)
+  [bytecode files](docs/JUST_BYTECODE.md), [Android and Kotlin](ANDROID.md)
 - [Contributing](CONTRIBUTING.md), [Security](SECURITY.md), [Changelog](CHANGELOG.md)
 
 ## Status
 
-Version 0.1.0, not tagged yet. The API can still change between commits.
+Version 0.2.0, not tagged yet. The API can still change between commits.
 
 What it is:
 
 - An interpreter. There is no JIT, so it runs where writable executable memory is not allowed.
-- Apple platforms only: iOS 18, macOS 15, watchOS 11, tvOS 18, visionOS 2. Linux does not build today (some files
-  import Darwin-only modules without a guard).
+- Apple platforms: iOS 18, macOS 15, watchOS 11, tvOS 18, visionOS 2.
+- Android (experimental): arm64, Android 9 (API 28) and later, with a Kotlin API for the runtime, bytecode files and
+  JustSDK. The same `.justbc` file runs on iOS and Android. See [ANDROID.md](ANDROID.md).
+- Linux is not supported (not built or tested).
 - Developed and tested with the Swift 6.4 toolchain. The lowest compiler that works has not been established; the
   sources use typed `throws`, so it is at least Swift 6.0.
 

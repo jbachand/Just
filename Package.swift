@@ -17,12 +17,18 @@ let package = Package(
         // JustSDK: run web SDKs and scripts headless in a native app, with native event hooks.
         .library(name: "JustSDK", targets: ["JustSDK"]),
         .executable(name: "just-sdk", targets: ["just-sdk"]),
+        // Android: libJustAndroid.so, the C ABI + JNI glue under the Kotlin API in android/kotlin (ANDROID.md).
+        .library(name: "JustAndroid", type: .dynamic, targets: ["JustC", "JustJNI"]),
     ],
     targets: [
         .target(
             name: "Just",
+            // Android only: the VM's `import os` (os_unfair_lock) resolves to this empty module, so the files behind
+            // the bytecode identity stay the same on every platform and one .justbc file loads on iOS and Android.
+            dependencies: [.target(name: "JustOSShim", condition: .when(platforms: [.android]))],
             path: "Sources/Just",
             swiftSettings: [
+                .unsafeFlags(["-module-alias", "os=JustOSShim"], .when(platforms: [.android])),
                 // One JS thread per runtime: Swift's DYNAMIC exclusivity checks guard an aliasing class of bug that
                 // cannot occur here, and they cost 1.5-2.3x in the interpreter. Static checks stay on.
                 //
@@ -52,6 +58,16 @@ let package = Package(
             dependencies: ["JustSDK"],
             path: "Sources/just-sdk"
         ),
+        .target(name: "JustOSShim", path: "Sources/JustOSShim"),
+        .target(
+            name: "JustC",
+            dependencies: ["Just", "JustSDK"],
+            path: "Sources/JustC",
+            swiftSettings: [
+                .unsafeFlags(["-enforce-exclusivity=unchecked"], .when(configuration: .release)),
+            ]
+        ),
+        .target(name: "JustJNI", dependencies: ["JustC"], path: "Sources/JustJNI"),
         .testTarget(
             name: "JustSDKTests",
             dependencies: ["JustSDK"],

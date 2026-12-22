@@ -64,6 +64,11 @@ nonisolated struct JustArrayCallback {
     init(_ h: JustHeapPtr, _ fn: JustValue, this: JustValue, count: Int) {
         value = fn
         bytecode = fn.isObj && fn.objPtr.pointee.classID == JustClass.bytecodeFunction.rawValue ? fn.objPtr : nil
+        #if os(Android)
+        // The fast entry's own stack floor is Darwin-only (VM/JustVM.swift stays identical across platforms to keep
+        // the bytecode engine identity): below the floor, take the ordinary entry, whose guard throws RangeError.
+        if justNativeStackExhausted(h) { entry = nil; return }
+        #endif
         entry = bytecode.flatMap { JustArrayCallbackEntry(h, function: $0, this: this, count: count) }
     }
 

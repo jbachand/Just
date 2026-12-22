@@ -241,7 +241,7 @@ nonisolated final class JustIntlHost {
     init(defaultLocale: String? = nil, defaultTimeZone: String? = nil) {
         self.defaultLocale = defaultLocale
             ?? JustIntlLocale.canonicalize(Locale.current.identifier, allowUnderscore: true) ?? "en-US"
-        self.defaultTimeZone = defaultTimeZone ?? TimeZone.current.identifier
+        self.defaultTimeZone = defaultTimeZone ?? justSystemTimeZone.identifier
     }
 
     func teardown() {

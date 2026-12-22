@@ -30,6 +30,9 @@
 // semantics beyond passing `cache` to the host, a keepalive request's redirects after its realm is gone (not followed).
 
 import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
 
 /// Host task kind of a fetch hop's answer (payload = retained `JustFetchDelivery`).
 nonisolated let justFetchTaskKind: UInt16 = 10

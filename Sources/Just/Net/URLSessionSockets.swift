@@ -10,6 +10,9 @@
 // Every callback runs on the session's serial delegate queue; the clients are thread-safe (they post host tasks).
 
 import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
 
 // MARK: - WebSocket
 

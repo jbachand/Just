@@ -1,4 +1,6 @@
+#if canImport(CryptoKit)
 import CryptoKit
+#endif
 import Foundation
 
 /// A binary property list per database. Replacing one file commits the whole transaction.
@@ -9,7 +11,11 @@ nonisolated public final class JustFileIndexedDB: JustIndexedDBBackend, @uncheck
     public init(directory: URL) { self.directory = directory }
 
     private func component(_ value: String) -> String {
+        #if canImport(CryptoKit)
         SHA256.hash(data: Data(value.utf8)).map { String(format: "%02x", $0) }.joined()
+        #else
+        PortableSHA.sha256(Array(value.utf8)).map { String(format: "%02x", $0) }.joined()
+        #endif
     }
 
     private func folder(_ origin: String) -> URL {

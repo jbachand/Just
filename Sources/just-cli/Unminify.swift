@@ -54,9 +54,9 @@ nonisolated func cliUnminifyMain(_ args: [String]) -> Int32? {
         stderrLine("note: --rename is not implemented (needs scope analysis); output is unrenamed")
     }
     let source = String(decoding: data, as: UTF8.self)
-    let t0 = CFAbsoluteTimeGetCurrent()
+    let t0 = Date.timeIntervalSinceReferenceDate
     let r = JustUnminifier.format(source, options: options)
-    let ms = (CFAbsoluteTimeGetCurrent() - t0) * 1000
+    let ms = (Date.timeIntervalSinceReferenceDate - t0) * 1000
     if !r.ok { stderrLine("warning: \(path) did not tokenize (\(r.error ?? "?")); output is the source unchanged") }
 
     if isStack {
@@ -74,7 +74,7 @@ nonisolated func cliUnminifyMain(_ args: [String]) -> Int32? {
     }
 
     if args.contains("--check") {
-        let t1 = CFAbsoluteTimeGetCurrent()
+        let t1 = Date.timeIntervalSinceReferenceDate
         let a = JustUnminifier.tokenSignature(source)
         let b = JustUnminifier.tokenSignature(r.text)
         let same = a.error == nil && b.error == nil && a.types == b.types && a.texts == b.texts
@@ -89,7 +89,7 @@ nonisolated func cliUnminifyMain(_ args: [String]) -> Int32? {
         print(String(format: "%@\t%d bytes -> %d bytes, %d lines -> %d lines, %d tokens, %d functions, format %.1f ms, map+text %.1f MB, tokens %@ (check %.0f ms)%@",
                      path, data.count, r.text.utf8.count, r.originalLineCount, r.formattedLineCount, r.tokenCount,
                      r.functionCount, ms, Double(r.memoryFootprint) / 1_048_576, same ? "IDENTICAL" : "DIFFER",
-                     (CFAbsoluteTimeGetCurrent() - t1) * 1000, firstDiff))
+                     (Date.timeIntervalSinceReferenceDate - t1) * 1000, firstDiff))
         return same && r.ok ? 0 : 1
     }
 

@@ -25,6 +25,9 @@
 // closing handshake without a status code.
 
 import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
 
 nonisolated let justWSSyntaxText = "The string did not match the expected pattern."
 nonisolated let justWSInvalidStateText = "The object is in an invalid state."

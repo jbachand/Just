@@ -19,6 +19,9 @@ nonisolated struct JustDateState {
 nonisolated(unsafe) private let justDateStateKey: pthread_key_t = {
     var k = pthread_key_t()
     pthread_key_create(&k) { raw in
+        #if os(Android)
+        guard let raw else { return }
+        #endif
         let p = raw.assumingMemoryBound(to: JustDateState.self)
         p.deinitialize(count: 1)
         p.deallocate()

@@ -3,6 +3,9 @@
 // frames, plus the v2 fields (pending exception, realms, class table, hooks, limits).
 
 import Foundation
+#if canImport(Android)
+import Android
+#endif
 
 typealias JustHeapPtr = UnsafeMutablePointer<JustHeap>
 
@@ -168,6 +171,7 @@ nonisolated(unsafe) private let justAccountingKey: pthread_key_t = {
 }
 
 nonisolated func justHeapCreate(_ options: UnsafePointer<JustOptions>) -> JustHeapPtr {
+    justPreparePlatformHeap()
     let h = JustHeapPtr.allocate(capacity: 1)
     let fs = UnsafeMutablePointer<UnsafeMutableRawPointer?>.allocate(capacity: 8)
     fs.initialize(repeating: nil, count: 8)
@@ -357,7 +361,7 @@ nonisolated func justHeapDestroy(_ h: JustHeapPtr) {
 /// FIX-DEEPNEST: the native stack floor of the current thread (`justNativeStackLow`'s: 128 KiB above
 /// min(thread stack, justNativeStackBudget)), cached on the heap for that thread.
 @inline(never) nonisolated func justNativeStackFloorRefresh(_ h: JustHeapPtr) -> UInt {
-    #if canImport(Darwin)
+    #if canImport(Darwin) || os(Android)
     let t = pthread_self()
     let top = UInt(bitPattern: pthread_get_stackaddr_np(t)), size = min(UInt(pthread_get_stacksize_np(t)), justNativeStackBudget)
     let f = top &- size &+ 128 * 1024
@@ -371,7 +375,7 @@ nonisolated func justHeapDestroy(_ h: JustHeapPtr) {
 /// FIX-DEEPNEST: the lowest address the compiler's recursion (parser, emitter) may reach on the current thread:
 /// `margin` above the bottom of the thread's whole stack (cold: read once per parse / compile). 0 = unknown.
 nonisolated func justThreadStackFloor(margin: UInt) -> UInt {
-    #if canImport(Darwin)
+    #if canImport(Darwin) || os(Android)
     let t = pthread_self()
     let top = UInt(bitPattern: pthread_get_stackaddr_np(t)), size = UInt(pthread_get_stacksize_np(t))
     return size > margin ? top &- size &+ margin : 0
@@ -385,7 +389,7 @@ nonisolated func justThreadStackFloor(margin: UInt) -> UInt {
 /// passes through natives (`f.call`, `map` callbacks, getters, Reflect.apply ...) nests one Swift activation group per
 /// level and stops here with JSC's RangeError instead of overflowing the thread's stack.
 @inline(__always) nonisolated func justNativeStackExhausted(_ h: JustHeapPtr) -> Bool {
-    #if canImport(Darwin)
+    #if canImport(Darwin) || os(Android)
     var x: UInt8 = 0
     let sp = withUnsafeMutablePointer(to: &x) { UInt(bitPattern: $0) }
     let floor = UInt(bitPattern: pthread_self()) == h.pointee.nativeStackThread ? h.pointee.nativeStackFloor
@@ -420,8 +424,15 @@ nonisolated func justInterruptWatchStart(_ h: JustHeapPtr, intervalMillis: Int =
     let w = UnsafeMutablePointer<JustInterruptWatch>.allocate(capacity: 1)
     w.initialize(to: JustInterruptWatch(heap: h, stop: 0, intervalMicros: UInt32(max(intervalMillis, 1) * 1000), thread: nil))
     h.pointee.watch = UnsafeMutableRawPointer(w)
+    #if os(Android)
+    var t: pthread_t = 0
+    #else
     var t: pthread_t? = nil
+    #endif
     pthread_create(&t, nil, { arg in
+        #if os(Android)
+        guard let arg else { return nil }
+        #endif
         let w = arg.assumingMemoryBound(to: JustInterruptWatch.self)
         while true {
             usleep(w.pointee.intervalMicros)
