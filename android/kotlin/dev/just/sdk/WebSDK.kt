@@ -1,6 +1,7 @@
 package dev.just.sdk
 
 import dev.just.JustLibrary
+import dev.just.SharedHandle
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -10,6 +11,8 @@ import org.json.JSONObject
  *
  * Threading: load / evaluate / call / cookies wait for the page, so call them off the main thread (a coroutine on
  * Dispatchers.IO, an executor). Callbacks arrive on Just's background threads; post to the main thread yourself.
+ * Every method may be called from any thread, close() included: a close() while another thread is inside evaluate()
+ * (or a callback calling close()) begins closing the page at once, and the native object is freed when that call returns.
  */
 
 class WebSDKException(message: String) : RuntimeException(message)
@@ -31,8 +34,9 @@ class WebSDKScript private constructor(internal val json: JSONObject) {
             make("text", source, attributes, module)
         /**
          * A `.justbc` file compiled ahead of time (`just --compile site.js`, or [dev.just.JustBytecode.compile]):
-         * nothing is parsed on the device. When the file is from another engine build, [source] (a .js file) runs
-         * instead; without it the load throws. Classic scripts only.
+         * nothing is parsed on the device. A file of another instruction set runs the source stored in it; for a
+         * file with its source stripped, [source] (a .js file) runs instead, and without it the load throws.
+         * Classic scripts only.
          */
         @JvmStatic @JvmOverloads fun precompiled(bytecodePath: String, source: String? = null): WebSDKScript {
             val o = JSONObject().put("bytecode", bytecodePath)
@@ -104,9 +108,9 @@ class WebSDKHost @JvmOverloads constructor(config: Configuration = Configuration
         }
     }
 
-    private var handle: Long
+    private val handle: SharedHandle
 
-    init { JustLibrary.load(); handle = nativeNew(config.toJSON()) }
+    init { JustLibrary.load(); handle = SharedHandle(nativeNew(config.toJSON()), "WebSDKHost", ::nativeFree) }
 
     /**
      * Opens a page at [page] (the URL the scripts believe they run on: their origin) and runs [scripts] in order.
@@ -115,19 +119,18 @@ class WebSDKHost @JvmOverloads constructor(config: Configuration = Configuration
     @JvmOverloads
     fun load(scripts: List<WebSDKScript>, page: String, name: String? = null,
              onRequest: ((WebSDKRequest) -> WebSDKDecision)? = null, onEvent: ((WebSDKEvent) -> Unit)? = null): WebSDK {
-        check(handle != 0L) { "WebSDKHost is closed" }
         val ev = onEvent?.let { f -> JsonCallback { j -> f(WebSDKEvent(JSONObject(j))); null } }
         val rq = onRequest?.let { f -> JsonCallback { j -> f(WebSDKRequest(JSONObject(j))).json.toString() } }
         val list = JSONArray(scripts.map { it.json }).toString()
-        return WebSDK(nativeLoad(handle, list, page, name, ev, rq))
+        return WebSDK(handle.use { nativeLoad(it, list, page, name, ev, rq) })
     }
 
     /** Pages go `hidden` / `visible` (visibilitychange). */
-    fun setVisible(visible: Boolean) = nativeSetVisible(handle, visible)
-    fun setOnline(online: Boolean) = nativeSetOnline(handle, online)
+    fun setVisible(visible: Boolean) = handle.use { nativeSetVisible(it, visible) }
+    fun setOnline(online: Boolean) = handle.use { nativeSetOnline(it, online) }
 
-    /** Closes every page. */
-    override fun close() { if (handle != 0L) { nativeFree(handle); handle = 0L } }
+    /** Closes every page (once a [load] running on another thread has returned, that page too). */
+    override fun close() = handle.close()
 
     private companion object {
         @JvmStatic external fun nativeNew(config: String): Long
@@ -139,42 +142,42 @@ class WebSDKHost @JvmOverloads constructor(config: Configuration = Configuration
 }
 
 /** One loaded page. Values cross as JSON text. */
-class WebSDK internal constructor(private var handle: Long) : AutoCloseable {
-    private fun live(): Long { check(handle != 0L) { "WebSDK is closed" }; return handle }
+class WebSDK internal constructor(handle: Long) : AutoCloseable {
+    private val handle = SharedHandle(handle, "WebSDK", ::nativeClose, ::nativeEnd)
 
     /** Runs [source] in the page; promises are awaited. Returns the result as JSON. Throws [WebSDKException]. */
-    fun evaluate(source: String): String = nativeEvaluate(live(), source)
+    fun evaluate(source: String): String = handle.use { nativeEvaluate(it, source) }
 
     /** Calls the page's function at [path] ("analytics.track") with JSON-encodable arguments. Returns JSON. */
-    fun call(path: String, vararg args: Any?): String = nativeCall(live(), path, JSONArray(args.map { it ?: JSONObject.NULL }).toString())
+    fun call(path: String, vararg args: Any?): String = handle.use { nativeCall(it, path, JSONArray(args.map { it ?: JSONObject.NULL }).toString()) }
 
     /** Makes [function] callable from script at [path] ("app.device.token"): gets the arguments, returns a JSON value. */
     fun expose(path: String, function: (JSONArray) -> Any?) =
-        nativeExpose(live(), path, JsonCallback { j -> JSONArray(listOf(function(JSONArray(j)) ?: JSONObject.NULL)).toString().let { it.substring(1, it.length - 1) } })
+        handle.use { nativeExpose(it, path, JsonCallback { j -> JSONArray(listOf(function(JSONArray(j)) ?: JSONObject.NULL)).toString().let { it.substring(1, it.length - 1) } }) }
 
     /** `JustBridge.postMessage(name, body)` and `webkit.messageHandlers[name].postMessage(body)`; body as JSON text. */
-    fun addMessageHandler(name: String, handler: (String) -> Unit) = nativeAddMessageHandler(live(), name, JsonCallback { j -> handler(j); null })
+    fun addMessageHandler(name: String, handler: (String) -> Unit) = handle.use { nativeAddMessageHandler(it, name, JsonCallback { j -> handler(j); null }) }
 
     /** A DOM event of the page; [target] is "window", "document", "body" or a CSS selector. Data as JSON text. */
     @JvmOverloads fun addEventListener(type: String, target: String = "window", handler: (String) -> Unit) =
-        nativeAddEventListener(live(), type, target, JsonCallback { j -> handler(j); null })
+        handle.use { nativeAddEventListener(it, type, target, JsonCallback { j -> handler(j); null }) }
 
     /** Sends a CustomEvent into the page with [detailJSON] as its detail. */
     @JvmOverloads fun dispatchEvent(type: String, target: String = "window", detailJSON: String = "null") =
-        nativeDispatchEvent(live(), type, target, detailJSON)
+        handle.use { nativeDispatchEvent(it, type, target, detailJSON) }
 
-    fun setVisible(visible: Boolean) = nativeSetVisible(live(), visible)
-    fun setOnline(online: Boolean) = nativeSetOnline(live(), online)
+    fun setVisible(visible: Boolean) = handle.use { nativeSetVisible(it, visible) }
+    fun setOnline(online: Boolean) = handle.use { nativeSetOnline(it, online) }
 
     /** The page's document.cookie. */
-    fun cookies(): String = nativeCookies(live())
+    fun cookies(): String = handle.use { nativeCookies(it) }
 
     /** Errors scripts threw while [WebSDKHost.load] ran them (also delivered as "error" events); empty = every script ran. */
     val loadErrors: List<WebSDKEvent>
-        get() = JSONArray(nativeLoadErrors(live())).let { a -> List(a.length()) { WebSDKEvent(a.getJSONObject(it)) } }
+        get() = JSONArray(handle.use { nativeLoadErrors(it) }).let { a -> List(a.length()) { WebSDKEvent(a.getJSONObject(it)) } }
 
     /** Ends the page (pagehide, a short wait for final beacons). */
-    override fun close() { if (handle != 0L) { nativeClose(handle); handle = 0L } }
+    override fun close() = handle.close()
 
     private companion object {
         @JvmStatic external fun nativeEvaluate(sdk: Long, source: String): String
@@ -187,6 +190,7 @@ class WebSDK internal constructor(private var handle: Long) : AutoCloseable {
         @JvmStatic external fun nativeSetOnline(sdk: Long, online: Boolean)
         @JvmStatic external fun nativeCookies(sdk: Long): String
         @JvmStatic external fun nativeLoadErrors(sdk: Long): String
+        @JvmStatic external fun nativeEnd(sdk: Long)
         @JvmStatic external fun nativeClose(sdk: Long)
     }
 }

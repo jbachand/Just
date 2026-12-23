@@ -16,7 +16,7 @@ handles reference cycles. The only dependency is Foundation.
 
 ## Status
 
-Version 0.2.0, not tagged yet. The API can still change between commits.
+Version 0.3.0, not tagged yet. The API can still change between commits.
 
 What it is:
 
@@ -179,9 +179,11 @@ just sdk.justbc                     # run it
 In Swift, `JustBytecode.compile(source:options:)` makes the file and `JustContext.eval(bytecode:)` runs it; the
 [getting started guide](GETTING_STARTED.md#precompiled-bytecode-files) has a sample of each. Rules:
 
-- **A file loads only in the exact build that wrote it.** The instruction set is not a stable format. A file from
-  any other build of Just is refused before anything runs (`JustBytecodeError.engineMismatch`). Compile in the
-  same build step that builds the app, and ship the source as a fallback or treat a mismatch as a build error.
+- **A file is tied to an instruction set version, not a build.** It runs on every Just release with the same
+  instruction set major and at least its minor (`JustBytecode.isa`). Adding instructions does not break old files;
+  changing one starts a new major. A file this build cannot run runs from the source stored in it; with the source
+  stripped it is refused before anything runs (`JustBytecodeError.isaMismatch`). To share one file between apps on
+  different releases, compile with `just --compile --target-isa <oldest>`.
 - **Trusted input only.** The interpreter does not verify instructions. A bytecode file is as trusted as native
   code: load only files your own build produced, never one that was downloaded or supplied by a user or a page.
 - A file holds one classic script or one ES module. `just --compile` writes scripts; a module file is made with

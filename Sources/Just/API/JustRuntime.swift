@@ -52,6 +52,12 @@ nonisolated public final class JustRuntime {
     /// nil (default): everything compiles from source. Runtime thread only.
     public var scriptCodeCache: JustScriptCodeCache?
 
+    /// How many `eval(bytecode:)` calls ran the source stored in the file because this build could not run the file
+    /// itself (another instruction set, a recalled compiler), and why the last one could not. A host that sees these
+    /// should recompile its files with this build.
+    public internal(set) var bytecodeSourceFallbacks = 0
+    public internal(set) var lastBytecodeFallback: JustBytecodeError? = nil
+
     // BRG-02 (API/EventLoop.swift): the loop's clock, error hook and cross-thread task port.
     var clockStorage: JustClock = JustSystemClock.shared
     var errorHookStorage: ((JustValue) -> Void)? = nil

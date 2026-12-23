@@ -21,7 +21,7 @@ static let patch = 0
 static let string = "\(major).\(minor).\(patch)"
 ```
 
-`JustVersion.string` is `"0.2.0"`. `just --version` prints it.
+`JustVersion.string` is `"0.3.0"`. `just --version` prints it.
 
 ## Runtime
 
@@ -554,13 +554,13 @@ func bytecodeRefused(_ error: JustBytecodeError, forModule source: String, url: 
 | Symbol | Notes |
 |---|---|
 | `compile` | Any thread; needs no runtime. Compiles one classic script or, with `CompileOptions.module`, one ES module, with every function body. The command-line form is `just --compile` (scripts only). |
-| `CompileOptions` | `filename` names the script in stack traces. `module = true` compiles the text as an ES module; a module file always keeps its source. `includeSource = false` leaves the source text out. `verify` (default on) loads the result back and compares it with a direct compile. |
-| `validate` | Checks that this build can load the file (container, engine build, checksum). |
-| `info(of:)` | Reads the header: `filename`, `isCompatible`, `strict`, `module`, `hasSource`, `sourceLength`, `sourceHash`, `functionCount`, `nameCount`, `byteCount`. |
+| `CompileOptions` | `filename` names the script in stack traces. `targetISA` ("1.0") fails the compile when the script needs a newer instruction set, for a file shared by apps on different Just releases. `module = true` compiles the text as an ES module; a module file always keeps its source. `includeSource = false` leaves the source text out. `verify` (default on) loads the result back and compares it with a direct compile. |
+| `validate` | Checks that this build can load the file (container, instruction set, checksum). |
+| `info(of:)` | Reads the header: `filename`, `isa` (the instruction set the file needs), `compilerVersion`, `isCompatible` and `incompatibility`, `strict`, `module`, `hasSource`, `sourceLength`, `sourceHash`, `functionCount`, `nameCount`, `byteCount`. |
 | `sourceHash` | Compare with `Info.sourceHash` to skip recompiling an unchanged script. |
 | `scriptCodeCache` | The host's store of compiled files. Module files are used only through it: for each module text the loader supplies, the runtime calls `bytecode(forModule:url:)` and builds the module from the file it returns. The module methods have default implementations that cache nothing. The `forScript` methods are asked for the classic `<script>` elements of a hosted page (part of the host surface below), never for `eval(source:)`. |
 | `JustScriptCodeCache` | Called on the runtime's thread; keep the lookups cheap and compile elsewhere. Return only a file compiled by this build from exactly `source` (compare the full text or a cryptographic hash). `scriptRanFromSource` / `moduleCompiledFromSource` tell the host a text had no file; `bytecodeRefused` that a file was refused and the text was used. |
-| `JustBytecodeError` | `.syntax`, `.unsupported`, `.badMagic`, `.truncated`, `.checksumMismatch`, `.formatVersion`, `.engineMismatch`, `.malformed`, and two that indicate an engine bug (`.notRelocatable`, `.verificationFailed`). |
+| `JustBytecodeError` | `.syntax`, `.unsupported`, `.badMagic`, `.truncated`, `.checksumMismatch`, `.formatVersion`, `.isaMismatch` (another instruction set), `.compilerRecalled`, `.unknownBuild` (a 0.2-era file of an unreleased build), `.malformed`, and two that indicate an engine bug (`.notRelocatable`, `.verificationFailed`). |
 
 ## JustSDK
 
@@ -570,7 +570,7 @@ All of these types are Sendable and may be used from any thread; the engine runs
 
 ```swift signature
 final class WebSDKHost
-static let version = "0.2"
+static let version = "0.3"
 struct Configuration: Sendable
 var appName: String
 var appVersion: String
@@ -675,7 +675,7 @@ Engine internals and debug switches:
 | `JustClass` (`UInt16` enum), `JustContext.classOf(_:)` | Exposes the engine's internal class ids; the list is append-only by an internal rule, not a public contract. | Make internal; add public predicates (`isDate`, `isPromise`, `isFunction`, ...) as needed. |
 | `ownProperties` / `getOwnDescriptor` returning `flags: UInt8` | Raw attribute bits instead of `JustPropertyAttributes`. Kept for the existing host; `properties(of:)` / `descriptor(of:_:)` are the typed forms. | Deprecate, then remove before 1.0. |
 | `JustParser.nodeCount(_:)`, `JustParser.Program` | `nodeCount` returns the number of top-level statements (used by `just --parse`); `Program` has no public members. | Make `nodeCount` internal or rename it `topLevelStatementCount`; document `Program` as opaque. |
-| `JustBytecode.engineIdentity`, `JustBytecode.formatVersion`, `Info.engineIdentity` | The identity changes with every compiler or VM edit. | Document as diagnostic only; `Info.isCompatible` is the supported check. |
+| `JustBytecode.formatVersion` | The container layout version; diagnostic. | Keep; `Info.isCompatible` is the supported check. |
 | `JustContext.resetGlobalLexicals()` | A helper for test runners that reuse a context. | Make internal or SPI. |
 | `JustRuntime.callDepth`, `JustContext.callDepth` | Counts host-to-script entries, not JavaScript frames; the name suggests otherwise. | Make internal, or rename `hostEntryDepth`. |
 | `JustWebFeatures.names` | A table of tuples used to parse an environment variable. | Make internal. |

@@ -41,9 +41,10 @@ class JustRuntime(scope: Scope = Scope.WORKER) : AutoCloseable {
     fun evalJson(source: String, filename: String = "<eval>"): String? = nativeEval(live(), source, filename, 1)
 
     /**
-     * Runs a `.justbc` file made by [JustBytecode.compile] or `just --compile` (on any platform, from the same engine
-     * build: see [JustBytecode.engineIdentity]). Returns String(completion value) like [eval]. A file from another
-     * engine build throws [JustException] ("Just bytecode: compiled by engine build ..."); run its source instead.
+     * Runs a `.justbc` file made by [JustBytecode.compile] or `just --compile` (on any platform, by any Just release
+     * whose instruction set this build runs: see [JustBytecode.isa]). Returns String(completion value) like [eval]. A
+     * file this build cannot run is run from the source stored in it; with the source stripped it throws
+     * [JustException] ("Just bytecode: the file needs instruction set ...").
      */
     fun evalBytecode(bytecode: ByteArray, filename: String? = null): String? = nativeEvalBytecode(live(), bytecode, filename, 0)
 
@@ -65,7 +66,7 @@ class JustRuntime(scope: Scope = Scope.WORKER) : AutoCloseable {
 
     companion object {
         init { JustLibrary.load() }
-        /** The engine version, e.g. "0.1.0". */
+        /** The engine version, e.g. "0.3.0". */
         @JvmStatic val version: String get() = nativeVersion()
 
         @JvmStatic private external fun nativeVersion(): String
@@ -76,6 +77,44 @@ class JustRuntime(scope: Scope = Scope.WORKER) : AutoCloseable {
         @JvmStatic private external fun nativeRunLoop(handle: Long): Int
         @JvmStatic private external fun nativeRegister(handle: Long, name: String, fn: JustFunction)
         @JvmStatic private external fun nativeSetConsole(handle: Long, sink: JustConsole?)
+    }
+}
+
+/**
+ * A native handle that several threads may use while one of them closes it. [use] runs a native call with the handle
+ * (throwing "<what> is closed" once [close] was called); the handle is freed by [close] when no call is running, else
+ * by the last running call as it returns, so a call never sees freed memory. [close] never waits for running calls:
+ * it may be called from inside a callback of one of them. [end] (optional) is called at once in that case, to begin
+ * closing while those calls finish.
+ */
+internal class SharedHandle(handle: Long, private val what: String, private val free: (Long) -> Unit,
+                            private val end: ((Long) -> Unit)? = null) {
+    private var handle = handle
+    private var users = 0
+    private var closing = false
+
+    fun <T> use(body: (Long) -> T): T {
+        val h = synchronized(this) { check(!closing) { "$what is closed" }; users++; handle }
+        try { return body(h) } finally { release() }
+    }
+
+    val isClosed: Boolean get() = synchronized(this) { closing }
+
+    fun close() {
+        var toFree = 0L; var toEnd = 0L
+        synchronized(this) {
+            if (closing) return
+            closing = true
+            if (users == 0) { toFree = handle; handle = 0L } else toEnd = handle
+        }
+        if (toEnd != 0L) end?.invoke(toEnd)
+        if (toFree != 0L) free(toFree)
+    }
+
+    private fun release() {
+        var toFree = 0L
+        synchronized(this) { users--; if (closing && users == 0 && handle != 0L) { toFree = handle; handle = 0L } }
+        if (toFree != 0L) free(toFree)
     }
 }
 
@@ -92,14 +131,15 @@ object JustLibrary {
 
 /**
  * Ahead-of-time compilation to `.justbc` files: the same format `just --compile` writes on a Mac and that
- * `JustContext.eval(bytecode:)` / `WebSDKScript.precompiled` load on iOS. A file loads only in the engine build that
- * wrote it ([engineIdentity]); it is trusted input: bundle files your own build made, never downloaded ones.
+ * `JustContext.eval(bytecode:)` / `WebSDKScript.precompiled` load on iOS. A file runs on every build whose instruction
+ * set ([isa]) has its major and at least its minor; it is trusted input: bundle files your own build made, never
+ * downloaded ones.
  */
 object JustBytecode {
     init { JustLibrary.load() }
 
-    /** The engine build `.justbc` files must come from, as hex (also printed by `just --bc-info`). */
-    @JvmStatic val engineIdentity: String get() = nativeEngineIdentity()
+    /** The instruction set this build runs, "major.minor" (also printed by `just --bc-info`). */
+    @JvmStatic val isa: String get() = nativeIsa()
 
     /** Compiles a classic script to `.justbc` bytes. Throws [JustException] with the SyntaxError. */
     @JvmStatic @JvmOverloads
@@ -107,5 +147,5 @@ object JustBytecode {
         nativeCompile(source, filename, strict)
 
     @JvmStatic private external fun nativeCompile(source: String, filename: String, strict: Boolean): ByteArray
-    @JvmStatic private external fun nativeEngineIdentity(): String
+    @JvmStatic private external fun nativeIsa(): String
 }

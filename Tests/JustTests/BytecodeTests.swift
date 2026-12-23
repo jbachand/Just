@@ -228,8 +228,15 @@ final class BytecodeTests: XCTestCase {
         refuse(good.prefix(good.count - 8)) { $0 == .truncated }
         var flipped = good; flipped[good.count - 5] ^= 0x40
         refuse(flipped) { $0 == .checksumMismatch }
-        var otherEngine = good; otherEngine[16] ^= 0xFF
-        refuse(otherEngine) { if case .engineMismatch = $0 { return true }; return false }
+        // Another instruction set: refused when the source is stripped (a file with its source runs that instead:
+        // testOtherInstructionSetRunsStoredSource).
+        var otherISA = try! JustBytecode.compile(source: "var q = { a: 1 }; q.a", options: { var o = JustBytecode.CompileOptions(); o.includeSource = false; return o }())
+        otherISA[16] ^= 0xFF
+        refuse(otherISA) { $0 == .isaMismatch(file: "254.0", engine: JustBytecode.isa) }
+        var newerMinor = otherISA; newerMinor[16] ^= 0xFF; newerMinor[18] = 0x7F
+        refuse(newerMinor) { $0 == .isaMismatch(file: "1.127", engine: JustBytecode.isa) }
+        var unreleased = otherISA; unreleased[8] = 2
+        refuse(unreleased) { if case .unknownBuild = $0 { return true }; return false }
         var otherFormat = good; otherFormat[8] = 99
         refuse(otherFormat) { $0 == .formatVersion(found: 99, expected: JustBytecode.formatVersion) }
         // Nothing was left half-loaded: the good file still runs.
@@ -257,18 +264,35 @@ final class BytecodeTests: XCTestCase {
         }
     }
 
-    /// Scripts/update_just_bytecode_identity.sh keeps `justBytecodeSourceHash` in step with the compiler and VM
-    /// sources; a stale value would let this build run words another build wrote.
-    func testIdentityIsCurrent() throws {
-        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
-        let script = root.appendingPathComponent("Scripts/update_just_bytecode_identity.sh").path
-        guard FileManager.default.isExecutableFile(atPath: script) else { throw XCTSkip("no source tree") }
-        let p = Process()
-        p.executableURL = URL(fileURLWithPath: "/bin/bash")
-        p.arguments = [script, "--check"]
-        let pipe = Pipe(); p.standardOutput = pipe; p.standardError = pipe
-        try p.run(); p.waitUntilExit()
-        let out = String(decoding: pipe.fileHandleForReading.readDataToEndOfFile(), as: UTF8.self)
-        XCTAssertEqual(p.terminationStatus, 0, "run Scripts/update_just_bytecode_identity.sh (\(out.trimmingCharacters(in: .whitespacesAndNewlines)))")
+    /// A file of another instruction set (or a recalled compiler, or an unreleased format-2 build) runs the source
+    /// stored in it, and the runtime counts it.
+    func testOtherInstructionSetRunsStoredSource() {
+        var file = try! JustBytecode.compile(source: "var q = { a: 40 }; function f() { return q.a + 2 } f()", options: .init(filename: "q.js"))
+        file[18] = 0x7F                                         // needs ISA 1.127
+        let info = try! JustBytecode.info(of: file)
+        XCTAssertEqual(info.isa, "1.127")
+        XCTAssertFalse(info.isCompatible)
+        XCTAssertEqual(info.incompatibility, .isaMismatch(file: "1.127", engine: JustBytecode.isa))
+        let rt = JustRuntime(); defer { rt.teardown() }
+        let ctx = rt.newContext()
+        let v = try! ctx.eval(bytecode: file); defer { ctx.release(v) }
+        XCTAssertEqual(ctx.string(of: v), "42")
+        XCTAssertEqual(rt.bytecodeSourceFallbacks, 1)
+        XCTAssertEqual(rt.lastBytecodeFallback, .isaMismatch(file: "1.127", engine: JustBytecode.isa))
+    }
+
+    func testHeaderCarriesISAAndCompiler() {
+        let file = try! JustBytecode.compile(source: "1 + 1")
+        let i = try! JustBytecode.info(of: file)
+        XCTAssertEqual(i.formatVersion, 3)
+        XCTAssertEqual(i.isa, "\(justISAMajor).0")            // nothing newer than the first minor is used
+        XCTAssertEqual(i.compilerVersion, JustVersion.string)
+        XCTAssertTrue(i.isCompatible)
+        var o = JustBytecode.CompileOptions(); o.targetISA = "\(justISAMajor).0"
+        XCTAssertNoThrow(try JustBytecode.compile(source: "1 + 1", options: o))
+        o.targetISA = "\(justISAMajor + 1).0"
+        XCTAssertThrowsError(try JustBytecode.compile(source: "1 + 1", options: o))
+        o.targetISA = "one"
+        XCTAssertThrowsError(try JustBytecode.compile(source: "1 + 1", options: o))
     }
 }

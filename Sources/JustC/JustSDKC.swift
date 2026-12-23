@@ -140,8 +140,15 @@ public func just_sdk_load(_ host: OpaquePointer?, _ scriptsJSON: UnsafePointer<C
 @_cdecl("just_sdk_evaluate")
 public func just_sdk_evaluate(_ sdk: OpaquePointer?, _ source: UnsafePointer<CChar>?,
                               _ error: UnsafeMutablePointer<UnsafeMutablePointer<CChar>?>?) -> UnsafeMutablePointer<CChar>? {
+    just_sdk_evaluate_n(sdk, source, -1, error)
+}
+
+/// just_sdk_evaluate with the source's byte count (-1 = NUL-terminated). JSON results never hold a raw NUL.
+@_cdecl("just_sdk_evaluate_n")
+public func just_sdk_evaluate_n(_ sdk: OpaquePointer?, _ source: UnsafePointer<CChar>?, _ sourceLen: Int,
+                                _ error: UnsafeMutablePointer<UnsafeMutablePointer<CChar>?>?) -> UnsafeMutablePointer<CChar>? {
     guard let s = justCGet(sdk, WebSDK.self), let source else { justCOut(error, "bad arguments"); return nil }
-    let src = String(cString: source)
+    let src = justCString(source, sourceLen)
     switch justCWait({ try await s.evaluate(src) }) {
     case .success(let v): return strdup(v.json)
     case .failure(let e): justCOut(error, "\(e)"); return nil
@@ -231,6 +238,13 @@ public func just_sdk_load_errors(_ sdk: OpaquePointer?) -> UnsafeMutablePointer<
 }
 
 /// Ends the page (fires pagehide, waits briefly for final beacons) and releases it.
+/// Starts closing the page like just_sdk_close but keeps the handle valid (calls on it then fail or do nothing) until
+/// just_sdk_close frees it: for a host that must close a page while another thread is still inside a call on it.
+@_cdecl("just_sdk_end")
+public func just_sdk_end(_ sdk: OpaquePointer?) {
+    justCGet(sdk, WebSDK.self)?.close()
+}
+
 @_cdecl("just_sdk_close")
 public func just_sdk_close(_ sdk: OpaquePointer?) {
     guard let sdk else { return }

@@ -29,7 +29,7 @@ nonisolated public struct WebSDKScript: Sendable {
         /// Source text.
         case text(String)
         /// A `.justbc` file the app's own build made from the script (`just --compile`), with the source file to
-        /// run instead when this engine build cannot load it. See `WebSDKScript.precompiled`.
+        /// run instead when this build cannot run it. See `WebSDKScript.precompiled`.
         case bytecode(URL, source: URL?)
     }
     public var source: Source
@@ -51,9 +51,9 @@ nonisolated public struct WebSDKScript: Sendable {
         WebSDKScript(.text(source), attributes: attributes)
     }
     /// A script compiled ahead of time to Just bytecode: nothing is parsed or compiled on the device. The file must
-    /// come from the app's own build with the same engine build (bundle it; never load bytecode that was downloaded:
-    /// it is trusted input). When the file does not fit this engine, `source` runs instead; without `source` the
-    /// load throws. Classic scripts only, and it runs as plain global code (no `document.currentScript`).
+    /// come from the app's own build (bundle it; never load bytecode that was downloaded: it is trusted input). It
+    /// runs on any build of its instruction set (`JustBytecode.isa`); otherwise the source stored in it runs, or,
+    /// for a file with its source stripped, `source`; without either the load throws. Classic scripts only, and it runs as plain global code (no `document.currentScript`).
     public static func precompiled(_ bytecode: URL, source: URL? = nil) -> WebSDKScript {
         WebSDKScript(.bytecode(bytecode, source: source))
     }
@@ -81,14 +81,14 @@ nonisolated public enum WebSDKError: Error, CustomStringConvertible {
 nonisolated public final class WebSDKHost: @unchecked Sendable {
 
     /// The version of this package (part of the default User-Agent).
-    public static let version = "0.2"
+    public static let version = "0.3"
 
     public struct Configuration: Sendable {
         /// The app's name and version, as the default User-Agent states them.
         public var appName: String
         public var appVersion: String
         /// The User-Agent of every request and of `navigator.userAgent`. nil = an honest default naming Just, the OS
-        /// and the app: `Mozilla/5.0 (iOS 18.2) Just/0.2 MyApp/3.1`. This runtime is not a browser and does not
+        /// and the app: `Mozilla/5.0 (iOS 18.2) Just/0.3 MyApp/3.1`. This runtime is not a browser and does not
         /// claim to be one; set this to your app's own UA string, not to a browser's.
         public var userAgent: String?
         /// `navigator.languages`.

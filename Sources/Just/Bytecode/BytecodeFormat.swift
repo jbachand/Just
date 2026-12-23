@@ -10,17 +10,21 @@
 // names in the loading heap and patches the words. Everything else in a `JustCode` is position-independent.
 //
 // Little-endian. The header, the names and the source are fixed-width and padded to 4 bytes; the function records
-// are LEB128 numbers (most instruction words are an opcode or a small operand). The file is tied to the engine build that wrote it
-// (`justBytecodeIdentity`): the instruction set and the lowering are not a stable ABI, so a file from another
-// build is refused, never run. A bytecode file is trusted input, exactly like native code: the VM does not verify
-// instruction streams. Only load files your own build produced.
+// are LEB128 numbers (most instruction words are an opcode or a small operand). The file is tied to a version of the
+// Just instruction set (ISA, docs/isa/README.md), not to the engine build that wrote it: the header carries the ISA
+// major and the lowest minor whose ops the file uses, and any engine of that major at that minor or later runs it.
+// A bytecode file is trusted input, exactly like native code: the VM does not verify instruction streams. Only load
+// files your own build produced.
 
 import Foundation
 
 /// "JUSTBC\r\n"
 nonisolated let justBCMagic: [UInt8] = [0x4A, 0x55, 0x53, 0x54, 0x42, 0x43, 0x0D, 0x0A]
 /// Layout version of the container (header + sections). Bump when the layout below changes.
-nonisolated let justBCFormatVersion: UInt32 = 2
+/// 3: bytes 16-23 hold the ISA version and the compiler release instead of an engine source hash.
+nonisolated let justBCFormatVersion: UInt32 = 3
+/// Format 2 (Just 0.2.0): read when its engine identity is a released build (`justISALegacyIdentities`).
+nonisolated let justBCLegacyFormatVersion: UInt32 = 2
 nonisolated let justBCHeaderSize = 64
 
 nonisolated enum JustBCFlag {
@@ -56,8 +60,13 @@ nonisolated public enum JustBytecodeError: Error, CustomStringConvertible, Equat
     case checksumMismatch
     /// A container layout this build does not read.
     case formatVersion(found: UInt32, expected: UInt32)
-    /// Written by another engine build: recompile the source with this build.
-    case engineMismatch(file: UInt64, engine: UInt64)
+    /// Written for an instruction set this engine does not run: a newer minor, or another major. `file` is the ISA
+    /// the file needs ("1.3"), `engine` the one this build runs. Recompile the source, or ship it as the fallback.
+    case isaMismatch(file: String, engine: String)
+    /// Written by a compiler release that is known to emit wrong code (docs/isa/RECALLED): recompile the source.
+    case compilerRecalled(String)
+    /// A format-2 file (before ISA versions) from an engine build that was never released: recompile the source.
+    case unknownBuild(UInt64)
     case malformed(String)
 
     public var description: String {
@@ -70,24 +79,24 @@ nonisolated public enum JustBytecodeError: Error, CustomStringConvertible, Equat
         case .truncated: return "Just bytecode: truncated file"
         case .checksumMismatch: return "Just bytecode: checksum mismatch"
         case .formatVersion(let f, let e): return "Just bytecode: format version \(f), this build reads \(e)"
-        case .engineMismatch(let f, let e):
-            return "Just bytecode: compiled by engine build \(String(f, radix: 16)), this build is \(String(e, radix: 16)); recompile the source"
+        case .isaMismatch(let f, let e):
+            return "Just bytecode: the file needs instruction set \(f), this build runs \(e); recompile the source"
+        case .compilerRecalled(let w): return "Just bytecode: written by a recalled compiler (\(w)); recompile the source"
+        case .unknownBuild(let i):
+            return "Just bytecode: written by unreleased engine build \(String(i, radix: 16)); recompile the source"
         case .malformed(let w): return "Just bytecode: malformed file (\(w))"
         }
     }
 }
 
-/// The engine build a bytecode file is valid for: the generated source hash of everything that decides what the
-/// compiler emits and what the VM does with it (Scripts/update_just_bytecode_identity.sh), mixed with the facts a
-/// file depends on directly. `BytecodeTests.testIdentityIsCurrent` fails when the hash is stale.
-nonisolated let justBytecodeIdentity: UInt64 = {
-    var h = justBytecodeSourceHash
-    func mix(_ v: UInt64) { h = (h ^ v) &* 0x9E37_79B9_7F4A_7C15; h ^= h >> 32 }
-    mix(UInt64(justBCFormatVersion))
-    mix(UInt64(justPredefinedAtomCount))
-    mix(UInt64(MemoryLayout<JustValue>.size))
-    return h
-}()
+/// This build's instruction set, "major.minor" (ISA.generated.swift, from docs/isa/VERSION).
+nonisolated let justISAString = "\(justISAMajor).\(justISAMinor)"
+
+/// The compiler release a file records: major << 16 | minor << 8 | patch.
+nonisolated let justBCCompilerVersion: UInt32 =
+    UInt32(JustVersion.major) << 16 | UInt32(JustVersion.minor) << 8 | UInt32(JustVersion.patch)
+
+nonisolated func justBCVersionString(_ v: UInt32) -> String { "\(v >> 16).\((v >> 8) & 0xFF).\(v & 0xFF)" }
 
 /// Checksum of a byte range: 8 bytes a step (the file is megabytes and this runs on every load).
 nonisolated func justBCChecksum(_ p: UnsafeRawBufferPointer) -> UInt64 {
@@ -222,7 +231,9 @@ nonisolated struct JustBCReader {
 ///      0  8   magic "JUSTBC\r\n"
 ///      8  4   format version
 ///     12  4   flags (JustBCFlag)
-///     16  8   engine identity
+///     16  2   ISA major              (format 2: bytes 16-23 are the engine identity, see `legacyIdentity`)
+///     18  2   ISA minor the file needs: the newest minor of any op, sub-op or predefined atom it uses
+///     20  4   compiler release that wrote it, major << 16 | minor << 8 | patch
 ///     24  4   passes (bit 0 borrow, 1 fuse, 2 escape, 3 register)
 ///     28  4   predefined atom count of the writing build
 ///     32  8   FNV-1a 64 of the source text
@@ -234,7 +245,11 @@ nonisolated struct JustBCReader {
 nonisolated struct JustBCHeader {
     var formatVersion: UInt32 = justBCFormatVersion
     var flags: UInt32 = 0
-    var identity: UInt64 = 0
+    var isaMajor: UInt16 = justISAMajor
+    var isaMinor: UInt16 = 0
+    var compiler: UInt32 = justBCCompilerVersion
+    /// Format 2 only: the engine identity in bytes 16-23 (the ISA fields then come from `justISALegacyIdentities`).
+    var legacyIdentity: UInt64? = nil
     var passes: UInt32 = 0
     var predefinedAtoms: UInt32 = 0
     var sourceHash: UInt64 = 0
@@ -246,11 +261,13 @@ nonisolated struct JustBCHeader {
 
     func write(to w: inout JustBCWriter) {
         w.raw(justBCMagic)
-        w.u32(formatVersion); w.u32(flags); w.u64(identity); w.u32(passes); w.u32(predefinedAtoms)
+        w.u32(formatVersion); w.u32(flags)
+        w.u32(UInt32(isaMajor) | UInt32(isaMinor) << 16); w.u32(compiler)
+        w.u32(passes); w.u32(predefinedAtoms)
         w.u64(sourceHash); w.u32(sourceLength); w.u32(codeCount); w.u32(atomCount); w.u32(totalLength); w.u64(checksum)
     }
 
-    /// Reads and checks the container: magic, layout version, length. Engine identity and checksum are the caller's.
+    /// Reads and checks the container: magic, layout version, length. ISA, compiler and checksum are the caller's.
     static func read(_ p: UnsafeRawBufferPointer) throws(JustBytecodeError) -> JustBCHeader {
         guard p.count >= justBCMagic.count, var r = JustBCReader(p) else { throw .badMagic }
         for (i, m) in justBCMagic.enumerated() where p[i] != m { throw .badMagic }
@@ -258,13 +275,49 @@ nonisolated struct JustBCHeader {
         r.pos = justBCMagic.count
         var h = JustBCHeader()
         h.formatVersion = try r.u32()
-        guard h.formatVersion == justBCFormatVersion else { throw .formatVersion(found: h.formatVersion, expected: justBCFormatVersion) }
-        h.flags = try r.u32(); h.identity = try r.u64(); h.passes = try r.u32(); h.predefinedAtoms = try r.u32()
+        guard h.formatVersion == justBCFormatVersion || h.formatVersion == justBCLegacyFormatVersion else {
+            throw .formatVersion(found: h.formatVersion, expected: justBCFormatVersion)
+        }
+        h.flags = try r.u32()
+        if h.formatVersion == justBCLegacyFormatVersion {
+            let id = try r.u64()
+            h.legacyIdentity = id
+            if let l = justISALegacyIdentities.first(where: { $0.identity == id }) {
+                h.isaMajor = l.major; h.isaMinor = l.minor
+                h.compiler = justBCParseVersion(l.release)
+            } else {
+                h.isaMajor = 0; h.isaMinor = 0; h.compiler = 0
+            }
+        } else {
+            let isa = try r.u32()
+            h.isaMajor = UInt16(truncatingIfNeeded: isa); h.isaMinor = UInt16(truncatingIfNeeded: isa >> 16)
+            h.compiler = try r.u32()
+        }
+        h.passes = try r.u32(); h.predefinedAtoms = try r.u32()
         h.sourceHash = try r.u64(); h.sourceLength = try r.u32(); h.codeCount = try r.u32(); h.atomCount = try r.u32()
         h.totalLength = try r.u32(); h.checksum = try r.u64()
         guard Int(h.totalLength) >= justBCHeaderSize, Int(h.totalLength) <= p.count else { throw .truncated }
         return h
     }
+}
+
+/// "0.2.0" -> 0x000200.
+nonisolated func justBCParseVersion(_ s: String) -> UInt32 {
+    let p = s.split(separator: ".").map { UInt32($0) ?? 0 } + [0, 0, 0]
+    return p[0] << 16 | (p[1] & 0xFF) << 8 | (p[2] & 0xFF)
+}
+
+/// Whether this build can run a file with header `hd` (the checksum aside). Throws the reason it cannot.
+nonisolated func justBCCheckISA(_ hd: JustBCHeader) throws(JustBytecodeError) {
+    if let id = hd.legacyIdentity, hd.isaMajor == 0 { throw .unknownBuild(id) }
+    guard hd.isaMajor == justISAMajor, hd.isaMinor <= justISAMinor else {
+        throw .isaMismatch(file: "\(hd.isaMajor).\(hd.isaMinor)", engine: justISAString)
+    }
+    // Predefined atoms are append-only within a major; a file's own ids must all exist here.
+    guard Int(hd.predefinedAtoms) <= justPredefinedAtomCount else {
+        throw .isaMismatch(file: "\(hd.isaMajor).\(hd.isaMinor)", engine: justISAString)
+    }
+    if let r = justISARecalledCompilers.first(where: { $0.version == hd.compiler }) { throw .compilerRecalled(r.why) }
 }
 
 nonisolated func justBCPassBits(_ f: JustLowerFlags) -> UInt32 {

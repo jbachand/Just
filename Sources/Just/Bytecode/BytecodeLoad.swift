@@ -1,6 +1,6 @@
 // BytecodeLoad.swift — AOT: bytecode file -> `JustCode` tree on a heap (docs/JUST_BYTECODE.md).
 //
-// What a load does, in file order: check the container (magic, layout version, engine identity, checksum), intern
+// What a load does, in file order: check the container (magic, layout version, ISA version, checksum), intern
 // the file's names in this heap, copy the source text into a shared `JustSource`, then build each function exactly
 // as `JustPasses.lower` + the emitter would have left it: the words (copied, then the atom words patched), empty
 // inline caches (an object-literal template's shape rebuilt from the current realm's object root), closure
@@ -17,12 +17,11 @@ import Foundation
 
 nonisolated enum JustBytecodeLoader {
 
-    /// Checks everything that can be checked without a heap: container, engine identity, checksum.
+    /// Checks everything that can be checked without a heap: container, ISA version, compiler recalls, checksum.
     @discardableResult
     static func check(_ p: UnsafeRawBufferPointer, verifyChecksum: Bool = true) throws(JustBytecodeError) -> JustBCHeader {
         let hd = try JustBCHeader.read(p)
-        guard hd.identity == justBytecodeIdentity else { throw .engineMismatch(file: hd.identity, engine: justBytecodeIdentity) }
-        guard Int(hd.predefinedAtoms) == justPredefinedAtomCount else { throw .engineMismatch(file: hd.identity, engine: justBytecodeIdentity) }
+        try justBCCheckISA(hd)
         if verifyChecksum {
             let body = UnsafeRawBufferPointer(rebasing: p[justBCHeaderSize..<Int(hd.totalLength)])
             guard justBCChecksum(body) == hd.checksum else { throw .checksumMismatch }
@@ -37,6 +36,22 @@ nonisolated enum JustBytecodeLoader {
         r.pos = justBCHeaderSize
         let n = try r.count(unit: 1)
         return String(decoding: try r.take(n), as: UTF8.self)
+    }
+
+    /// The source text stored in the file (nil when stripped): what `eval(bytecode:)` runs when this build cannot
+    /// run the file's code. Reads the container only, so it works for a file of another instruction set.
+    static func sourceText(_ p: UnsafeRawBufferPointer) throws(JustBytecodeError) -> String? {
+        let hd = try JustBCHeader.read(p)
+        guard hd.flags & JustBCFlag.hasSource != 0 else { return nil }
+        guard var r = JustBCReader(UnsafeRawBufferPointer(rebasing: p[0..<Int(hd.totalLength)])) else { throw .truncated }
+        r.pos = justBCHeaderSize
+        _ = try r.take(try r.count(unit: 1)); try r.pad4()                     // the script's name
+        for _ in 0..<hd.atomCount {                                            // the names
+            let w = try r.u32()
+            let len = Int(w & 0x7FFF_FFFF) * (w >> 31 != 0 ? 2 : 1)
+            _ = try r.take(len); try r.pad4()
+        }
+        return String(decoding: try r.take(Int(hd.sourceLength)), as: UTF8.self)
     }
 
     /// Builds the file's functions on `h` for the current realm and returns the entry script (run it with `justRun`).

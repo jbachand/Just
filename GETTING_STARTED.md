@@ -640,10 +640,11 @@ do {
 
 Rules, in short (details in [docs/JUST_BYTECODE.md](docs/JUST_BYTECODE.md)):
 
-- A file loads only in the exact build of Just that wrote it. Any other build refuses it with
-  `JustBytecodeError.engineMismatch`, before anything runs. Compile in the same build step that builds your app,
-  and keep the source as a fallback or treat a mismatch as a build error. `JustBytecode.info(of:).isCompatible`
-  answers the question without a runtime.
+- A file is written for a version of Just's instruction set (`JustBytecode.isa`, "1.0"), not for one build. Later
+  releases keep running it as long as the instruction set's major version stays the same. A file a build cannot run
+  runs from the source stored in it (unless you stripped the source, which throws
+  `JustBytecodeError.isaMismatch` before anything runs). `JustBytecode.info(of:).isCompatible` answers the question
+  without a runtime.
 - A bytecode file is trusted input, like native code. Load only files your own build produced. Never load one
   that was downloaded or supplied by a user.
 - One classic script or one ES module per file. `eval(bytecode:)` runs script files only; module files are
@@ -753,7 +754,7 @@ let sdk = try await host.load(.text(script), page: "https://app.example.com/") {
 let status = try await sdk.call("analytics.track", ["checkout", ["total": 42]])
 print(status)                                   // 204
 let agent = try await sdk.evaluate("navigator.userAgent")
-print(agent.stringValue == host.userAgent, host.userAgent.hasSuffix("Just/0.2 MyApp/3.1"))   // true true
+print(agent.stringValue == host.userAgent, host.userAgent.hasSuffix("Just/0.3 MyApp/3.1"))   // true true
 ```
 
 What the script gets: `window`, `document` with `head` and `body`, `location`, `navigator`, timers, promises,

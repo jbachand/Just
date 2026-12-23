@@ -22,6 +22,22 @@ fi
 export ANDROID_NDK_HOME=${ANDROID_NDK_HOME:?set ANDROID_NDK_HOME to an Android NDK (checked with r30)}
 mkdir -p "$OUT"
 cd "$ROOT"
+
+# ICU data (ANDROID.md, "Size"): Foundation links ICU with every locale (34 MB). By default the library links a trimmed
+# table instead: English, plus the languages in JUST_ICU_LOCALES ("fr,de,ja"); JUST_ICU_LOCALES=all keeps the full one.
+LLVM_BIN="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/darwin-x86_64/bin"
+ICU_DIR="$ROOT/Sources/JustICUData/icu-data"
+rm -rf "$ICU_DIR"
+if [ "${JUST_ICU_LOCALES:-en}" != all ]; then
+    ICU_LIB=$(find "$HOME/Library/org.swift.swiftpm/swift-sdks" "$HOME/.swiftpm/swift-sdks" -path '*swift-6.4.1-RELEASE_android*' \
+              -path '*aarch64*' -name lib_FoundationICU.a 2>/dev/null | head -1)
+    [ -n "$ICU_LIB" ] || { echo "lib_FoundationICU.a not found in the Android Swift SDK" >&2; exit 1; }
+    mkdir -p "$ICU_DIR"
+    LLVM_BIN="$LLVM_BIN" python3 "$ROOT/Scripts/android/icu_data.py" extract "$ICU_LIB" "$OUT/icudt76l-full.dat"
+    python3 "$ROOT/Scripts/android/icu_data.py" trim "$OUT/icudt76l-full.dat" "$ICU_DIR/icudt76l.dat" --locales "${JUST_ICU_LOCALES:-en}"
+    rm -f "$OUT/icudt76l-full.dat"
+fi
+touch "$ROOT/Sources/JustICUData/JustICUData.c"     # rebuild it when the table changed
 for product in JustAndroid just; do
     "$TOOLCHAIN/usr/bin/swift" build --swift-sdk swift-6.4.1-RELEASE_android --triple aarch64-unknown-linux-android28 \
         --static-swift-stdlib -c release --product $product -j 6 -Xlinker -lssl -Xlinker -lcrypto -Xlinker -lz

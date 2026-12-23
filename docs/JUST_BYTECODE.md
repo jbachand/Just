@@ -13,8 +13,9 @@ just --compile sdk.js                         # writes sdk.justbc next to it
 just --compile sdk.js -o out/sdk.justbc --name https://cdn.example.com/sdk.js
 just --compile sdk.js --strict                # compile as a strict script
 just --compile sdk.js --strip-source          # leave the source text out (see "Source text")
-just --bc-info sdk.justbc                     # header: script name, engine build, sizes; exit 1 if this build cannot load it
-just sdk.justbc                               # run it (told from a script by its first bytes)
+just --compile sdk.js --target-isa 1.0       # fail unless the file runs on every build of instruction set 1.0 or later
+just --bc-info sdk.justbc                     # header: script name, instruction set, compiler, sizes; exit 1 if this build cannot run it
+just sdk.justbc                               # run it (told from a script by its first bytes; another ISA runs its stored source)
 ```
 
 Build time, Swift (any thread, needs no runtime of yours):
@@ -31,26 +32,33 @@ do {
     let v = try ctx.eval(bytecode: file)            // or eval(bytecode: UnsafeRawBufferPointer) for a mapped file
     defer { ctx.release(v) }
     if v.isException { let e = ctx.takeException(); ... }
-} catch {                                            // JustBytecodeError: nothing has run
-    let v = ctx.eval(source: text, filename: name)   // fall back to the source if you ship it
+} catch {                                            // JustBytecodeError: nothing has run (a damaged file, or
+    let v = ctx.eval(source: text, filename: name)   // another instruction set with the source stripped)
 }
 ```
 
 `eval(bytecode:filename:)` has `eval(source:filename:)`'s contract: an owned completion value, `.exception` when the
 script threw, global declarations instantiated the same way. `filename` (optional) replaces the name the file was
 compiled under in stacks and diagnostics. It throws a `JustBytecodeError` only for a file that cannot be loaded, and
-always before any of the script has run.
+always before any of the script has run. A file this build cannot run because of its version (another instruction
+set, a recalled compiler, a format-2 file of an unreleased build) runs from the source text stored in it instead,
+compiled on the spot: `JustRuntime.bytecodeSourceFallbacks` counts those and `lastBytecodeFallback` says why, so a
+host can recompile its files. Only a file with its source stripped throws for its version.
 
-Without a runtime: `JustBytecode.isBytecode(data)`, `JustBytecode.validate(data)` (container, engine build, checksum),
-`JustBytecode.info(of: data)` (script name, source hash, function count, `isCompatible`), `JustBytecode.sourceHash(text)`
-(compare with `info.sourceHash` to skip recompiling an unchanged script), `JustBytecode.engineIdentity`.
+Without a runtime: `JustBytecode.isBytecode(data)`, `JustBytecode.validate(data)` (container, instruction set,
+checksum), `JustBytecode.info(of: data)` (script name, `isa`, `compilerVersion`, source hash, function count,
+`isCompatible` and `incompatibility`), `JustBytecode.sourceHash(text)` (compare with `info.sourceHash` to skip
+recompiling an unchanged script), `JustBytecode.isa` (the instruction set this build runs).
 
 ## Rules for a host
 
-1. **One engine build.** A file loads only on the engine build that wrote it. The instruction set and the lowering are
-   not a stable ABI: fused and quickened ops are added and reshaped all the time. The header carries the build's
-   identity and a load from any other build throws `.engineMismatch`. Compile in the same build step that builds the
-   app, and either ship the source as a fallback or treat a mismatch as a build error.
+1. **One instruction set.** A file is written for a version of the Just instruction set (ISA, `major.minor`,
+   [docs/isa/README.md](isa/README.md)), not for one engine build. The header carries the ISA major and the lowest
+   minor whose ops, sub-ops and predefined atoms the file uses; a build runs it when the major is its own and the
+   minor is not newer than its own. New ops only raise the minor, so files keep running on later builds; changing or
+   removing an op raises the major, which refuses every older file. A refused file runs its stored source (above).
+   To share one file between apps on different Just releases, compile with `--target-isa` set to the oldest
+   release's ISA.
 2. **Trusted input.** The VM does not verify instruction streams. A bytecode file is as trusted as native code: load
    only files your own build produced (app bundle resources). Never load one that was downloaded or that a page or
    user supplied. The loader does check the container, the checksum, every count and index and the instruction
@@ -81,9 +89,11 @@ Header (64 bytes, little-endian):
 | Offset | Size | Field |
 |---|---|---|
 | 0 | 8 | magic `JUSTBC\r\n` |
-| 8 | 4 | container format version (1) |
+| 8 | 4 | container format version (3; 2 is read for Just 0.2.0 files) |
 | 12 | 4 | flags: bit 0 strict script, bit 1 source text present |
-| 16 | 8 | engine identity |
+| 16 | 2 | ISA major |
+| 18 | 2 | ISA minor the file needs |
+| 20 | 4 | compiler release, `major << 16 \| minor << 8 \| patch` |
 | 24 | 4 | lowering passes used: bit 0 borrow, 1 fuse, 2 escape, 3 register |
 | 28 | 4 | predefined atom count of the writing build |
 | 32 | 8 | FNV-1a 64 of the source text |
@@ -128,15 +138,24 @@ Every compile is then proved (`CompileOptions.verify`, on by default): the file 
 another numbering, the source is compiled directly on that heap, and the two results are compared record by record,
 word by word. A file that `compile` returns is therefore known to load to exactly the code a source compile makes.
 
-### Engine identity
+### Instruction set version
 
-`justBytecodeIdentity` mixes the container version and the predefined atom count with `justBytecodeSourceHash`, a hash
-of the sources that decide what a compile emits and what the VM does with it (`Parser/`, `Compiler/`, `Lower/`, `VM/`,
-`Bytecode/`, and the code, atom-table, script-binding and template records in `Runtime/`).
+Bytes 16 to 23 of the header (format 3) hold the ISA major (u16), the ISA minor the file needs (u16) and the
+compiler release that wrote it (u32, `major << 16 | minor << 8 | patch`). The writer walks every function's words
+and takes the newest minor of any op or sub-op (`pattern`, `classOp`, `asyncOp`, `evalOp`) it finds, and the minor
+of this build's predefined atom table (the file's ids are relative to it). The loader refuses a file of another
+major, a newer minor, more predefined atoms than its own, or a compiler release listed in `docs/isa/RECALLED`.
 
-**After editing any of those, run `Scripts/update_just_bytecode_identity.sh`** (it rewrites
-`Bytecode/BytecodeIdentity.generated.swift`). `BytecodeTests.testIdentityIsCurrent` fails when the hash is stale. Every
-`.justbc` built before the change is then refused and must be recompiled, which is the intent.
+The tables come from `Bytecode/ISA.generated.swift`, which `Scripts/just_isa.py` writes from the ISA manifest
+(`docs/isa/JUST_ISA.txt`) and the released manifests. **After changing an op, a sub-op table or the atom table, run
+`Scripts/just_isa.py`**: it says whether `docs/isa/VERSION` needs a new minor (additions) or a new major (anything
+else). `ISAManifestTests` fails when the manifest is stale or the version breaks the rules, and
+`FrozenBytecodeTests` runs the files every release left in `Tests/Fixtures/justbc` and requires the same results as
+their source. Compiler, lowering and VM changes that keep each op's meaning need nothing.
+
+Format 2 files (Just 0.2.0 and earlier) held an engine source hash there. Those of a released build listed in
+`justISALegacyIdentities` (0.2.0: `7c9e30ee38e04771`, read as ISA 1.0) still load; any other is refused with
+`.unknownBuild` and runs its stored source.
 
 ## Proof on real SDKs
 
@@ -183,4 +202,7 @@ encoding of a program; register-form words with position tables are not. Where s
 - Lazy function bodies are not stored: a file is always fully compiled.
 - A symbol or private-name atom in compiled code, a heap constant, or a filled inline cache would be refused with
   `.unsupported`; the compiler produces none of them today.
-- No cross-build compatibility, by design (see "One engine build").
+- `--target-isa` checks, it does not lower differently: a script whose code needs a newer op than the target fails
+  to compile instead of being compiled without that op.
+- Adding a predefined atom raises the minor every new file needs, used or not (the writer cannot tell which
+  predefined atoms its words hold).

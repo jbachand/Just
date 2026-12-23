@@ -108,8 +108,9 @@ survive app launches (so an SDK keeps its visitor id). Without it everything is 
 ## Precompiled scripts
 
 Compile an SDK at build time (`just --compile sdk.js`) and bundle the `.justbc` file: nothing is parsed or compiled
-on the device. A bytecode file only loads on the exact engine build that made it, so ship the source next to it and
-it runs instead when the file does not fit.
+on the device. A bytecode file runs on every Just release of its instruction set; on another one the source stored
+in the file runs instead. If you strip the source from the file (`--strip-source`), ship the `.js` next to it and it
+runs instead.
 
 ```swift
 let sdk = try await host.load(.precompiled(bundle.url(forResource: "sdk", withExtension: "justbc")!,

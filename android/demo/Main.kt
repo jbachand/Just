@@ -15,6 +15,8 @@ fun main(args: Array<String>) {
         "aot" -> aot(args[1])
         "compile" -> compileOnDevice(args[1], args[2])
         "sdk" -> sdk(args[1])
+        "strings" -> strings()
+        "race" -> race()
         "thread" -> { // a script on a small-stack worker thread (deep recursion must throw, not crash)
             val t = Thread(null, {
                 JustRuntime(JustRuntime.Scope.WINDOW).use { js ->
@@ -49,6 +51,72 @@ fun smoke() {
     println("smoke ok")
 }
 
+/** Main strings : text with U+0000 and characters outside the BMP crosses every way whole. */
+fun strings() {
+    val tricky = "a\u0000b é ✓ 😀 \uD83D\uDC4D end"
+    JustRuntime().use { js ->
+        val logged = ArrayList<String>()
+        js.setConsole { _, text -> logged.add(text) }
+        js.register("echo") { a -> a[0] + "|" + a[0]!!.length }
+        check(js.eval("'a\\0b é ✓ 😀 👍 end'") == tricky) { "eval result" }
+        check(js.eval("'" + tricky + "'.length") == tricky.length.toString()) { "eval source: " + js.eval("'" + tricky + "'.length") }
+        check(js.eval("echo('a\\0b é ✓ 😀 👍 end')") == tricky + "|" + tricky.length) { "function args / result" }
+        js.eval("console.log('a\\0b é ✓ 😀 👍 end')")
+        check(logged == listOf(tricky)) { "console: $logged" }
+        try { js.eval("throw new Error('x\\0y 😀')"); error("no throw") } catch (e: JustException) { check(e.message == "Error: x\u0000y 😀") { "error: ${e.message}" } }
+        check(js.eval("'\uD800'") == "\uFFFD") { "lone surrogate" }
+        val bc = dev.just.JustBytecode.compile("'" + tricky + "'")
+        check(js.evalBytecode(bc) == tricky) { "bytecode" }
+    }
+    val host = dev.just.sdk.WebSDKHost()
+    val page = host.load(listOf(dev.just.sdk.WebSDKScript.text("window.t = 'a\\0b é ✓ 😀 👍 end'")), page = "https://example.com/")
+    check(org.json.JSONArray("[" + page.evaluate("t") + "]").getString(0) == tricky) { "sdk evaluate: " + page.evaluate("t") }
+    check(org.json.JSONArray("[" + page.evaluate("'" + tricky + "'") + "]").getString(0) == tricky) { "sdk source" }
+    val got = java.util.concurrent.LinkedBlockingQueue<String>()
+    page.expose("app.echo") { a -> a.getString(0) }
+    check(org.json.JSONArray("[" + page.evaluate("app.echo(t)") + "]").getString(0) == tricky) { "sdk expose" }
+    page.addMessageHandler("m") { body -> got.add(body) }
+    page.evaluate("JustBridge.postMessage('m', t)")
+    check(org.json.JSONArray("[" + got.poll(5, java.util.concurrent.TimeUnit.SECONDS) + "]").getString(0) == tricky) { "sdk message" }
+    try { page.evaluate("throw new Error('😀')"); error("no throw") } catch (e: dev.just.sdk.WebSDKException) { check(e.message!!.contains("😀")) { "sdk error: ${e.message}" } }
+    page.close(); host.close()
+    println("strings ok")
+}
+
+/** Main race : close() while another thread is inside evaluate(), and close() from inside a callback. */
+fun race() {
+    val host = dev.just.sdk.WebSDKHost()
+    for (round in 1..20) {
+        val page = host.load(listOf(dev.just.sdk.WebSDKScript.text("window.n = 0")), page = "https://example.com/")
+        val inside = java.util.concurrent.CountDownLatch(1)
+        page.expose("app.inside") { _ -> inside.countDown(); null }
+        var result: String? = null
+        val t = Thread {
+            result = try { page.evaluate("app.inside(); new Promise(r => setTimeout(() => r(++n), 50))") }
+                     catch (e: Exception) { e.javaClass.simpleName + ": " + e.message }
+        }
+        t.start()
+        inside.await()
+        page.close()                      // evaluate() is still running on the other thread
+        t.join(10_000)
+        check(!t.isAlive) { "evaluate hung after close" }
+        if (round == 1) println("evaluate after a concurrent close: $result")
+        try { page.evaluate("1"); error("evaluate after close") } catch (e: IllegalStateException) { if (round == 1) println("then: ${e.message}") }
+    }
+    // close() from a callback that runs while evaluate() waits for the page
+    val page = host.load(listOf(dev.just.sdk.WebSDKScript.text("")), page = "https://example.com/")
+    page.expose("app.closeMe") { _ -> page.close(); "closed" }
+    val r = try { page.evaluate("app.closeMe()") } catch (e: Exception) { e.javaClass.simpleName + ": " + e.message }
+    println("close from a callback: $r")
+    // a load racing host.close()
+    val h2 = dev.just.sdk.WebSDKHost()
+    val loader = Thread { try { h2.load(listOf(dev.just.sdk.WebSDKScript.text("1")), page = "https://example.com/").close() } catch (e: Exception) { } }
+    loader.start(); h2.close(); loader.join(10_000)
+    check(!loader.isAlive) { "load hung after host close" }
+    host.close()
+    println("race ok")
+}
+
 fun calls(n: Int) {
     JustRuntime(JustRuntime.Scope.ECMASCRIPT).use { js ->
         js.register("k") { a -> a[0] }
@@ -67,7 +135,7 @@ fun calls(n: Int) {
 
 /** Main aot FILE.justbc : runs a precompiled script in a window-scope runtime, console to stdout. */
 fun aot(path: String) {
-    println("engine build ${dev.just.JustBytecode.engineIdentity}")
+    println("instruction set ${dev.just.JustBytecode.isa}")
     JustRuntime(JustRuntime.Scope.WINDOW).use { js ->
         js.setConsole { _, text -> println(text) }
         val t = System.nanoTime()

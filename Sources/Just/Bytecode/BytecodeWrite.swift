@@ -134,6 +134,8 @@ nonisolated final class JustBCImageBuilder {
             }
         }
 
+        noteISA(ca.ops, n)
+
         // Constants: plain values only (today: the eval-environment record, ints that may be atoms).
         let nc = Int(info.constCount)
         var consts = [UInt64](repeating: 0, count: nc)
@@ -290,6 +292,36 @@ nonisolated final class JustBCImageBuilder {
     }
     private var isModule = false
 
+    // MARK: Instruction set
+
+    /// The newest ISA minor any op or sub-op written so far arrived in, and the ops that need it.
+    private(set) var isaMinor: UInt16 = 0
+    private(set) var isaNewest: [String] = []
+
+    /// Walks one function's words (the framing `justOperandCount` gives) and raises `isaMinor` to what they use.
+    private func noteISA(_ ops: UnsafeMutablePointer<Int32>, _ n: Int) {
+        var pc = 0
+        while pc < n {
+            guard let op = JOp(rawValue: UInt8(truncatingIfNeeded: ops[pc])) else { return }
+            var m = UInt16(justISAOpMinor[Int(op.rawValue)])
+            var what = "\(op)"
+            let family: Int? = op == .pattern ? 0 : op == .classOp ? 1 : op == .asyncOp ? 2 : op == .evalOp ? 3 : nil
+            if let f = family, pc + 1 < n {
+                let sub = Int(ops[pc + 1]), table = justISASubOpMinor[f]
+                if sub >= 0, sub < table.count, UInt16(table[sub]) > m { m = UInt16(table[sub]); what += " \(sub)" }
+            }
+            if m > isaMinor { isaMinor = m; isaNewest = [] }
+            if m == isaMinor, m > 0, isaNewest.count < 8, !isaNewest.contains(what) { isaNewest.append(what) }
+            pc += 1 + justOperandCount(op)
+        }
+    }
+
+    /// The minor whose predefined atom table this build's ids need (the writer's ids are all of this build's table).
+    var atomISAMinor: UInt16 {
+        let n = UInt32(justPredefinedAtomCount)
+        return UInt16(justISAAtomCountAtMinor.firstIndex { $0 >= n } ?? justISAAtomCountAtMinor.count - 1)
+    }
+
     // MARK: The file
 
     /// The finished file. Call after `add(entry, entryOfSecondCompile)`: the entry is the last code.
@@ -297,7 +329,8 @@ nonisolated final class JustBCImageBuilder {
         var w = JustBCWriter(capacity: justBCHeaderSize + records.bytes.count + (includeSource ? sourceBytes.count : 0) + names.count * 16)
         var hd = JustBCHeader()
         hd.flags = (strict ? JustBCFlag.strict : 0) | (includeSource ? JustBCFlag.hasSource : 0) | (isModule ? JustBCFlag.isModule : 0)
-        hd.identity = justBytecodeIdentity
+        hd.isaMajor = justISAMajor
+        hd.isaMinor = max(isaMinor, atomISAMinor)
         hd.passes = justBCPassBits(hA.pointee.lowerFlags)
         hd.predefinedAtoms = predefined
         hd.sourceHash = justBCSourceHash(sourceBytes)

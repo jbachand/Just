@@ -2,6 +2,52 @@
 
 Notable changes to Just. Versions will follow semantic versioning once the first one is tagged.
 
+## 0.3.0
+
+No tag yet; the API can still change.
+
+### Bytecode files are tied to an instruction set version, not an engine build
+
+- A `.justbc` file now records the version of Just's instruction set it needs (`major.minor`) and the release that
+  wrote it, instead of a hash of the engine's source (container format 3). Any build with the same major and the
+  same or a newer minor runs it, so engine fixes, speedups and new instructions no longer break existing files.
+  Files written by 0.2.0 keep loading (read as instruction set 1.0); files of 0.1.0 do not.
+- A file a build cannot run (another instruction set, or a compiler release recalled for writing wrong code) runs
+  from the source stored in it. `JustRuntime.bytecodeSourceFallbacks` and `lastBytecodeFallback` report it. Only a
+  file with its source stripped throws.
+- New: `JustBytecode.isa`, `Info.isa`, `Info.compilerVersion`, `Info.incompatibility`, `CompileOptions.targetISA`
+  and `just --compile --target-isa`. `JustBytecodeError.engineMismatch` is replaced by `.isaMismatch`,
+  `.compilerRecalled` and `.unknownBuild`. Removed: `JustBytecode.engineIdentity` and `Info.engineIdentity`
+  (Kotlin: `JustBytecode.isa` replaces `engineIdentity`; C: `just_bytecode_isa` replaces
+  `just_bytecode_engine_identity`).
+
+### Android: a smaller library, every language
+
+- `libJustAndroid.so` is 38 MB instead of 66.6 MB (14.7 MB instead of 26.2 MB compressed). Foundation on Android
+  links ICU with the data of every locale; the library now links a trimmed table instead (English, plus what is not
+  per-locale: Unicode properties, normalization, time zone rules, plural and numbering rules, break rules). Build
+  with `JUST_ICU_LOCALES=fr,de` to add languages, or `JUST_ICU_LOCALES=all` for the full table.
+- Other languages come from the phone: at load the library maps the ICU data file Android already ships for its
+  own `android.icu`, so `Intl` and `toLocaleString` format and sort every locale the phone has, with the phone's
+  locale and time zone data. Nothing extra ships. A missing, unreadable or unrecognized file falls back to
+  English; Android 9 has no such file and is English only. `JUST_ICU_SYSTEM=0` turns it off.
+
+### Fixes (Kotlin and the C ABI)
+
+- Minified apps: R8 renamed the methods the native library calls by name (`JustFunction.call`,
+  `JustConsole.message`, `JsonCallback.invoke`), the `native` methods and the exception classes, so the first call
+  into Just failed with `UnsatisfiedLinkError`. Add `android/consumer-rules.pro` to the app's ProGuard files. The
+  library now looks these up once, when it loads.
+- Strings: text crossed JNI as "modified UTF-8" without a length, so it stopped at the first U+0000 and characters
+  outside the Basic Multilingual Plane (emoji) were encoded wrongly, which CheckJNI aborts on. The glue now converts
+  UTF-16 to standard UTF-8 itself and passes lengths, both ways: eval results and source, function arguments and
+  results, console text, error messages, bytecode, JustSDK. New C functions with byte counts: `just_eval_n`,
+  `just_eval_bytecode_n`, `just_compile_n`, `just_register_function_n`, `just_set_console_n`, `just_sdk_evaluate_n`.
+- `WebSDK.close()` / `WebSDKHost.close()` while another thread was inside `evaluate`, `call` or `load` freed the
+  native object that call was still using. Running calls are now counted: `close()` begins closing the page at
+  once (`just_sdk_end`), the call returns or throws `WebSDKException`, and the object is freed when it does.
+  `close()` never waits, so a callback may call it.
+
 ## 0.2.0
 
 No tag yet; the API can still change.

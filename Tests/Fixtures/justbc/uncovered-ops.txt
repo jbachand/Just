@@ -1,0 +1,74 @@
+# Ops no file of the newest release in Tests/Fixtures/justbc uses (FrozenBytecodeTests.testOpCoverage).
+# Reach an op from src/ and take it off this list; a new op must be reached or listed here.
+
+# Quickened forms: the VM rewrites a generic op into these at run time, so a file never holds them.
+getFieldIn
+getFieldBIn
+getLocFieldIn
+getField2In
+getField2Proto
+putFieldIn
+putFieldBIn
+getArgFieldIn
+getFieldALen
+getFieldBALen
+getLocFieldALen
+getArgFieldALen
+getField2Out
+getField2Str
+arithLL2Li
+incCmpBri
+cmpLocImmBri
+cmpArgImmBri
+incLtBri
+rbini
+rbinLLi
+rbinLKi
+rbinAKi
+raddLLi
+rsubLLi
+randLLi
+rorLLi
+rxorLLi
+rshlLLi
+rsarLLi
+raddLKi
+rsubLKi
+randLKi
+rorLKi
+rxorLKi
+rshlLKi
+rsarLKi
+rmulLLi
+rmulLKi
+arithLC2Ld
+callMethodJ
+callMethodPush
+callMethodN
+callJ
+forwardCallMethod
+forwardApplyMethod
+forwardBoundCall
+forwardBoundMethod
+
+# Interrupt polling: written into code in memory when a poll is requested.
+pollInterrupt
+pollBackEdge
+
+# IR only: never in emitted code.
+tryBegin
+tryEnd
+
+# Not reached by the corpus yet.
+nop
+setArg
+getLocCheck
+addLoc
+not
+perm3
+swap
+insert3
+toStr
+concatStr
+getByVal2
+newTargetOp

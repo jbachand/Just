@@ -27,9 +27,12 @@ swift test --skip-build --filter '^JustTests\.'
 
 ## Rules for particular areas
 
-- **Parser, compiler, lowering passes, VM, bytecode writer or loader.** After any edit, run
-  `Scripts/update_just_bytecode_identity.sh`. It regenerates the engine identity stored in bytecode files;
-  `BytecodeTests.testIdentityIsCurrent` fails when it is stale.
+- **Instructions (`VM/JustOps.swift`), sub-op tables or the atom table.** `.justbc` files depend on them. Run
+  `Scripts/just_isa.py` and change `docs/isa/VERSION` as it says: adding something needs a new minor version,
+  changing or removing something a new major version, which stops every older file from loading. Prefer adding a
+  new instruction to changing an existing one. `ISAManifestTests` fails when the manifest is stale, and
+  `FrozenBytecodeTests` runs the files earlier releases wrote (`Tests/Fixtures/justbc`), which must give the same
+  results as their source. Other compiler and VM changes need nothing.
 - **Public API (`Sources/Just/API`).** Update `API.md` and, if the change affects a sample, the sample in both the
   document and `Tests/JustTests/DocSamplesTests.swift`. Every code sample in the documentation must be in that test
   file and pass. State the ownership of every new parameter and result (borrowed, owned or consumed) in the doc

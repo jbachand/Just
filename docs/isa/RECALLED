@@ -1,0 +1,2 @@
+# Compiler releases whose .justbc files every later engine refuses (JustBytecodeError.compilerRecalled), because they
+# wrote wrong code. One per line: <major.minor.patch> <why>. Run Scripts/just_isa.py after editing.

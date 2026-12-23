@@ -42,7 +42,7 @@ let package = Package(
         ),
         .executableTarget(
             name: "just-cli",
-            dependencies: ["Just"],
+            dependencies: ["Just", .target(name: "JustICUData", condition: .when(platforms: [.android]))],
             path: "Sources/just-cli",
             swiftSettings: [
                 .unsafeFlags(["-enforce-exclusivity=unchecked"], .when(configuration: .release)),
@@ -59,9 +59,11 @@ let package = Package(
             path: "Sources/just-sdk"
         ),
         .target(name: "JustOSShim", path: "Sources/JustOSShim"),
+        // Android: the trimmed ICU data table (Scripts/android/icu_data.py), linked in place of Foundation's full one.
+        .target(name: "JustICUData", path: "Sources/JustICUData", exclude: ["icu-data", ".gitignore"]),
         .target(
             name: "JustC",
-            dependencies: ["Just", "JustSDK"],
+            dependencies: ["Just", "JustSDK", .target(name: "JustICUData", condition: .when(platforms: [.android]))],
             path: "Sources/JustC",
             swiftSettings: [
                 .unsafeFlags(["-enforce-exclusivity=unchecked"], .when(configuration: .release)),

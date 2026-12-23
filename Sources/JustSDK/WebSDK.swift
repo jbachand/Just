@@ -576,7 +576,8 @@ nonisolated public final class WebSDK: @unchecked Sendable {
             let loaded: Bool = try await perform { [self] done in
                 let c = ctx!
                 do {
-                    // Refused before anything runs when the file is not this engine build's (then: the source).
+                    // A file of another instruction set runs the source stored in it; a stripped one is refused
+                    // before anything runs (then: `source`).
                     let value = try c.eval(bytecode: data, filename: file.lastPathComponent)
                     if value.isException { emit(.error(takeScriptError())) } else { c.release(value) }
                     done(.success(true))
@@ -585,7 +586,7 @@ nonisolated public final class WebSDK: @unchecked Sendable {
                 }
             }
             if loaded { return }
-            guard let source else { throw WebSDKError.scriptLoadFailed("\(file.path) (bytecode not loadable by this engine build)") }
+            guard let source else { throw WebSDKError.scriptLoadFailed("\(file.path) (bytecode not runnable by this build and no source)") }
             return try await run(WebSDKScript(.file(source), attributes: script.attributes))
         }
         let attributes = WebSDKValue.object(script.attributes.mapValues { .string($0) }).json

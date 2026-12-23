@@ -17,7 +17,8 @@ nonisolated func cliBytecodeMain(_ arguments: [String]) -> Int32? {
             print("file            \(path)")
             print("script name     \(i.filename)")
             print("format version  \(i.formatVersion)")
-            print("engine build    \(String(i.engineIdentity, radix: 16))\(i.isCompatible ? " (this build)" : " (NOT this build: \(String(JustBytecode.engineIdentity, radix: 16)))")")
+            print("instruction set \(i.isa)\(i.isCompatible ? " (this build runs \(JustBytecode.isa))" : " (NOT runnable here: \(i.incompatibility.map { "\($0)" } ?? JustBytecode.isa))")")
+            print("compiler        \(i.compilerVersion)")
             print("strict          \(i.strict)")
             print("functions       \(i.functionCount)")
             print("names           \(i.nameCount)")
@@ -42,13 +43,14 @@ nonisolated func cliBytecodeMain(_ arguments: [String]) -> Int32? {
         case "--strict": options.strict = true
         case "--strip-source": options.includeSource = false
         case "--no-verify": options.verify = false
+        case "--target-isa": guard let v = args.first else { return fail("--target-isa needs major.minor") }; options.targetISA = v; args.removeFirst()
         default:
             if a.hasPrefix("-") { return fail("unknown flag \(a)") }
             guard input == nil else { return fail("one input file at a time") }
             input = a
         }
     }
-    guard let input else { return fail("usage: just --compile <file.js> [-o out.justbc] [--name <url>] [--strict] [--strip-source] [--no-verify]") }
+    guard let input else { return fail("usage: just --compile <file.js> [-o out.justbc] [--name <url>] [--strict] [--strip-source] [--no-verify] [--target-isa <major.minor>]") }
     guard let source = readSource(input) else { return fail("cannot read \(input)") }
     options.filename = name ?? input
     // The CLI's pass switches (JUST_BORROW / FUSE / ESCAPE / REGISTER) apply to a compile as they do to a run.

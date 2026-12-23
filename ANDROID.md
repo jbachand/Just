@@ -16,7 +16,7 @@ and run it through JustSDK on both without parsing on the device.
 
 ```bash
 just --compile posthog-sdk.js        # on a Mac: writes posthog-sdk.justbc
-just --bc-info posthog-sdk.justbc    # "engine build 7c9e30ee38e04771 (this build)"
+just --bc-info posthog-sdk.justbc    # "instruction set 1.0 (this build runs 1.0)"
 ```
 
 | | iOS / macOS (Swift) | Android (Kotlin) |
@@ -32,11 +32,9 @@ emulator. Both give the same lodash result, the same PostHog distinct id and the
 intercepted capture requests. A file compiled on the device through `JustBytecode.compile` is byte-identical to the
 Mac's.
 
-**Why it works.** A `.justbc` file loads only on an engine with the same bytecode
-identity: a hash over `Sources/Just/{Parser,Compiler,Lower,VM,Bytecode}` plus `Runtime/Code.swift`,
-`AtomTable.generated.swift`, `GlobalBindings.swift`, `TemplateObjects.swift`
-(`Scripts/update_just_bytecode_identity.sh`). Android compiles the very same files, so both platforms have the same
-identity. Two Darwin-only details inside them are handled outside them:
+**Why it works.** A `.justbc` file is tied to the Just instruction set version (`JustBytecode.isa`), not to one
+engine build, and Android runs the same instruction set from the same sources. Two Darwin-only details in the VM
+are handled outside it, and neither changes what any instruction means:
 
 - `VM/JustVM.swift` and `VM/Poll.swift` `import os` (for `os_unfair_lock`). Instead of editing them, the Android
   build aliases the module: `-module-alias os=JustOSShim` (`Package.swift`, Android only), where `Sources/JustOSShim`
@@ -46,21 +44,22 @@ identity. Two Darwin-only details inside them are handled outside them:
   `RangeError` (deep recursion through `forEach`, `sort`, `call`, `apply`, getters, `toJSON`, `join`, `bind`,
   `replace`, proxies: checked on the main thread and on a 512 KB Kotlin thread).
 
-A new version of Just usually changes the identity: recompile the `.justbc` files
-with the matching CLI (or ship the `.js` as the fallback `source`, which runs when the file is from another build).
-`just --bc-info file.justbc` says whether a build can load it (exit status 1 when not).
+A later Just release keeps running the files as long as its instruction set has the same major version.
+`just --bc-info file.justbc` says whether a build can run it (exit status 1 when not); a file it cannot run runs from
+the source stored in it.
 
 ## Layers
 
 | Layer | Where | What |
 |---|---|---|
 | Engine | `Sources/Just`, `Sources/JustSDK` | The same sources as iOS, plus the platform shims below. |
-| C ABI | `Sources/JustC/JustC.swift` | `just_runtime_new`, `just_eval` (String or JSON result), `just_eval_bytecode`, `just_compile`, `just_bytecode_engine_identity`, `just_run_loop`, `just_register_function`, `just_set_console`, `just_string_free`, `just_runtime_free`, `just_version`. Usable from C, C++, Rust. |
-| C ABI, JustSDK | `Sources/JustC/JustSDKC.swift` | `just_sdk_host_new(configJSON)`, `just_sdk_load(host, scriptsJSON, page, ...)`, `just_sdk_evaluate`, `just_sdk_call`, `just_sdk_expose`, `just_sdk_add_message_handler`, `just_sdk_add_event_listener`, `just_sdk_dispatch_event`, `just_sdk_set_visible` / `_online`, `just_sdk_cookies`, `just_sdk_load_errors`, `just_sdk_close`. Values, events and request decisions cross as JSON. Every callback registration takes a release function that Just calls once nothing can call the callback any more. |
-| JNI glue | `Sources/JustJNI/JustJNI.c` | `Java_dev_just_*` over the C ABI; compiles to nothing off Android. Just's callback threads are attached to the JVM as daemon threads on first use. |
+| C ABI | `Sources/JustC/JustC.swift` | `just_runtime_new`, `just_eval` (String or JSON result), `just_eval_bytecode`, `just_compile`, `just_bytecode_isa`, `just_run_loop`, `just_register_function`, `just_set_console`, `just_string_free`, `just_runtime_free`, `just_version`. Usable from C, C++, Rust. Strings are UTF-8; the `_n` forms (`just_eval_n`, `just_eval_bytecode_n`, `just_compile_n`, `just_register_function_n`, `just_set_console_n`, `just_sdk_evaluate_n`) take and return byte counts, so text holding U+0000 crosses whole. |
+| C ABI, JustSDK | `Sources/JustC/JustSDKC.swift` | `just_sdk_host_new(configJSON)`, `just_sdk_load(host, scriptsJSON, page, ...)`, `just_sdk_evaluate`, `just_sdk_call`, `just_sdk_expose`, `just_sdk_add_message_handler`, `just_sdk_add_event_listener`, `just_sdk_dispatch_event`, `just_sdk_set_visible` / `_online`, `just_sdk_cookies`, `just_sdk_load_errors`, `just_sdk_end` (begin closing while another thread is still in a call), `just_sdk_close`. Values, events and request decisions cross as JSON. Every callback registration takes a release function that Just calls once nothing can call the callback any more. |
+| JNI glue | `Sources/JustJNI/JustJNI.c` | `Java_dev_just_*` over the C ABI; compiles to nothing off Android. Converts Java's UTF-16 to standard UTF-8 itself (JNI's "modified UTF-8" cuts at U+0000 and garbles emoji); lone surrogates become U+FFFD. Finds the Kotlin classes and methods it calls once, in `JNI_OnLoad`. Just's callback threads are attached to the JVM as daemon threads on first use. |
 | Kotlin | `android/kotlin/dev/just/JustRuntime.kt`, `android/kotlin/dev/just/sdk/WebSDK.kt` | the API below |
 | Library | product `JustAndroid` | `libJustAndroid.so` (Swift runtime and Foundation linked statically) + the NDK's `libc++_shared.so`. |
-| Demo | `android/demo/Main.kt` | `run` (smoke), `calls N`, `bench F`, `aot F.justbc`, `compile SRC OUT`, `sdk DIR`, `thread F`. |
+| R8 rules | `android/consumer-rules.pro` | Keep rules for minified apps (below). |
+| Demo | `android/demo/Main.kt` | `run` (smoke), `calls N`, `bench F`, `aot F.justbc`, `compile SRC OUT`, `sdk DIR`, `thread F`, `strings` (U+0000 and emoji every way), `race` (close during evaluate / load, close from a callback). |
 
 ## Using it from Kotlin
 
@@ -85,10 +84,10 @@ a Kotlin exception inside a registered function becomes a JS `Error`; a JS throw
 ```kotlin
 val bytes = assets.open("app.justbc").readBytes()        // made by `just --compile app.js` on the Mac
 JustRuntime(JustRuntime.Scope.WINDOW).use { js ->
-    js.evalBytecode(bytes, "app.js")                      // throws JustException if the file is from another build
+    js.evalBytecode(bytes, "app.js")                      // a file of another instruction set runs its stored source
     js.runLoop()
 }
-JustBytecode.engineIdentity                               // "7c9e30ee38e04771"
+JustBytecode.isa                                          // "1.0"
 JustBytecode.compile(source, "app.js")                    // on the device; same bytes as the Mac CLI
 ```
 
@@ -116,6 +115,9 @@ sdk.setVisible(false)                                              // from your 
   on Just's background threads.
 - `WebSDKDecision.proceed`, `.block`, `.respond(status, body, headers)`, `.rewrite(url)` answer `onRequest`.
 - Android has no app-lifecycle hook here: call `setVisible` / `setOnline` yourself.
+- Every `WebSDK` / `WebSDKHost` method may be called from any thread. A `close()` while another thread is inside
+  `evaluate` or `load` (or from inside a callback) begins closing the page at once; that call then returns or throws
+  `WebSDKException`, and the native object is freed when it does. Calls after `close()` throw `IllegalStateException`.
 - `close()` returns at once, but the page still runs its `pagehide` handlers and gets up to 3 seconds for final
   beacons, so `onEvent`, `onRequest` and listeners can still be called after it. Their objects are released once
   the page has finished.
@@ -130,7 +132,11 @@ Checked with a minimal signed APK (no Gradle) on the emulator.
    off itself at the first heap; Just NaN-boxes pointers in 48 bits).
 4. `minSdk` 28; arm64-v8a only for now.
 5. Ship `.justbc` files (and their `.js` as fallback) in `assets/`.
-6. The libraries are built with 16 KB ELF alignment, as Android 15 devices with 16 KB pages need. Keep them
+6. Minified release builds (R8): add `android/consumer-rules.pro` to the app's `proguardFiles` (or, in an AAR that
+   wraps Just, to `consumerProguardFiles`). The native library finds the `native` methods, `JustFunction.call`,
+   `JustConsole.message`, `JsonCallback.invoke` and the two exception classes by name; without the rules R8 renames
+   them and the first call fails with `UnsatisfiedLinkError`. Checked with an R8-minified APK, with and without them.
+7. The libraries are built with 16 KB ELF alignment, as Android 15 devices with 16 KB pages need. Keep them
    uncompressed and page-aligned in the APK (`extractNativeLibs="false"`, `zipalign -p 16`), which the Android
    Gradle plugin does by default.
 
@@ -173,9 +179,49 @@ error" on the Mac). Build and test on the Mac with `--scratch-path .build-mac`.
 Gaps off Darwin: legacy multi-byte `TextDecoder` covers EUC-JP / ISO-2022-JP / Shift_JIS only (GBK, gb18030, Big5,
 EUC-KR give U+FFFD); `Intl.NumberFormat` unit style, `Intl.RelativeTimeFormat` and `Intl.ListFormat` are English;
 `Intl.Segmenter` word / sentence use simple rules instead of ICU's. JustSDK on Android has no automatic app-lifecycle
-hook (`followsAppLifecycle` is off). The library is
-large: 66 MB stripped, of which 38 MB is read-only data, mostly the ICU data that corelibs Foundation links in
-(jsc-android's `libjsc.so` is 20 MB).
+hook (`followsAppLifecycle` is off). `TextDecoder('euc-jp')` gives U+FFFD on Android (Shift_JIS and ISO-2022-JP
+work); not yet looked into.
+
+## Size
+
+`libJustAndroid.so` is 38 MB stripped (14.7 MB gzip -9); the 0.2.0 library was 66.6 MB (26.2 MB). Most of the
+difference is ICU's data table: corelibs Foundation links ICU with every locale's data (`icudt76_dat`, 34 MB). The
+build links a trimmed table instead (5.5 MB): `Scripts/android/icu_data.py` extracts the SDK's table from
+`lib_FoundationICU.a` and keeps everything that is not per-locale (Unicode properties, normalization, time zone rules
+and names, plural / numbering / day-period rules, supplemental data, the root collation, break rules), the Japanese
+legacy converters, and root + English in every tree; `Sources/JustICUData` defines the same symbol, so the linker
+does not pull ICU's own data object.
+
+- `JUST_ICU_LOCALES=fr,de,ja Scripts/android/build.sh` adds languages (all their regional variants); with
+  `en,fr,de,ja,zh,es` the table is 8.1 MB. `JUST_ICU_LOCALES=all` links the full table as before.
+- **Every other language comes from the phone.** Android ships all of its locale data in the file `android.icu`
+  reads (`/apex/com.android.i18n/etc/icu/icudtNNl.dat` on Android 11+, `com.android.runtime` on Android 10). When the
+  library loads, `Sources/JustICUData` maps that file copy-on-write, renames its items to this ICU's version (same
+  length, nothing copied) and adds it as ICU common data in front of the linked table. Taken from the phone: every
+  locale bundle (English too, because each tree's `pool.res` must come from the same file as the bundles that use
+  it), each tree's locale list, all of `coll/` (tailorings are built against their file's root collation) and the
+  time zone data (updated with the phone). Kept from the linked table, matching the ICU code: Unicode properties,
+  normalization, break rules, `supplementalData` (default calendars, so `th-TH` stays Buddhist as in Safari),
+  likely subtags, plural / numbering / day-period rules. ICU also skips a phone item whose format it does not
+  accept, so the linked table is the floor.
+- Result on the Android 15 emulator (ICU 75 data, CLDR 45): 14 languages format and sort natively (dates, currency,
+  compact numbers, plurals, display names, German / Swedish / pinyin collation). en-US prints the same as the full
+  table in all 34 probes. Other locales differ from Safari where CLDR 45 and 46 differ (`ja` has no space before the
+  weekday, `en-GB` no comma after it), which is also what `android.icu` and native apps on that phone print.
+- Also checked on Android 13 (ICU 70 data, CLDR 40): the same 14 languages work; en-US is unchanged.
+- **Android 9 (API 28, the minimum) gets English only**: it has no such file, so other locales are reported as
+  supported but format in English. So does any phone where the file is missing or unusable. Before anything is
+  written, the whole file is checked (ICU header, little-endian `CmnD`, table bounds, every name and offset inside the
+  file); a file that fails, cannot be opened, or that ICU refuses is not used and the linked table alone answers.
+  Checked with a garbage file, a truncated one, a bad magic, an out-of-range offset, a bad item count, a bad item
+  name, an empty file and an unreadable one: each runs and prints exactly what `JUST_ICU_SYSTEM=0` prints.
+- `JUST_ICU_SYSTEM=0` turns the phone's data off (linked table only); `JUST_ICU_DEBUG=1` logs what was mapped or why
+  not; `JUST_ICU_SYSTEM_FILE=<path>` uses another file in its place (for tests). The CLI uses the phone's data too when it runs on a device. `.justbc` files are unaffected (ICU data is
+  not part of the instruction set).
+- Left in the library: Just + JustSDK 7.1 MB, Swift runtime 4.8 MB, corelibs Foundation 8.4 MB, ICU code 2.7 MB,
+  networking (curl, OpenSSL, libxml2) 2.1 MB. The linker's `--gc-sections` removes nothing more.
+- The test APK (library + `libc++_shared.so` stored uncompressed, as Android 15 requires, plus three `.justbc` files)
+  is 49.2 MB, 18.7 MB gzip -9.
 
 ## Benchmark (2026-12-22)
 

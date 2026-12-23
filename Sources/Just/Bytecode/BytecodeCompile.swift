@@ -16,8 +16,9 @@ nonisolated public enum JustBytecode {
     public static let fileExtension = "justbc"
     /// Layout version of the container this build writes and reads.
     public static var formatVersion: UInt32 { justBCFormatVersion }
-    /// The engine build bytecode must come from to load here. A file from any other build is refused.
-    public static var engineIdentity: UInt64 { justBytecodeIdentity }
+    /// The instruction set this build writes and runs, "major.minor" (docs/isa/README.md). It runs a file whose
+    /// `Info.isa` has the same major and a minor no newer than this one.
+    public static var isa: String { justISAString }
 
     public struct CompileOptions: Sendable {
         /// Names the script in stacks and diagnostics (a URL for a web SDK). `eval(bytecode:filename:)` can replace it.
@@ -35,6 +36,10 @@ nonisolated public enum JustBytecode {
         public var includeSource = true
         /// Load the written file into a fresh heap and compare it with a direct compile before returning it.
         public var verify = true
+        /// The oldest instruction set the file must run on, "major.minor" (nil: this build's). `compile` throws
+        /// `.unsupported` when the script needs a newer op than that, so a file shared by apps on different Just
+        /// releases can be checked against the oldest one.
+        public var targetISA: String? = nil
         public init() {}
         public init(filename: String, strict: Bool = false) { self.filename = filename; self.strict = strict }
     }
@@ -42,9 +47,13 @@ nonisolated public enum JustBytecode {
     /// What a file says about itself (no runtime needed).
     public struct Info: Sendable, Equatable {
         public var formatVersion: UInt32
-        public var engineIdentity: UInt64
-        /// This build can load it.
+        /// The instruction set the file needs, "major.minor".
+        public var isa: String
+        /// The Just release that wrote it ("0.2.0").
+        public var compilerVersion: String
+        /// This build can load it (`incompatibility` says why not).
         public var isCompatible: Bool
+        public var incompatibility: JustBytecodeError?
         public var filename: String
         public var strict: Bool
         public var module: Bool
@@ -74,8 +83,11 @@ nonisolated public enum JustBytecode {
         try justBCWithBytes(data) { (p: UnsafeRawBufferPointer) throws(JustBytecodeError) -> Info in
             let hd = try JustBCHeader.read(p)
             let name = try JustBytecodeLoader.filename(p)
-            return Info(formatVersion: hd.formatVersion, engineIdentity: hd.identity,
-                        isCompatible: hd.identity == justBytecodeIdentity && Int(hd.predefinedAtoms) == justPredefinedAtomCount,
+            var why: JustBytecodeError? = nil
+            do throws(JustBytecodeError) { try justBCCheckISA(hd) } catch { why = error }
+            return Info(formatVersion: hd.formatVersion, isa: "\(hd.isaMajor).\(hd.isaMinor)",
+                        compilerVersion: hd.compiler == 0 ? "unknown" : justBCVersionString(hd.compiler),
+                        isCompatible: why == nil, incompatibility: why,
                         filename: name, strict: hd.flags & JustBCFlag.strict != 0,
                         module: hd.flags & JustBCFlag.isModule != 0,
                         hasSource: hd.flags & JustBCFlag.hasSource != 0, sourceLength: Int(hd.sourceLength),
@@ -86,7 +98,7 @@ nonisolated public enum JustBytecode {
         }
     }
 
-    /// Checks that this build can load the file: container, engine identity, checksum. Nothing is built.
+    /// Checks that this build can load the file: container, instruction set, checksum. Nothing is built.
     public static func validate(_ data: Data) throws(JustBytecodeError) {
         try justBCWithBytes(data) { (p: UnsafeRawBufferPointer) throws(JustBytecodeError) in _ = try JustBytecodeLoader.check(p) }
     }
@@ -103,6 +115,15 @@ nonisolated public enum JustBytecode {
         let builder = JustBCImageBuilder(heap: a.heap, pad: pad, includeSource: options.includeSource || options.module)
         try builder.add(a.code, b.code)
         if let m = a.module { try builder.addModule(m) }
+        if let t = options.targetISA {
+            let p = t.split(separator: ".").map { UInt16($0) }
+            guard p.count == 2, let tMajor = p[0], let tMinor = p[1] else { throw .unsupported("target instruction set \"\(t)\" (want major.minor)") }
+            let need = max(builder.isaMinor, builder.atomISAMinor)
+            guard tMajor == justISAMajor, need <= tMinor else {
+                let ops = builder.isaNewest.isEmpty ? "" : " (" + builder.isaNewest.joined(separator: ", ") + ")"
+                throw .unsupported("the script needs instruction set \(justISAMajor).\(need)\(ops), the target is \(t)")
+            }
+        }
         let file = Data(bytes.withUnsafeBufferPointer { builder.finish(filename: options.filename, strict: options.strict, sourceBytes: $0) })
         if options.verify { try verify(file, bytes, options) }
         return file
@@ -309,8 +330,28 @@ nonisolated extension JustContext {
     }
 
     /// The same over borrowed bytes (a memory-mapped file); they are not kept after the call returns.
+    ///
+    /// A file this build cannot run because of its version (another instruction set, a recalled compiler, a
+    /// format-2 file of an unreleased build) runs from the source text stored in it, compiled here, instead:
+    /// `JustRuntime.bytecodeSourceFallbacks` counts those and `lastBytecodeFallback` says why. Without stored
+    /// source (`--strip-source`) the error is thrown. Damaged files always throw.
     public func eval(bytecode p: UnsafeRawBufferPointer, filename: String? = nil) throws(JustBytecodeError) -> JustValue {
-        try eval(bytecode: p, filename: filename, mutedErrors: false)
+        do throws(JustBytecodeError) {
+            return try eval(bytecode: p, filename: filename, mutedErrors: false)
+        } catch {
+            switch error {
+            case .isaMismatch, .compilerRecalled, .unknownBuild:
+                guard let text = try JustBytecodeLoader.sourceText(p) else { throw error }
+                let hd = try JustBCHeader.read(p)
+                var name = filename ?? ""
+                if filename == nil { name = try JustBytecodeLoader.filename(p) }
+                runtime.bytecodeSourceFallbacks += 1
+                runtime.lastBytecodeFallback = error
+                return eval(source: text, filename: name, kind: hd.flags & JustBCFlag.strict != 0 ? .strict : .global)
+            default:
+                throw error
+            }
+        }
     }
 
     func eval(bytecode p: UnsafeRawBufferPointer, filename: String?, mutedErrors: Bool) throws(JustBytecodeError) -> JustValue {
@@ -344,6 +385,16 @@ nonisolated extension JustEngine {
                 try JustBytecodeLoader.load(p, heap: h, filename: filename)
             }
         } catch {
+            // As eval(bytecode:): a file of another instruction set runs the source stored in it.
+            switch error {
+            case .isaMismatch, .compilerRecalled, .unknownBuild:
+                if let text = try? justBCWithBytes(bytecode, { (p: UnsafeRawBufferPointer) throws(JustBytecodeError) in try JustBytecodeLoader.sourceText(p) }) ?? nil {
+                    FileHandle.standardError.write(Data("just: \(error.description); running the source stored in the file\n".utf8))
+                    let name = filename ?? (try? justBCWithBytes(bytecode, { (p: UnsafeRawBufferPointer) throws(JustBytecodeError) in try JustBytecodeLoader.filename(p) })) ?? "<bytecode>"
+                    return run(source: text, filename: name, shell: shell, loop: loop)
+                }
+            default: break
+            }
             return (nil, error.description, "")
         }
         justInstallMath(h)
