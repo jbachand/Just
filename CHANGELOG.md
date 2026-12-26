@@ -19,6 +19,13 @@ No tag yet; the API can still change. The instruction set is unchanged (1.0): `.
 - `JustContext.formSelectedOptions` gives a host the chosen options of a `<select>`.
 - `JustContext.recordPaintTiming` adds a `PerformancePaintTiming` entry for a paint the host made, and
   `JustContext.incumbentContext` tells a host callback which frame's script called it.
+- `JustContext.customElementDefinedHook` reports each `customElements.define`; custom elements the parser made are
+  upgraded.
+
+### For coding agents
+
+- `AGENTS.md`, `CLAUDE.md`, `docs/FIRST_PORT.md` and a Claude Code skill: how to choose between Just, JustSDK and
+  [HydraDOM](https://github.com/jbachand/HydraDOM), what does not work yet, and a first port from your own app.
 
 ### New for scripts in a page
 

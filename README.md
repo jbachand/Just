@@ -3,6 +3,20 @@
 Just: a JavaScript interpreter in pure Swift with Rust-style ownership. Faster than V8's and JavaScriptCore's
 interpreters, in less than half the memory.
 
+## Why Just
+
+- **Web SDKs and page scripts, native, with zero WebViews.** iOS, macOS and Apple Watch run them with no WebKit
+  and no JavaScriptCore in the app; Android runs them from Kotlin (experimental), from the same compiled file.
+- **Fast to start, small to keep.** Scripts precompiled at build time load 5 to 12 times faster than from source,
+  and the engine peaks at 33 MB on 38 real-world workloads, where V8 without its JIT needs 72 MB.
+- **Replace third-party native SDKs with their web tags.** Each runs in its own isolated page, and the app (Swift
+  or Kotlin) sees and decides every network request before it leaves the device.
+- **Standard JavaScript, no C++ bridge.** The engine is pure Swift with Foundation only; Kotlin reaches it through a
+  thin C and JNI layer in the same package.
+
+Using a coding agent? [AGENTS.md](AGENTS.md) tells it why and how to integrate Just, what does not work yet, and
+how to port one real thing from your own app as a first test ([docs/FIRST_PORT.md](docs/FIRST_PORT.md)).
+
 Just is a JavaScript interpreter written in Swift. It parses, compiles and runs JavaScript inside an app, with no
 JavaScriptCore and no JIT. Values are reference counted and freed when their last owner lets go; a cycle collector
 handles reference cycles. The only dependency is Foundation.
@@ -12,6 +26,7 @@ handles reference cycles. The only dependency is Foundation.
 - Command-line tools: `just` and `just-sdk`
 - Guides: [Getting started](GETTING_STARTED.md), [API reference](API.md), [JustSDK](SDK.md),
   [bytecode files](docs/JUST_BYTECODE.md), [Android and Kotlin](ANDROID.md)
+- For coding agents: [AGENTS.md](AGENTS.md), [first port](docs/FIRST_PORT.md)
 - [Contributing](CONTRIBUTING.md), [Security](SECURITY.md), [Changelog](CHANGELOG.md)
 
 ## Status
