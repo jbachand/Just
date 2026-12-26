@@ -16,7 +16,7 @@ handles reference cycles. The only dependency is Foundation.
 
 ## Status
 
-Version 0.3.0, not tagged yet. The API can still change between commits.
+Version 0.4.0, not tagged yet. The API can still change between commits.
 
 What it is:
 

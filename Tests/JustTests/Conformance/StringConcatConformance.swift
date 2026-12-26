@@ -4,7 +4,7 @@
 // Long `s += x` results are kept in an append buffer (JeffJSStringBuffer) so
 // building a string is O(n). The concat fast path used to append into the
 // left operand's buffer whenever it was one, which changed that string for
-// every other holder: `var b = a; b += 'z'` also grew `a`, and netflix's
+// every other holder: `var b = a; b += 'z'` also grew `a`, and a page's
 // emotion serializer, which returns `{styles: l}` and later computes
 // `n.styles + ";"`, grew the cached style text on every render, so its class
 // hashes never matched the server's (1,397 insertRule calls instead of 15).

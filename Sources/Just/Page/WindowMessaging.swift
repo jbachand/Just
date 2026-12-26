@@ -1,4 +1,4 @@
-// HTML cross-document messaging between the windows admitted to one same-origin frame tree.
+// HTML cross-document messaging between the windows of one frame tree, same-origin or not.
 
 private nonisolated struct JustWindowMessageEndpoint {
     let realm: UInt8
@@ -10,7 +10,9 @@ private nonisolated struct JustWindowMessageEndpoint {
         let window = justHostWindow(realm)
         self.realm = realm.pointee.index
         identity = ObjectIdentifier(window)
-        origin = window.frameEmbedding?.cookieURL.flatMap { WHATWGURL.parse($0)?.origin } ?? window.current.origin
+        // A sandboxed frame's opaque origin is "null" (FrameElements configureCrossOriginFrame(opaqueOrigin:)).
+        origin = window.opaqueOrigin && !justFrameOpaqueOriginLegacy ? "null"
+            : window.frameEmbedding?.cookieURL.flatMap { WHATWGURL.parse($0)?.origin } ?? window.current.origin
         top = window.frameEmbedding?.top ?? self.realm
     }
 
@@ -48,7 +50,7 @@ private nonisolated final class JustWindowMessageTask {
         switch filter {
         case .any: break
         case .incumbent:
-            guard sourceRealm == targetRealm || source.origin == target.origin else { return }
+            guard justRealmsShareOrigin(h, sourceRealm, targetRealm) else { return }
         case .origin(let required):
             guard required != "null", target.origin == required else { return }
         }
@@ -58,7 +60,8 @@ private nonisolated final class JustWindowMessageTask {
         defer {
             if h.pointee.realm != saved, h.pointee.realms[Int(savedIndex)] == saved { justEnterRealm(h, saved) }
         }
-        let sourceValue = JustValue.obj(sourceRealm.pointee.global)
+        let sourceValue = justWindowReference(h, viewer: targetRealm, target: sourceRealm)
+        defer { justFree(h, sourceValue) }
         guard let (event, impl) = justMakeDeliveredMessageEvent(h, data, origin: source.origin, source: sourceValue)
         else { return }
         justEventDispatch(h, target: .obj(targetRealm.pointee.global), event: event, impl)
@@ -76,7 +79,8 @@ private nonisolated func justWindowMessageConnected(_ h: JustHeapPtr, _ initial:
         guard let frame = justActiveFrameEmbedding(h, realm.pointee.global), let element = frame.element,
               let parent = h.pointee.realms[Int(frame.parent)],
               let host = justHostStateIfAny(parent)?.page?.frameHost,
-              let active = host.sameOriginContext(for: element), active.h == h, active.realm == realm else { return false }
+              let active = frame.crossOrigin ? host.crossOriginContext(for: element) : host.sameOriginContext(for: element),
+              active.h == h, active.realm == realm else { return false }
         realm = parent
     }
     return false
@@ -87,8 +91,7 @@ private nonisolated func justWindowMessageCanReach(_ h: JustHeapPtr, _ source: J
                                                    _ targetRealm: JustRealmPtr) -> Bool {
     guard source.top == target.top, justWindowMessageConnected(h, sourceRealm, top: source.top) else { return false }
     if sourceRealm == targetRealm { return true }
-    return source.origin != "null" && source.origin == target.origin
-        && justWindowMessageConnected(h, targetRealm, top: target.top)
+    return justWindowMessageConnected(h, targetRealm, top: target.top)
 }
 
 private nonisolated let justWindowMessageTaskKind: UInt16 = 0x1903

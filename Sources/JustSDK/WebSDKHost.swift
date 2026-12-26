@@ -81,14 +81,14 @@ nonisolated public enum WebSDKError: Error, CustomStringConvertible {
 nonisolated public final class WebSDKHost: @unchecked Sendable {
 
     /// The version of this package (part of the default User-Agent).
-    public static let version = "0.3"
+    public static let version = "0.4"
 
     public struct Configuration: Sendable {
         /// The app's name and version, as the default User-Agent states them.
         public var appName: String
         public var appVersion: String
         /// The User-Agent of every request and of `navigator.userAgent`. nil = an honest default naming Just, the OS
-        /// and the app: `Mozilla/5.0 (iOS 18.2) Just/0.3 MyApp/3.1`. This runtime is not a browser and does not
+        /// and the app: `Mozilla/5.0 (iOS 18.2) Just/0.4 MyApp/3.1`. This runtime is not a browser and does not
         /// claim to be one; set this to your app's own UA string, not to a browser's.
         public var userAgent: String?
         /// `navigator.languages`.

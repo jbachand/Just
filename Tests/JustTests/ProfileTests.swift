@@ -35,7 +35,7 @@ final class ProfileTests: XCTestCase {
         let core: Set<String> = ["TextDecoder", "TextEncoder", "EventTarget", "Event", "CustomEvent", "AbortController",
                                  "AbortSignal", "MessageChannel", "MessagePort", "MessageEvent", "BroadcastChannel",
                                  "Performance", "PerformanceTiming", "PerformanceEntry", "PerformanceMark", "PerformanceMeasure",
-                                 "PerformanceResourceTiming", "PerformanceNavigationTiming",
+                                 "PerformanceResourceTiming", "PerformanceNavigationTiming", "PerformancePaintTiming",
                                  "PerformanceObserver", "PerformanceObserverEntryList", "Crypto", "CryptoKey",
                                  "SubtleCrypto", "URL", "URLSearchParams", "DOMException", "console",
                                  "Worker", "WorkerGlobalScope", "DedicatedWorkerGlobalScope", "WorkerLocation",

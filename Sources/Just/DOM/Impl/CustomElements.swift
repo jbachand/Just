@@ -1,3 +1,5 @@
+import Foundation
+
 // Autonomous custom elements in the Window's registry (HTML §4.13).
 private nonisolated let justCustomCallbackNames: [StaticString] = [
     "connectedCallback", "disconnectedCallback", "adoptedCallback", "attributeChangedCallback"
@@ -152,6 +154,36 @@ nonisolated func justCustomConnected(_ h: JustHeapPtr, _ root: JustHostNode) {
     }
 }
 
+/// HTML "create an element for a token" with a definition (§13.2.6.1, "will execute script"): the parser's elements
+/// whose name has a definition are upgraded. The app's parser builds the tree without the runtime, so they are found
+/// when its insertions are replayed (`justScriptNoteParserInsertions`, before each parser-inserted script and when
+/// parsing finishes): an element defined before it was parsed is constructed (its shadow root attached, its
+/// callbacks run) before the next script sees it. Before, only `define()` after the parse (or a script insertion)
+/// upgraded, so such elements were never constructed. `JUST_CUSTOM_PARSER_UPGRADE_LEGACY=1` = old;
+/// `JUST_CUSTOM_PARSER_UPGRADE_DEBUG=1` prints each upgrade.
+nonisolated let justCustomParserUpgradeLegacy = ProcessInfo.processInfo.environment["JUST_CUSTOM_PARSER_UPGRADE_LEGACY"] == "1"
+nonisolated let justCustomParserUpgradeDebug = ProcessInfo.processInfo.environment["JUST_CUSTOM_PARSER_UPGRADE_DEBUG"] == "1"
+
+/// `JustContext.customElementDefinedHook` (HostDOM.swift): `JUST_CUSTOM_DEFINED_HOOK_LEGACY=1` = never called.
+nonisolated let justCustomDefinedHookLegacy = ProcessInfo.processInfo.environment["JUST_CUSTOM_DEFINED_HOOK_LEGACY"] == "1"
+
+nonisolated func justCustomParserUpgradesWanted(_ h: JustHeapPtr) -> Bool {
+    !justCustomParserUpgradeLegacy && justCustomRegistryIfAny(h)?.definitions.isEmpty == false
+}
+
+nonisolated func justCustomParserCreated(_ h: JustHeapPtr, _ nodes: [JustHostNode]) {
+    guard let registry = justCustomRegistryIfAny(h), !registry.definitions.isEmpty else { return }
+    if justCustomParserUpgradeDebug { print("[JustCustomElements] parser-created check \(nodes.map { $0.justLocalName }) cur=\(justDOMCurrentDocument(h) != nil)") }
+    registry.scope {
+        for node in nodes where node.justKind == .element && justDOMIsHTML(node) && node.justLocalName.contains("-") {
+            guard let record = registry.definitions[node.justLocalName], justCustomBox(h, node)?.customElement == nil,
+                  justDOMCurrentDocument(h) === node.justOwnerDocument else { continue }
+            if justCustomParserUpgradeDebug { print("[JustCustomElements] parser-created <\(node.justLocalName)> upgraded") }
+            registry.enqueue { _ = justCustomUpgrade(h, record, node, synchronousCreation: false) }
+        }
+    }
+}
+
 nonisolated func justCustomAdopted(_ h: JustHeapPtr, _ root: JustHostNode, oldDocument: JustHostNode, newDocument: JustHostNode) {
     guard justCustomElementsDefined(h) || justDOMEventPage(h, for: oldDocument)?.customElements?.hasElements == true else { return }
     for node in justCustomTree(root) {
@@ -270,6 +302,10 @@ nonisolated func justImpl_CustomElementRegistry_define(_ h: JustHeapPtr, _: Unsa
     if let promise = registry.pending.removeValue(forKey: name) {
         justPromiseResolveWith(h, promise.objPtr, constructor)
         justFree(h, promise)
+    }
+    if !justCustomDefinedHookLegacy, let hook = justHostStateIfAny(h.pointee.realm)?.page?.customElementDefinedHook {
+        if justCustomParserUpgradeDebug { print("[JustCustomElements] defined <\(name)> reported to the host") }
+        hook(name)
     }
     if let document = justDOMCurrentDocument(h) {
         registry.scope {

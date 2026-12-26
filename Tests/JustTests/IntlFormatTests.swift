@@ -116,7 +116,7 @@ final class IntlFormatTests: XCTestCase {
     }
 
     func testScientificEngineeringAndUnits() {
-        // reddit's feature test: scientific + unit long
+        // a page's feature test: scientific + unit long
         XCTAssertEqual(num("en", ["style": str("unit"), "unit": str("bit"), "unitDisplay": str("long"), "notation": str("scientific")], 1e4), "1E4 bits")
         XCTAssertEqual(num("en", ["notation": str("scientific")], 12345), "1.235E4")
         XCTAssertEqual(num("en", ["notation": str("engineering")], 12345), "12.345E3")

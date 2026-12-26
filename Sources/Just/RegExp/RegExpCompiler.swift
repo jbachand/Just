@@ -339,7 +339,7 @@ private nonisolated final class RECompiler {
             return RegExpCompileResult(bytecode: [], error: err)
         }
 
-        // Write header (5 bytes: 2-byte flags, 1-byte capture count, 2-byte bc length).
+        // Write header (7 bytes: 2-byte flags, 1-byte capture count, 4-byte bc length).
         var headerFlags = flags
         if hasNamedGroups { headerFlags.insert(.named) }
         let flagsRaw = UInt16(headerFlags.rawValue & 0xFFFF)
@@ -347,11 +347,13 @@ private nonisolated final class RECompiler {
         bc.code[1] = UInt8((flagsRaw >> 8) & 0xFF)
         bc.code[2] = UInt8(captureCount & 0xFF)
         let bcLen = bc.count - regExpHeaderSize
-        if bcLen > 0xFFFF || captureCount > 255 {
+        if bcLen > regExpMaxBytecodeLength || captureCount > 255 {
             return RegExpCompileResult(bytecode: [], error: "regular expression too large")
         }
         bc.code[3] = UInt8(bcLen & 0xFF)
         bc.code[4] = UInt8((bcLen >> 8) & 0xFF)
+        bc.code[5] = UInt8((bcLen >> 16) & 0xFF)
+        bc.code[6] = UInt8((bcLen >> 24) & 0xFF)
 
         // Append group names if named groups exist.
         if hasNamedGroups {

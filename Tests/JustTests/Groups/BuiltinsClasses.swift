@@ -33,7 +33,7 @@ extension JustTestRunner {
             seen && r.source === 'a<mem>b' && String(r) === '/a<mem>b/'
             """, expect: true)
         // \xNN escapes above 0x7F must be UTF-8 encoded into the literal buffer
-        // (a raw byte made the whole literal decode to "": threes.day's 347 KB
+        // (a raw byte made the whole literal decode to "": a page's 347 KB
         // JSON literal with \xe1 evaluated to an empty string).
         evalCheckStr(ctx, "'a\\xe1b'", expect: "a\u{e1}b")
         evalCheckStr(ctx, "`q\\xe4` + '\\x41'", expect: "q\u{e4}A")

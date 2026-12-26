@@ -12,9 +12,51 @@ nonisolated func justDOMThrowBadSelector(_ h: JustHeapPtr) -> JustValue {
     justThrowDOMException(h, "SyntaxError", justDOMTextBadSelector)
 }
 
+/// FORM-FACTS: a selector call on Just's live tree sees the page's form control state. The live tree keeps a
+/// control's content attributes and the page keeps its checkedness, selectedness and value (`JustFormsState`), so
+/// without this `:checked` / `:placeholder-shown` / `:indeterminate` matched the attributes, where WebKit matches the
+/// state. Other hosts answer from their own trees (the app's DOMNode holds the state in its attributes).
+/// `JUST_LIVETREE_FORM_FACTS_LEGACY=1` = the attributes; `JUST_LIVETREE_FORM_FACTS_DEBUG=1` prints each answer.
+nonisolated func justDOMWithFormFacts<T>(_ h: JustHeapPtr, _ node: JustHostNode, _ body: () -> T) -> T {
+    guard let live = node as? JustLiveHostNode, !live.id.isNone, !JustLiveTree.formFactsLegacy else { return body() }
+    let tree = live.tree
+    return tree.withFormFacts({ id, query in
+        guard let n = tree.hostNode(for: id) else { return -1 }
+        let f = justDOMFormFact(justDOMPage(h).forms, n, query)
+        if JustLiveTree.formFactsDebug { print("[JustLiveTree] form fact \(justFormTag(n)) q=\(query) -> \(f)") }
+        return f
+    }, body)
+}
+
+/// One form fact for the selector matcher (`JustFormQuery`): 1 / 0, or -1 when the node is not such a control.
+nonisolated func justDOMFormFact(_ st: JustFormsState?, _ n: JustHostNode, _ query: UInt32) -> Int32 {
+    let tag = justFormTag(n)
+    switch query {
+    case JustFormQuery.checked:
+        if tag == "input" { return justFormCheckedness(st, n) ? 1 : 0 }
+        if tag == "option" {
+            // Selectedness with the select's rules (a single select with none selected shows its first option).
+            if let sel = justFormSelectOf(n) {
+                let key = n.justStateKey
+                return justFormSelectedOptions(st, sel).contains { $0 === n || $0.justStateKey == key } ? 1 : 0
+            }
+            return justFormSelectedness(st, n) ? 1 : 0
+        }
+        return -1
+    case JustFormQuery.valueEmpty:
+        if tag == "input" { return justFormInputValue(st, n).isEmpty ? 1 : 0 }
+        if tag == "textarea" { return justFormTextareaRaw(st, n).isEmpty ? 1 : 0 }
+        return -1
+    case JustFormQuery.indeterminate:
+        return tag == "input" ? ((st?.entry(n)?.indeterminate ?? false) ? 1 : 0) : -1
+    default:
+        return -1
+    }
+}
+
 /// Matches under `root` in tree order, nil with an exception pending.
 nonisolated func justDOMQuery(_ h: JustHeapPtr, _ root: JustHostNode, _ selectors: String, firstOnly: Bool) -> [JustHostNode]? {
-    switch root.justQuerySelectorAll(selectors, firstOnly: firstOnly) {
+    switch justDOMWithFormFacts(h, root, { root.justQuerySelectorAll(selectors, firstOnly: firstOnly) }) {
     case .nodes(let n): return n
     case .invalid: justDOMThrowBadSelector(h); return nil
     case .unsupported: justThrowDOMException(h, "NotSupportedError", justDOMTextNotSupported); return nil
@@ -35,7 +77,7 @@ nonisolated func justDOMQuerySelectorAll(_ h: JustHeapPtr, _ root: JustHostNode,
 nonisolated func justDOMMatches(_ h: JustHeapPtr, _ el: JustHostNode, _ selectors: String) -> Bool? {
     // Validity first (an invalid selector throws even when nothing could match).
     if case .invalid = el.justQuerySelectorAll(selectors, firstOnly: true) { justDOMThrowBadSelector(h); return nil }
-    guard let m = el.justMatches(selectors) else {
+    guard let m = justDOMWithFormFacts(h, el, { el.justMatches(selectors) }) else {
         justThrowDOMException(h, "NotSupportedError", justDOMTextNotSupported); return nil
     }
     return m

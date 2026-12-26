@@ -4,6 +4,13 @@ nonisolated public enum JustCanvasCommand: Sendable {
     case reset, save, restore
     case lineDash([Double]), lineDashOffset(Double)
     case path(JustCanvasPathCommand, [Double])
+    /// Fill, stroke or clip (the command) a Path2D. The context's own current path is not touched.
+    case pathObject([JustCanvasPathSegment], JustCanvasPathCommand)
+    case lineCap(String), lineJoin(String), miterLimit(Double)
+    case composite(String), imageSmoothing(Bool)
+    case shadowColor(String), shadowBlur(Double), shadowOffsetX(Double), shadowOffsetY(Double)
+    /// A pattern the host registered (`canvasCreatePattern`) with its CanvasPattern.setTransform matrix.
+    case fillStylePattern(Int, JustCanvasTransform), strokeStylePattern(Int, JustCanvasTransform)
     case fillStyle(String), strokeStyle(String), alpha(Double), lineWidth(Double)
     case fillStyleGradient(JustCanvasGradient), strokeStyleGradient(JustCanvasGradient)
     case clearRect(JustLayoutRect), fillRect(JustLayoutRect), strokeRect(JustLayoutRect)
@@ -41,6 +48,8 @@ nonisolated public protocol JustCanvasHost: AnyObject {
     func canvasFont(_ value: String) -> String?
     func canvasMeasureText(_ text: String, style: JustCanvasTextStyle) -> [Double]?
     func canvasDrawImage(_ canvas: JustHostNode, source: JustHostNode, coordinates: [Double]) -> JustCanvasImageResult
+    /// Register the source's current pixels as a repeating paint. nil: the source has no pixels yet.
+    func canvasCreatePattern(source: JustHostNode, repetition: String) -> JustCanvasPatternSource?
 }
 
 nonisolated public extension JustCanvasHost {
@@ -51,6 +60,7 @@ nonisolated public extension JustCanvasHost {
     func canvasFont(_ value: String) -> String? { nil }
     func canvasMeasureText(_ text: String, style: JustCanvasTextStyle) -> [Double]? { nil }
     func canvasDrawImage(_ canvas: JustHostNode, source: JustHostNode, coordinates: [Double]) -> JustCanvasImageResult { .unavailable }
+    func canvasCreatePattern(source: JustHostNode, repetition: String) -> JustCanvasPatternSource? { nil }
 }
 
 /// The optional GL backend uses the canvas's DOM wrapper and the engine's ordinary context selection.
@@ -139,6 +149,16 @@ nonisolated struct JustCanvasDrawingState {
     var lineWidth = 1.0
     var lineDash: [Double] = []
     var lineDashOffset = 0.0
+    var lineCap = "butt"
+    var lineJoin = "miter"
+    var miterLimit = 10.0
+    var composite = "source-over"
+    var smoothing = true
+    var smoothingQuality = "low"
+    var shadowColor = "rgba(0, 0, 0, 0)"
+    var shadowBlur = 0.0
+    var shadowOffsetX = 0.0
+    var shadowOffsetY = 0.0
     var transform = JustCanvasTransform.identity
     var text = JustCanvasTextStyle()
 }
@@ -155,6 +175,8 @@ nonisolated final class JustCanvasState {
     var originClean = true
     /// The texture path accepts procedural 2D drawing and copies of a verified, owned 2D canvas.
     var textureSourceVerified = true
+    /// The current default path, flattened in device space, for isPointInPath / isPointInStroke (DOM/CanvasHitTest.swift).
+    var geometry = JustCanvasGeometry()
 
     init(node: JustHostNode, host: JustCanvasHost) {
         self.node = node
@@ -162,11 +184,12 @@ nonisolated final class JustCanvasState {
     }
 
     func send(_ command: JustCanvasCommand) {
+        if case .path(let c, let v) = command, !justCanvasHitTestLegacy { geometry.apply(c, v, drawing.transform) }
         guard let node, let host else { return }
         switch command {
-        case .fillRect, .path(.fill, _), .path(.fillEvenOdd, _):
+        case .fillRect, .path(.fill, _), .path(.fillEvenOdd, _), .pathObject(_, .fill), .pathObject(_, .fillEvenOdd):
             applyGradient(stroke: false)
-        case .strokeRect, .path(.stroke, _):
+        case .strokeRect, .path(.stroke, _), .pathObject(_, .stroke):
             applyGradient(stroke: true)
         case .paintText(_, _, _, _, let stroke):
             applyGradient(stroke: stroke)
@@ -188,23 +211,34 @@ nonisolated final class JustCanvasState {
         }
         switch style {
         case .color(let color): send(stroke ? .strokeStyle(color) : .fillStyle(color))
-        case .gradient: applyGradient(stroke: stroke)
+        case .gradient, .pattern: applyGradient(stroke: stroke)
         }
     }
 
     private func applyGradient(stroke: Bool) {
         let style = stroke ? drawing.strokeStyle : drawing.fillStyle
-        guard let gradient = style.gradient, let node, let host else { return }
-        let applied = stroke ? appliedStrokeGradient : appliedFillGradient
-        guard applied != gradient.revision else { return }
-        host.canvasDraw(node, stroke ? .strokeStyleGradient(gradient.snapshot) : .fillStyleGradient(gradient.snapshot))
-        if stroke { appliedStrokeGradient = gradient.revision }
-        else { appliedFillGradient = gradient.revision }
+        guard let node, let host else { return }
+        let revision: UInt64
+        let command: () -> JustCanvasCommand
+        switch style {
+        case .color: return
+        case .gradient(let gradient):
+            revision = gradient.revision
+            command = { stroke ? .strokeStyleGradient(gradient.snapshot) : .fillStyleGradient(gradient.snapshot) }
+        case .pattern(let pattern):
+            revision = pattern.revision
+            command = { stroke ? .strokeStylePattern(pattern.id, pattern.transform) : .fillStylePattern(pattern.id, pattern.transform) }
+        }
+        guard revision != (stroke ? appliedStrokeGradient : appliedFillGradient) else { return }
+        host.canvasDraw(node, command())
+        if stroke { appliedStrokeGradient = revision }
+        else { appliedFillGradient = revision }
     }
 
     func reset(_ h: JustHeapPtr) {
         drawing = JustCanvasDrawingState()
         stack.removeAll()
+        geometry.clear()
         wrapper?.pruneGradientReferences(h)
         originClean = true
         textureSourceVerified = true
@@ -236,10 +270,10 @@ nonisolated final class JustCanvas2DImpl: JustWrapperImpl {
 
     /// Saved states and the active fill/stroke styles share their gradient objects.
     func updateGradientReferences(_ h: JustHeapPtr) {
-        var selected: [ObjectIdentifier: JustCanvasGradientImpl] = [:]
+        var selected: [ObjectIdentifier: JustWrapperImpl] = [:]
         func collect(_ drawing: JustCanvasDrawingState) {
-            if let fill = drawing.fillStyle.gradient { selected[ObjectIdentifier(fill)] = fill }
-            if let stroke = drawing.strokeStyle.gradient { selected[ObjectIdentifier(stroke)] = stroke }
+            if let fill = drawing.fillStyle.object { selected[ObjectIdentifier(fill)] = fill }
+            if let stroke = drawing.strokeStyle.object { selected[ObjectIdentifier(stroke)] = stroke }
         }
         collect(state.drawing)
         for drawing in state.stack { collect(drawing) }
@@ -403,6 +437,11 @@ private nonisolated func justCanvasGetPaint(_ h: JustHeapPtr, _ o: JustObjPtr, s
         let wrapper = justImplNewWrapper(h, "CanvasGradient", gradient)
         if wrapper.isObj { context.updateGradientReferences(h) }
         return wrapper
+    case .pattern(let pattern):
+        if pattern.obj != nil { return pattern.value() }
+        let wrapper = justImplNewWrapper(h, "CanvasPattern", pattern)
+        if wrapper.isObj { context.updateGradientReferences(h) }
+        return wrapper
     }
 }
 
@@ -412,13 +451,17 @@ private nonisolated func justCanvasSetPaint(_ h: JustHeapPtr, _ o: JustObjPtr, _
     let style: JustCanvasPaintStyle
     if let gradient = justImplIfIs(h, value, "CanvasGradient", JustCanvasGradientImpl.self) {
         style = .gradient(gradient)
+    } else if let pattern = justImplIfIs(h, value, "CanvasPattern", JustCanvasPatternImpl.self) {
+        style = .pattern(pattern)
+        if !pattern.originClean { state.originClean = false }
+        state.textureSourceVerified = false
     } else {
         guard let text = justToSwiftString(h, value), let color = state.host?.canvasColor(text) else { return }
         style = .color(color)
     }
-    let wasGradient = (stroke ? state.drawing.strokeStyle : state.drawing.fillStyle).gradient != nil
+    let wasGradient = (stroke ? state.drawing.strokeStyle : state.drawing.fillStyle).object != nil
     state.setPaint(style, stroke: stroke)
-    if wasGradient || style.gradient != nil { context.updateGradientReferences(h) }
+    if wasGradient || style.object != nil { context.updateGradientReferences(h) }
 }
 
 nonisolated func justImpl_CanvasRenderingContext2D_get_fillStyle(_ h: JustHeapPtr, _ o: JustObjPtr) -> JustValue {
@@ -517,13 +560,8 @@ nonisolated func justImpl_CanvasRenderingContext2D_setTransform_0(_ h: JustHeapP
 
 nonisolated func justImpl_CanvasRenderingContext2D_setTransform_1(_ h: JustHeapPtr, _ o: UnsafeMutablePointer<JustObject>,
                                                                  _ fields: JustIDLDict_DOMMatrix2DInit) {
-    var matrix = JustIDLDict_DOMMatrixInit()
-    matrix.a = fields.a; matrix.b = fields.b; matrix.c = fields.c
-    matrix.d = fields.d; matrix.e = fields.e; matrix.f = fields.f
-    matrix.m11 = fields.m11; matrix.m12 = fields.m12; matrix.m21 = fields.m21
-    matrix.m22 = fields.m22; matrix.m41 = fields.m41; matrix.m42 = fields.m42
-    guard let m = justMatrixFromDict(h, matrix) else { return }
-    justCanvasState(o).replaceTransform(JustCanvasTransform(a: m[0], b: m[1], c: m[4], d: m[5], e: m[12], f: m[13]))
+    guard let matrix = justCanvasMatrix(h, fields) else { return }
+    justCanvasState(o).replaceTransform(matrix)
 }
 
 nonisolated func justImpl_CanvasRenderingContext2D_resetTransform(_ h: JustHeapPtr, _ o: UnsafeMutablePointer<JustObject>) {
@@ -555,15 +593,67 @@ nonisolated private final class JustCanvasImageData: JustWrapperImpl {
 }
 
 nonisolated private func justCanvasImageData(_ h: JustHeapPtr, width: Int64, height: Int64,
-                                             read: (() -> [UInt8]?)? = nil) -> JustValue {
-    guard width * height <= 16_777_216 else { return justThrow(h, .rangeError, .outOfMemory) }
+                                             read: (() -> [UInt8]?)? = nil, newTarget: JustValue? = nil) -> JustValue {
+    guard width * height <= 16_777_216 else {
+        if newTarget != nil { return justThrow(h, .rangeError, "Cannot allocate a buffer of this size") }
+        return justThrow(h, .rangeError, .outOfMemory)
+    }
     let length = Int(width * height) * 4
     let bytes = justNewTypedArray(h, kind: JustTAKind.uint8C, length: length)
     if bytes.isException { return bytes }
     if let pixels = read?(), pixels.count == length, let target = justBufferBytes(justTABuffer(bytes.objPtr)) {
         pixels.withUnsafeBytes { target.copyMemory(from: $0) }
     }
-    return justImplNewWrapper(h, "ImageData", JustCanvasImageData(width: UInt32(width), height: UInt32(height), data: bytes))
+    return justImplNewWrapper(h, "ImageData", JustCanvasImageData(width: UInt32(width), height: UInt32(height), data: bytes),
+                              newTarget: newTarget ?? .undefined)
+}
+
+/// `JUST_IMAGEDATA_CTOR_LEGACY=1`: `new ImageData(...)` throws "Illegal constructor" (the old behaviour).
+nonisolated let justImageDataCtorLegacy = ProcessInfo.processInfo.environment["JUST_IMAGEDATA_CTOR_LEGACY"] == "1"
+
+/// The settings argument of either constructor: only sRGB rgba-unorm8 storage exists here.
+nonisolated private func justImageDataSettingsOK(_ h: JustHeapPtr, _ v: JustValue) -> JustValue? {
+    var settings = JustIDLDict_ImageDataSettings()
+    if !justIDLConvert_ImageDataSettings(h, v, &settings) { return .exception }
+    defer { justIDLFree_ImageDataSettings(h, &settings) }
+    let colorSpace = settings.colorSpace.map { justIDLEnum_PredefinedColorSpace[$0].description } ?? "srgb"
+    guard colorSpace == "srgb", justIDLEnum_ImageDataPixelFormat[settings.pixelFormat].description == "rgba-unorm8" else {
+        return justThrowDOMException(h, "NotSupportedError", "Canvas image data supports sRGB rgba-unorm8 only.")
+    }
+    return nil
+}
+
+/// HTML §4.12.5.1.14 `new ImageData(sw, sh [, settings])` / `new ImageData(data, sw [, sh [, settings]])`
+/// (WebKit ImageData::create: the data overload wraps the caller's Uint8ClampedArray, no copy). The overload is the
+/// first argument's: a Uint8ClampedArray picks the data form (WebIDL §3.6.8 overload resolution).
+nonisolated func justImpl_ImageData_constructor(_ h: JustHeapPtr, _ newTarget: JustValue, _ a: JustValue, _ b: JustValue,
+                                                _ c: JustValue, _ d: JustValue) -> JustValue {
+    if justImageDataCtorLegacy { return JustValue(bits: justIDLThrowIllegalConstructor(h)) }
+    if a.isObj, justIsTypedArray(a), justTAKind(a.objPtr) == JustTAKind.uint8C {
+        guard let sw = justIDLToUnsignedLong(h, b) else { return .exception }
+        var sh: UInt32? = nil
+        if !c.isUndefined { guard let v = justIDLToUnsignedLong(h, c) else { return .exception }; sh = v }
+        if let e = justImageDataSettingsOK(h, d) { return e }
+        let length = max(justTALen(a.objPtr), 0)
+        guard length > 0, length % 4 == 0 else {
+            return justThrowDOMException(h, "InvalidStateError", "Length is not a non-zero multiple of 4")
+        }
+        let pixels = length / 4
+        guard sw > 0, pixels % Int(sw) == 0 else {
+            return justThrowDOMException(h, "IndexSizeError", "Length is not a multiple of sw")
+        }
+        let height = pixels / Int(sw)
+        if let sh, Int(sh) != height {
+            return justThrowDOMException(h, "IndexSizeError", "sh value is not equal to height")
+        }
+        justDup(a)
+        return justImplNewWrapper(h, "ImageData", JustCanvasImageData(width: sw, height: UInt32(height), data: a),
+                                  newTarget: newTarget)
+    }
+    guard let sw = justIDLToUnsignedLong(h, a), let sh = justIDLToUnsignedLong(h, b) else { return .exception }
+    if let e = justImageDataSettingsOK(h, c) { return e }
+    guard sw != 0, sh != 0 else { return justThrowDOMException(h, "IndexSizeError") }
+    return justCanvasImageData(h, width: Int64(sw), height: Int64(sh), newTarget: newTarget)
 }
 
 nonisolated func justImpl_CanvasRenderingContext2D_createImageData_0(_ h: JustHeapPtr, _ o: JustObjPtr,

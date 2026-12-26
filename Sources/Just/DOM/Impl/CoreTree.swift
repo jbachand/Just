@@ -14,6 +14,7 @@ nonisolated func justDOMMutated(_ h: JustHeapPtr, _ kind: JustDOMMutation.Kind, 
                                previous: JustHostNode? = nil, next: JustHostNode? = nil) {
     let p = justDOMPage(h)
     p.version &+= 1
+    if kind != .attributes && kind != .characterData { p.childListVersion &+= 1 }
     justInlineStyleDOMChanged(h, p, kind, target, attribute: attribute)
     if let observations = p.mutations {
         switch kind {

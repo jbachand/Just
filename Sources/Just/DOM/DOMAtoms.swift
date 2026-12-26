@@ -67,6 +67,8 @@ nonisolated final class JustSimpleAtomSink: JustDOMAtomSink {
     func atom(utf16: UnsafeBufferPointer<UInt16>) -> UInt32 { intern(String(decoding: utf16, as: UTF16.self)) }
     func atom(utf8: UnsafeBufferPointer<UInt8>) -> UInt32 { intern(String(decoding: utf8, as: UTF8.self)) }
     func name(of atom: UInt32) -> String? { Int(atom) < names.count && atom != 0 ? names[Int(atom)] : nil }
+    /// The atom of `s` if it was interned, without interning it (lookups that must not grow the table).
+    func existingAtom(_ s: String) -> UInt32? { ids[s] }
     var count: Int { names.count - 1 }
 }
 
@@ -214,8 +216,21 @@ nonisolated struct JustDOMStr: Equatable {
     }
 
     func toString() -> String {
-        isWide ? String(decoding: UnsafeBufferPointer(start: utf16, count: count), as: UTF16.self)
-               : String(String.UnicodeScalarView(UnsafeBufferPointer(start: latin1, count: count).map { Unicode.Scalar($0) }))
+        let n = count
+        if isWide { return String(decoding: UnsafeBufferPointer(start: utf16, count: n), as: UTF16.self) }
+        let src = UnsafeBufferPointer(start: latin1, count: n)
+        // Latin-1 to UTF-8 in one pass: ASCII bytes copy, 0x80-0xFF become two bytes (no per-scalar append).
+        var wide = 0
+        for b in src where b >= 0x80 { wide += 1 }
+        if wide == 0 { return String(decoding: src, as: UTF8.self) }
+        return String(unsafeUninitializedCapacity: n + wide) { out in
+            var k = 0
+            for b in src {
+                if b < 0x80 { out[k] = b; k += 1 }
+                else { out[k] = 0xC0 | (b >> 6); out[k + 1] = 0x80 | (b & 0x3F); k += 2 }
+            }
+            return k
+        }
     }
 
     /// Interns this string through the sink.

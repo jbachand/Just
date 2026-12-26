@@ -2,6 +2,53 @@
 
 Notable changes to Just. Versions will follow semantic versioning once the first one is tagged.
 
+## 0.4.0
+
+No tag yet; the API can still change. The instruction set is unchanged (1.0): `.justbc` files written by 0.2.0 and
+0.3.0 keep loading. No declaration of 0.3.0 was removed.
+
+### A DOM tree a renderer can read in place
+
+- `JustLiveTree`: a document kept in Just's own node storage and shared between the thread that runs scripts and the
+  threads that draw. One lock guards it; `withReadBatch` holds the lock for a run of reads, and version counters tell
+  a reader whether anything changed. `JustLiveHostNode` puts such a tree behind a page's `document`.
+- `JustLiveDocumentWriter`: the HTML parser fed in pieces. It gives the same tree as parsing the whole text, for any
+  split of the input, stops at scripts, and supports `document.write`.
+- Both are for hosts that render, and not a stable API yet (see "Public today but not meant as stable API" in API.md).
+- `JustHostHTML.parseDocument` can attach declarative shadow roots (`declarativeShadowRoots`).
+- `JustContext.formSelectedOptions` gives a host the chosen options of a `<select>`.
+- `JustContext.recordPaintTiming` adds a `PerformancePaintTiming` entry for a paint the host made, and
+  `JustContext.incumbentContext` tells a host callback which frame's script called it.
+
+### New for scripts in a page
+
+- Frames of another origin run in their own realm and exchange messages; `window.length` and `window[i]` answer the
+  child frames; a sandboxed frame can have an opaque origin.
+- `crypto.subtle`: AES-GCM, AES-CBC, AES-CTR, HMAC, PBKDF2 and HKDF with `CryptoKey`. Public-key algorithms are not there.
+  Apple platforms only: on Android these methods reject, as before.
+- `FileReader`, `XMLSerializer`, `CompressionStream`, `DecompressionStream`, `navigator.permissions`,
+  `Element.checkVisibility`, `document.styleSheets` and the CSS rule classes, text tracks and cues. The two
+  compression classes are on Apple platforms only.
+- Canvas 2D: `Path2D`, patterns, `isPointInPath`, `isPointInStroke` and the `ImageData` constructor. Scripts can
+  load a `FontFace`.
+- The missing HTML and SVG element interfaces, `HTMLDocument`, more event classes, elements reachable by `id` or
+  `name` on `window`, and `lookupPrefix`, `lookupNamespaceURI` and `isDefaultNamespace`.
+
+### Fixes
+
+- A string concatenation whose operand ran script (`toString`, `valueOf`) could overwrite the caller's local
+  variables when that script called back into the engine.
+- Regular expressions that compile to more than 64 KB run instead of failing.
+- A leading U+FEFF in a string parsed as HTML stays in the text; only a byte stream has a byte order mark.
+- `postMessage` reaches a window of another origin.
+- `:checked`, `:placeholder-shown` and `:indeterminate` in script selectors follow the state of the control, not its
+  attributes, on a `JustLiveTree` document.
+
+### Faster
+
+- `childNodes`, `children` and `getElementsBy…` collections are kept until the tree's child lists change, and the
+  document's `<base>` is found with one query.
+
 ## 0.3.0
 
 No tag yet; the API can still change.

@@ -101,6 +101,34 @@ nonisolated func justInstallWebSurface(_ h: JustHeapPtr, scope: JustGlobalScope,
         // sendBeacon rides the fetch path: Navigator stays (dom-lite), the beacon member does not.
         _ = justDelete(h, justIDLPrototype(h, nav), justStaticAtom(h, "sendBeacon"))
     }
+    if justHTMLMoreElementsLegacy {   // DOM/Impl/HTMLMoreElements.swift: no Option factory
+        _ = justDelete(h, justGlobal(h), justStaticAtom(h, "Option"))
+    }
+    if justStyleSheetListLegacy {   // DOM/Impl/StyleSheetList.swift
+        for id in [justIDLInterfaceId(h, "Document"), justIDLInterfaceId(h, "ShadowRoot")].compactMap({ $0 }) {
+            _ = justDelete(h, justIDLPrototype(h, id), justAtom(h, "styleSheets"))
+        }
+    }
+    if justTextTracksLegacy, let media = justIDLInterfaceId(h, "HTMLMediaElement") {   // DOM/TextTracks.swift
+        for name in ["textTracks", "addTextTrack"] { _ = justDelete(h, justIDLPrototype(h, media), justAtom(h, name)) }
+    }
+    if justPluginsLegacy, let nav = justIDLInterfaceId(h, "Navigator") {   // Page/Plugins.swift
+        for name in ["plugins", "mimeTypes"] { _ = justDelete(h, justIDLPrototype(h, nav), justAtom(h, name)) }
+    }
+    if justPermissionsLegacy, let nav = justIDLInterfaceId(h, "Navigator") {   // Page/Permissions.swift
+        _ = justDelete(h, justIDLPrototype(h, nav), justStaticAtom(h, "permissions"))
+    }
+    if justCheckVisibilityLegacy, let el = justIDLInterfaceId(h, "Element") {   // DOM/Impl/CheckVisibility.swift
+        _ = justDelete(h, justIDLPrototype(h, el), justStaticAtom(h, "checkVisibility"))
+    }
+    if justCanvasHitTestLegacy, let c2d = justIDLInterfaceId(h, "CanvasRenderingContext2D") {   // DOM/CanvasHitTest.swift
+        let proto = justIDLPrototype(h, c2d)
+        for name in ["isPointInPath", "isPointInStroke"] { _ = justDelete(h, proto, justAtom(h, name)) }
+    }
+    if justNodeNamespacesLegacy, let node = justIDLInterfaceId(h, "Node") {      // DOM/Impl/NodeNamespaces.swift
+        let proto = justIDLPrototype(h, node)
+        for name in ["lookupPrefix", "lookupNamespaceURI", "isDefaultNamespace"] { _ = justDelete(h, proto, justAtom(h, name)) }
+    }
     justWebGlobalAttrsInstall(h, scope: scope, features: features)          // BRG-08: performance, crypto (+ the time origin)
     if justEventSignalHooks == nil {                    // BRG-06 listeners reach BRG-07's AbortSignal
         justEventSignalHooks = JustEventSignalHooks(isAborted: { justAbortSignalIsAborted($0) },

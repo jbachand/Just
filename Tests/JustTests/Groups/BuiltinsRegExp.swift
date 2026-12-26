@@ -83,7 +83,7 @@ extension JustTestRunner {
             """, expect: true)
 
         // A regex input that grows in place afterwards is re-read (the regex
-        // input cache once kept the stale one-character copy: apple.com's
+        // input cache once kept the stale one-character copy: a page's
         // animation-expression tokenizer rejected "33px", "Expected unit type").
         evalCheckStr(ctx, """
             (function () {
@@ -169,7 +169,7 @@ extension JustTestRunner {
         // --- Sizzle / jQuery selector engine ----------------------------------
         // `identifier` is `(?:\\[\da-fA-F]{1,6}\s*?|\\[^\r\n\f]|[\w-]|[^\0-\x7f])+`;
         // every jQuery selector parse goes through it, and while it matched
-        // nothing threes.day died with
+        // nothing a page died with
         // `Syntax error, unrecognized expression: [data-dismiss="alert"]`.
         let sizzle = #"""
             var whitespace = "[\\x20\\t\\r\\n\\f]*";

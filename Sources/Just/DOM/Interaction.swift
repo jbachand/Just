@@ -57,9 +57,13 @@ nonisolated public extension JustInteractionHost {
 
 // MARK: - Per-realm state
 
+/// A node a pending step (pre-activation result, queued toggle task) acts on later. WebKit's task / activation
+/// state holds the element; here the box holds the host object strongly when the host recreates its objects
+/// (`justStateKeyIsLive`), else weakly as before (`JUST_LIVETREE_STATE_KEY_LEGACY=1`).
 nonisolated final class JustWeakNodeBox {
     weak var node: JustHostNode?
-    init(_ n: JustHostNode) { node = n }
+    private let pin: JustHostNode?
+    init(_ n: JustHostNode) { node = n; pin = n.justStateKeyIsLive != nil ? n : nil }
 }
 
 /// Legacy-pre-activation result of a checkbox / radio.
@@ -626,7 +630,19 @@ nonisolated let justInteractionTaskHandler: JustTaskHandler = { hp, _, payload, 
     let saved = h.pointee.realm
     if saved != r { justEnterRealm(h, r) }
     defer { if h.pointee.realm != saved { justEnterRealm(h, saved) } }
-    // ToggleEvent (oldState / newState) is not in the realm yet: a plain Event, as JeffJS falls back to.
+    // MORE-EVENTS: a ToggleEvent with the old and new state (DOM/MoreEvents.swift); a plain Event under
+    // JUST_MORE_EVENTS_LEGACY=1.
+    let isOpen = justDOMAttrByNS(el, nil, "open") != nil
+    if !justMoreEventsLegacy {
+        guard let t = justDOMWrapIfAny(h, el) else { return }
+        defer { justFree(h, t) }
+        if t.isObj, let target = justEventTargetImpl(h, t.objPtr),
+           let (event, impl) = justNewToggleEvent(h, wasOpen: p.wasOpen, isOpen: isOpen) {
+            justDispatchEvent(h, target, event, impl)
+            justFree(h, event)
+            return
+        }
+    }
     justDOMFireAt(h, el, JustHostEvent(.event, "toggle"))
 }
 

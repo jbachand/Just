@@ -222,7 +222,7 @@ nonisolated private func justUIInit<D: JustUIInitFields>(_ h: JustHeapPtr, _ e: 
     e.detail = d.detail
     e.initWhich = d.which
 }
-nonisolated private func justMouseInit<D: JustMouseInitFields>(_ h: JustHeapPtr, _ e: JustMouseEventImpl, _ type: JustValue, _ d: D) {
+nonisolated func justMouseInit<D: JustMouseInitFields>(_ h: JustHeapPtr, _ e: JustMouseEventImpl, _ type: JustValue, _ d: D) {
     justUIInit(h, e, type, d)
     e.screenX = d.screenX; e.screenY = d.screenY; e.clientX = d.clientX; e.clientY = d.clientY
     e.movementX = d.movementX; e.movementY = d.movementY

@@ -183,11 +183,11 @@ nonisolated private func justValidityOf(_ h: JustHeapPtr, _ object: JustHTMLElem
     justFormValidity(h, justImplOf(object, JustValidityStateImpl.self).node)
 }
 
-nonisolated private func justNewValidityState(_ h: JustHeapPtr, _ object: JustHTMLElementObject) -> JustValue {
+nonisolated func justNewValidityState(_ h: JustHeapPtr, _ object: JustHTMLElementObject) -> JustValue {
     justImplNewWrapper(h, "ValidityState", JustValidityStateImpl(node: justDOMN(object)))
 }
 
-nonisolated private func justFormSetCustomValidity(_ h: JustHeapPtr, _ object: JustHTMLElementObject, _ error: JustValue) {
+nonisolated func justFormSetCustomValidity(_ h: JustHeapPtr, _ object: JustHTMLElementObject, _ error: JustValue) {
     justFormsState(h).make(justDOMN(object)).customValidity = justDOMStr(h, error)
 }
 

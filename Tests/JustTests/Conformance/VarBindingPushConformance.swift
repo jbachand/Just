@@ -1,6 +1,6 @@
 // VarBindingPushConformance.swift
 // Just (TEST-07, ported from Tests/JeffJSTests/VarBindingPushConformance.swift) — conformance groups found by the app's spec ladder on the wiki
-// fixture (MediaWiki MobileFrontend's webpack runtime never started):
+// fixture (a mobile page's webpack runtime never started):
 //
 //   "VarBindings" (ES §14.3.2 VarDeclaredNames, §10.2.11
 //   FunctionDeclarationInstantiation 27-28, B.3.4): a `var` is one
@@ -21,7 +21,7 @@
 //   callee is not a property reference gets `this` undefined (the global
 //   object in a sloppy callee). The interpreter took `this` from a get_field
 //   directly before any plain call, so `s(o.x)` ran `s` with `this` = `o`
-//   (MediaWiki's loader: `script($, $, require, registry[m].module)`).
+//   (a module loader: `script($, $, require, registry[m].module)`).
 //
 //   "ElementLangDir" (HTML §3.2.6.2 / §3.2.6.4): `lang` and `dir` reflect.
 //

@@ -203,6 +203,10 @@ nonisolated func justCreateEvent(_ h: JustHeapPtr, _ name: String) -> JustValue?
     case "keyboardevent": impl = JustKeyboardEventImpl(); iface = "KeyboardEvent"
     case "compositionevent": impl = JustCompositionEventImpl(); iface = "CompositionEvent"
     case "touchevent": impl = JustTouchEventImpl(); iface = "TouchEvent"
+    // MORE-EVENTS (DOM/MoreEvents.swift): the names WebKit's createEvent also takes for these.
+    case "dragevent" where !justMoreEventsLegacy: impl = JustDragEventImpl(); iface = "DragEvent"
+    case "devicemotionevent" where !justMoreEventsLegacy: impl = JustDeviceMotionEventImpl(); iface = "DeviceMotionEvent"
+    case "deviceorientationevent" where !justMoreEventsLegacy: impl = JustDeviceOrientationEventImpl(); iface = "DeviceOrientationEvent"
     default: return nil
     }
     let empty = justNewString(h, "")

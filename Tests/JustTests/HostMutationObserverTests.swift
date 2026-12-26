@@ -139,4 +139,51 @@ final class HostMutationObserverTests: XCTestCase {
         page.ctx.finishParsing(document) {}
         check("seen.join() === 'script>p,p>script,script>span'")
     }
+
+    /// A custom element defined before the parser creates it is constructed at the next parser boundary (HTML "create
+    /// an element for a token" with a definition) and connected, before the next script runs.
+    func testParserCreatedCustomElementIsUpgraded() {
+        let document = page.doc!
+        let body = document.kids[0].kids[1]
+        let first = document.el("script")
+        body.justInsertChild(first, before: nil)
+        page.ctx.scriptCreatedByParser(first)
+        page.ctx.parserPrepareScript(first)
+        page.run("""
+            var built = [];
+            customElements.define('x-e', class extends HTMLElement {
+                constructor() { super(); built.push('c'); this.made = true; }
+                connectedCallback() { built.push('connected'); }
+            });
+            """)
+        let element = document.el("x-e")
+        body.justInsertChild(element, before: nil)
+        let other = document.el("x-other")
+        body.justInsertChild(other, before: nil)
+        let next = document.el("script")
+        body.justInsertChild(next, before: nil)
+        page.ctx.scriptCreatedByParser(next)
+        page.ctx.parserPrepareScript(next)
+        check("""
+            var e = document.querySelector('x-e');
+            built.join() === 'c,connected' && e.made === true &&
+            e instanceof customElements.get('x-e') && document.querySelector('x-other').made === undefined
+                || [built.join(), e.made, e instanceof customElements.get('x-e')].join('|')
+            """)
+        body.justInsertChild(document.el("x-e"), before: nil)
+        page.ctx.finishParsing(document) {}
+        check("built.join() === 'c,connected,c,connected' && document.querySelectorAll('x-e')[1].made === true || built.join()")
+    }
+
+    /// The host hears each definition (it answers `:defined` on its own tree), once, before the upgrades run.
+    func testCustomElementDefinedHook() {
+        var names: [String] = []
+        page.ctx.customElementDefinedHook = { names.append($0) }
+        page.run("""
+            customElements.define('x-one', class extends HTMLElement {});
+            try { customElements.define('x-one', class extends HTMLElement {}); } catch (e) {}
+            customElements.define('x-two', class extends HTMLElement {});
+            """)
+        XCTAssertEqual(names, ["x-one", "x-two"])
+    }
 }

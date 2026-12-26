@@ -12,6 +12,7 @@ nonisolated func justImpl_Element_attachShadow(_ h: JustHeapPtr, _ object: Unsaf
     guard let root = host.justAttachShadow(options) else { return justThrowDOMException(h, "NotSupportedError", nil) }
     let page = justDOMPage(h)
     page.version &+= 1
+    page.childListVersion &+= 1
     page.mutationHook?(JustDOMMutation(kind: .shadowRoot, target: host, addedNodes: [], attributeName: nil))
     return justDOMWrap(h, root)
 }

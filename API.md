@@ -21,7 +21,7 @@ static let patch = 0
 static let string = "\(major).\(minor).\(patch)"
 ```
 
-`JustVersion.string` is `"0.3.0"`. `just --version` prints it.
+`JustVersion.string` is `"0.4.0"`. `just --version` prints it.
 
 ## Runtime
 
@@ -570,7 +570,7 @@ All of these types are Sendable and may be used from any thread; the engine runs
 
 ```swift signature
 final class WebSDKHost
-static let version = "0.3"
+static let version = "0.4"
 struct Configuration: Sendable
 var appName: String
 var appVersion: String
@@ -702,6 +702,7 @@ Host surface for a web-page embedder (undocumented, shaped by one application):
 | Symbols | Recommended action |
 |---|---|
 | Protocols and types in `Sources/Just/DOM`, `Net` and `Page`: `JustHostNode`, `JustHostWindow`, `JustFetchHost`, `JustURLSessionFetchHost`, `JustWebSocketHost`, `JustEventSourceHost`, `JustCookieJar`, `JustWebStorageStore`, `JustIndexedDBBackend`, `JustCanvasHost`, `JustMediaHost`, `JustWorkerHost` and about 60 supporting types | Move to a separate product or mark `package` / SPI until they are documented and reviewed. |
+| `JustLiveTree`, `JustLiveHostNode`, `JustLiveDocumentWriter` and their supporting types (`JustLiveID`, `JustLiveMutation`, ...) | A DOM tree a renderer reads in place while scripts change it, and an HTML parser that fills it as text arrives. Made for one renderer; the declarations change with it. Pin a commit if you use them. |
 | Process-wide settings: `JustNetworkHosts.webSocket`, `JustNetworkHosts.eventSource`, `JustFetchSettings.defaultHost` (unsynchronised static variables) and the shared `JustWebStorageHost.default` | Replace with per-runtime options. |
 | `JustContext.blobURLHost`, `installModuleLoader(host:onWarning:)`, `registerImportMap(_:baseURL:)`, `resolveModuleSpecifier(_:referrer:)`, `JustModuleFetchHost`, `JustModuleScript` | The HTML module loader; separate from `setModuleLoader`. Document how the two relate, or move with the host surface. |
 | `JustRuntime.prewarmRealms(_:)`, `prewarmedRealmCount`, `JustRuntimePool`, `JustOptions.prewarm`, `allowsSyncXHR`, `storageQuota` | Start-up tuning for a browser host. Document or move with the host surface. |

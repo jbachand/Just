@@ -1,8 +1,9 @@
 // Parser-time dynamic markup insertion over the embedder's already-parsed tree.
 
 nonisolated final class JustParserWrittenNode {
-    weak var node: JustHostNode?
-    init(_ node: JustHostNode) { self.node = node }
+    /// By state key: the written node is recognised at the parser's next boundary through any host object.
+    let ref: JustNodeStateRef
+    init(_ node: JustHostNode) { ref = JustNodeStateRef(node) }
 }
 
 nonisolated struct JustParserWriteInsertion {
@@ -53,7 +54,7 @@ nonisolated private func justRunWrittenMarkup(_ h: JustHeapPtr, _ registry: Just
             script.parserDocument = document
             script.forceAsync = false
         }
-        state.writtenNodes[ObjectIdentifier(node)] = JustParserWrittenNode(node)
+        state.writtenNodes[node.justStateKey] = JustParserWrittenNode(node)
         let reference = insertion.reference?.justParent === insertion.parent ? insertion.reference : nil
         justDOMInsert(h, node, into: insertion.parent, before: reference)
         registry.parserInsertionSink?(insertion.parent, node, node.justPreviousSibling)

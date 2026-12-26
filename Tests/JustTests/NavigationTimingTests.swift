@@ -213,4 +213,15 @@ final class NavigationTimingTests: XCTestCase {
         XCTAssertEqual(evaluate("String(observed.length)", in: context), "0")
     }
 
+    /// A window with a document but no host timeline still lists one navigation entry (WebKit always has it).
+    func testDocumentWithoutHostTimelineHasFallbackEntry() {
+        let page = PageHarness()
+        let r = page.check("""
+            const list = performance.getEntriesByType("navigation"), n = list[0];
+            list.length === 1 && n instanceof PerformanceNavigationTiming && n.entryType === "navigation"
+                && n.name === document.URL && n.type === "navigate" && n.startTime === 0 && n.responseStart === 0
+                && performance.getEntries()[0] === n && performance.getEntriesByName(n.name)[0] === n
+            """)
+        XCTAssertTrue(r.ok, r.detail)
+    }
 }

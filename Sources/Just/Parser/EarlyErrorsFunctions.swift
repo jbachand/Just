@@ -149,7 +149,7 @@ nonisolated extension JustEarlyValidator {
             }
             r = regExpCompile(units16: UnsafeBufferPointer(start: units.base, count: units.count), flags: flags)
         }
-        // "regular expression too large" is the compiler's size limit (64 KB of bytecode / 255 captures), not a
+        // "regular expression too large" is the compiler's size limit (1 GB of bytecode / 255 captures), not a
         // syntax error: jsc accepts such literals (threes 010_main has a highlight.js keyword regex past it).
         if let err = r.error, err != "regular expression too large",
            let text = justRegExpJSCMessage(err, unicode: flags.isUnicode) {

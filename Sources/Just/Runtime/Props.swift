@@ -216,7 +216,10 @@ nonisolated private func justGetFrom(_ h: JustHeapPtr, _ o: UnsafeMutablePointer
                 let r = justExoticGetOwn(go, h, cur, a, &d)
                 if r < 0 { return .exception }
                 if r > 0 { return justValueFromDesc(h, &d, receiver) }
-                guard let p = cur.pointee.shape.pointee.proto else { return .undefined }
+                guard let p = cur.pointee.shape.pointee.proto else {
+                    if justPropertyMissTrace, receiver.isObj { justDebugPropertyMiss(h, receiver.objPtr, a) }
+                    return .undefined
+                }
                 cur = p
                 continue
             }
@@ -244,7 +247,10 @@ nonisolated private func justGetFrom(_ h: JustHeapPtr, _ o: UnsafeMutablePointer
                 justUnimplemented("DOM-15", "lazy (kind 2) property read")
             }
         }
-        guard let p = cur.pointee.shape.pointee.proto else { return .undefined }
+        guard let p = cur.pointee.shape.pointee.proto else {
+            if justPropertyMissTrace, receiver.isObj { justDebugPropertyMiss(h, receiver.objPtr, a) }
+            return .undefined
+        }
         cur = p
     }
 }
@@ -712,7 +718,10 @@ nonisolated func justDefineAccessor(_ h: JustHeapPtr, _ o: UnsafeMutablePointer<
                 return justDupped(justSlot(cur, Int(i)).pointee)
             }
         }
-        guard let p = cur.pointee.shape.pointee.proto else { return .undefined }
+        guard let p = cur.pointee.shape.pointee.proto else {
+            if justPropertyMissTrace { justDebugPropertyMiss(h, o, atom) }
+            return .undefined
+        }
         cur = p
         depth &+= 1
     }

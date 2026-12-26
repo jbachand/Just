@@ -4,7 +4,7 @@
 // on builtin arguments.
 //
 // toPrecision used to strip trailing zeros ((0.8).toPrecision(4) gave "0.8",
-// spec "0.8000"; netflix's emotion styles hash "rgba(0,0,0,0.8000)"), its
+// spec "0.8000"; a CSS-in-JS library hashes "rgba(0,0,0,0.8000)"), its
 // floor(log10) exponent could be off by one next to a power of ten, and all
 // three rounded through floating-point scaling or printf's round-half-even
 // instead of the spec's "pick the larger n" on the exact value. They now

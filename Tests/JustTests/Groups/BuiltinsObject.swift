@@ -17,7 +17,7 @@ extension JustTestRunner {
     /// Symbol-keyed property plumbing and ES2023 10.1.6.3
     /// ValidateAndApplyPropertyDescriptor.
     ///
-    /// apple.com's global header died on `TypeError: property descriptor must
+    /// a site header died on `TypeError: property descriptor must
     /// be an object` because `Object.defineProperties(o,
     /// Object.getOwnPropertyDescriptors(src))` — the TypeScript `__spreadProps`
     /// helper — could not read a symbol-keyed entry out of the descriptor bag.

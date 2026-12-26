@@ -4,7 +4,7 @@
 // a promise reaction job). JeffJS resumed at once when the awaited value was not a
 // promise or was already settled, and drained the whole job queue synchronously on a
 // pending one, so `p.then(f); await 0; g()` ran g before f — Lit's update cycle and
-// reddit's `await scheduler?.yield?.()` saw the wrong order. Orders below are node's
+// a page's `await scheduler?.yield?.()` saw the wrong order. Orders below are node's
 // and JSC's.
 //
 // Every case is (name, JS expression) evaluated after the job queue drains:

@@ -10,7 +10,7 @@
 // Nothing here may use `UserDefaults`: page data in the preferences plist grew
 // it past the platform cap (watchOS aborted the app with
 // `__CFPREFERENCES_HAS_DETECTED_THIS_APP_TRYING_TO_STORE_TOO_MUCH_DATA__` once
-// Wikipedia's 940 KB module store was written, 2026-10-01).
+// a page's 940 KB module store was written, 2026-10-01).
 
 import Foundation
 
@@ -25,7 +25,7 @@ nonisolated public enum JustWebStorageError: Error, Equatable, Sendable {
 
 nonisolated public enum JustWebStorageOrigin {
     /// The serialized origin (HTML §7.1.1) that keys an origin's storage:
-    /// `https://en.wikipedia.org`, `http://127.0.0.1:8123`, `file://`.
+    /// `https://en.example.org`, `http://127.0.0.1:8123`, `file://`.
     /// Default ports are omitted; `blob:` URLs take their inner URL's origin.
     public static func key(for url: URL) -> String {
         let scheme = (url.scheme ?? "").lowercased()

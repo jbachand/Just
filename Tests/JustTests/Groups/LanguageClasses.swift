@@ -112,7 +112,7 @@ extension JustTestRunner {
         // super.x runs an inherited getter / setter with the method's `this`
         // as the receiver (QuickJS OP_get_super_value / OP_put_super_value);
         // the getter used to run on the prototype (Ajv's `get names(){
-        // const e = super.names; ... }` on DuckDuckGo).
+        // const e = super.names; ... }` on a results page).
         evalCheckStr(ctx, """
             class SA { constructor(){ this.n = 1; } get x(){ return this.n; } set x(v){ this.n = v * 10; } m(){ return this === sb; } }
             class SB extends SA {

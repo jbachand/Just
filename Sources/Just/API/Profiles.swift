@@ -101,19 +101,22 @@ nonisolated extension JustOptions {
 
 nonisolated private let justWebFamilyTable: [String: JustWebFeatures] = {
     var t: [String: JustWebFeatures] = [:]
-    for n in ["PerformanceTiming", "PerformanceResourceTiming", "PerformanceNavigationTiming", "PromiseRejectionEvent"] { t[n] = .core }
+    for n in ["PerformanceTiming", "PerformanceResourceTiming", "PerformanceNavigationTiming", "PerformancePaintTiming", "PromiseRejectionEvent"] { t[n] = .core }
     for n in ["Headers", "Blob", "File", "FormData", "Request", "Response", "FileReader",
               "ReadableStream", "ReadableStreamDefaultReader", "ReadableStreamBYOBReader", "ReadableStreamDefaultController",
               "ReadableByteStreamController", "ReadableStreamBYOBRequest", "WritableStream", "WritableStreamDefaultWriter",
               "WritableStreamDefaultController", "TransformStream", "TransformStreamDefaultController", "TextEncoderStream",
-              "TextDecoderStream", "ByteLengthQueuingStrategy", "CountQueuingStrategy"] { t[n] = .fetch }
+              "TextDecoderStream", "ByteLengthQueuingStrategy", "CountQueuingStrategy", "CompressionStream",
+              "DecompressionStream"] { t[n] = .fetch }
     for n in ["Storage", "StorageEvent", "StorageManager"] { t[n] = .storage }
     for n in ["XMLHttpRequest", "XMLHttpRequestEventTarget", "XMLHttpRequestUpload", "ProgressEvent", "WebSocket",
               "CloseEvent", "EventSource"] { t[n] = .net }
     for n in ["Window", "Location", "History", "Navigator", "Screen", "BarProp", "VisualViewport", "MediaQueryList", "IdleDeadline", "MediaQueryListEvent",
               "UIEvent", "MouseEvent", "PointerEvent", "KeyboardEvent", "FocusEvent", "InputEvent", "CompositionEvent",
               "WheelEvent", "Touch", "TouchList", "TouchEvent", "PopStateEvent", "HashChangeEvent", "PageTransitionEvent", "BeforeUnloadEvent",
-              "TransitionEvent", "AnimationEvent"] {
+              "TransitionEvent", "AnimationEvent", "Permissions", "PermissionStatus",
+              "ClipboardEvent", "DragEvent", "ToggleEvent", "SecurityPolicyViolationEvent", "DeviceMotionEvent",
+              "DeviceOrientationEvent", "PluginArray", "MimeTypeArray", "Plugin", "MimeType"] {
         t[n] = .domLite
     }
     for n in ["Node", "Document", "DocumentFragment", "DocumentType", "Element", "CharacterData", "Text", "Comment",
@@ -124,8 +127,9 @@ nonisolated private let justWebFamilyTable: [String: JustWebFeatures] = {
               "ValidityState", "SubmitEvent", "FormDataEvent", "RadioNodeList",
               "ProcessingInstruction", "CDATASection", "XMLDocument", "DOMImplementation", "ResizeObserverEntry",
               "ResizeObserverSize", "IntersectionObserverEntry", "AbstractRange", "NodeFilter", "XPathResult",
-              "XPathExpression", "XPathEvaluator", "MediaError", "TimeRanges", "CanvasRenderingContext2D", "CanvasGradient", "ImageData",
-              "StyleSheet", "FontFaceSet", "FontFace", "TextMetrics"] { t[n] = .dom }
+              "XPathExpression", "XPathEvaluator", "MediaError", "TimeRanges", "CanvasRenderingContext2D", "CanvasGradient", "CanvasPattern", "Path2D", "ImageData",
+              "StyleSheet", "FontFaceSet", "FontFace", "TextMetrics", "StyleSheetList", "MediaList",
+              "TextTrackList", "TextTrack", "TextTrackCueList", "TextTrackCue", "VTTCue", "VTTRegion", "TrackEvent"] { t[n] = .dom }
     return t
 }()
 
@@ -139,6 +143,28 @@ nonisolated func justWebFamily(of name: String) -> JustWebFeatures {
 
 /// Per-interface include flags for `features` over `table` (nil = every interface; the common case costs nothing).
 nonisolated func justWebFamilyFilter(_ table: JustIDLTable, _ features: JustWebFeatures) -> [Bool]? {
-    if features.isSuperset(of: .all) { return nil }
-    return table.interfaces.map { features.contains(justWebFamily(of: $0.name.description)) }
+    let hidden = justWebLegacyHiddenInterfaces
+    if features.isSuperset(of: .all) && hidden.isEmpty { return nil }
+    return table.interfaces.map {
+        let name = $0.name.description
+        return features.contains(justWebFamily(of: name)) && !hidden.contains(name)
+    }
 }
+
+/// Interfaces a `JUST_<NAME>_LEGACY=1` switch keeps off the global (the behaviour before they existed).
+nonisolated let justWebLegacyHiddenInterfaces: Set<String> = {
+    var s = Set<String>()
+    if justCompressionStreamsLegacy { s.formUnion(["CompressionStream", "DecompressionStream"]) }
+    if justPermissionsLegacy { s.formUnion(["Permissions", "PermissionStatus"]) }
+    if justHTMLMoreElementsLegacy { s.formUnion(justHTMLMoreInterfaceNames) }
+    if justHTMLDocumentLegacy { s.insert("HTMLDocument") }
+    if justFileReaderLegacy { s.insert("FileReader") }
+    if justXMLSerializerLegacy { s.insert("XMLSerializer") }
+    if justMoreEventsLegacy { s.formUnion(justMoreEventInterfaceNames) }
+    if justStyleSheetListLegacy { s.insert("StyleSheetList") }
+    if justPluginsLegacy { s.formUnion(justPluginInterfaceNames) }
+    if justTextTracksLegacy { s.formUnion(justTextTrackInterfaceNames) }
+    if justCSSRulesLegacy { s.formUnion(justCSSRuleInterfaceNames) }
+    if justSVGMoreElementsLegacy { s.formUnion(justSVGMoreInterfaceNames) }
+    return s
+}()

@@ -216,8 +216,8 @@ final class PerfCryptoTests: XCTestCase {
         // The bytes are copied at call time.
         XCTAssertEqual(probe("\(hex); var a = new Uint8Array([97,98,99]); crypto.subtle.digest('SHA-1', a).then(function(b){ L(hx(b)) }); a[0] = 0"),
                        "a9993e364706816aba3e25717850c26c9cd0d89d")
-        // Every other method rejects with NotSupportedError.
-        XCTAssertEqual(probe("crypto.subtle.generateKey({name: 'AES-GCM', length: 256}, true, ['encrypt']).catch(function(e){ L(e.name + ': ' + e.message) })"),
+        // Algorithms outside the secret-key set (DOM/CryptoSubtle.swift) reject with NotSupportedError.
+        XCTAssertEqual(probe("crypto.subtle.generateKey({name: 'RSA-OAEP', modulusLength: 2048, publicExponent: new Uint8Array([1,0,1]), hash: 'SHA-256'}, true, ['encrypt']).catch(function(e){ L(e.name + ': ' + e.message) })"),
                        "NotSupportedError: crypto.subtle.generateKey is not supported")
         XCTAssertEqual(probe("crypto.subtle.digest('MD5', new Uint8Array(1)).catch(function(e){ L(e.name + ': ' + e.message) }); crypto.subtle.digest({}, new Uint8Array(1)).catch(function(e){ L(e.name + ': ' + e.message) })"),
                        "NotSupportedError: Unrecognized algorithm name,NotSupportedError: Unrecognized algorithm name")

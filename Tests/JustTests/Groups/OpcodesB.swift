@@ -810,7 +810,7 @@ extension JustTestRunner {
         // A destructuring let/const head gets a fresh binding per iteration
         // (§14.7.5.7): closures made in the body keep that iteration's values
         // (chalk's style getters all used the last style name and threw
-        // "property is not configurable"; washingtonpost.com's error page).
+        // "property is not configurable"; a page's error view).
         evalCheckStr(ctx, """
             (function () {
                 var r = [];

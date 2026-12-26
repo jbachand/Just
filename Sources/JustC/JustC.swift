@@ -62,7 +62,7 @@ nonisolated func justCBox(_ p: OpaquePointer?) -> JustCRuntime? {
     return Unmanaged<JustCRuntime>.fromOpaque(UnsafeRawPointer(p)).takeUnretainedValue()
 }
 
-/// The engine version, e.g. "0.3.0" (static storage; do not free).
+/// The engine version, e.g. "0.4.0" (static storage; do not free).
 @_cdecl("just_version")
 public func just_version() -> UnsafePointer<CChar> {
     UnsafePointer(justCVersion)

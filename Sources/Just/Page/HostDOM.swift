@@ -132,9 +132,39 @@ nonisolated public protocol JustHostNode: AnyObject {
     func justBoundingClientRect() -> (x: Double, y: Double, width: Double, height: Double)?
     /// Rendered boxes in content order. The default reports the single box supplied by justBoundingClientRect.
     func justClientRects() -> [JustLayoutRect]
+
+    /// Identity for state Just keeps beside a node (form control values, dirty flags). The default is the object
+    /// itself; a host whose objects are recreated for the same node (JustLiveHostNode) returns a node key that stays
+    /// put, plus `justStateKeyIsLive` so a released entry is purged once the node itself is gone.
+    var justStateKey: JustHostNodeKey { get }
+    /// nil: the key is the object (an entry lives while the object does). Otherwise whether the keyed node still lives.
+    var justStateKeyIsLive: (() -> Bool)? { get }
+}
+
+/// See `JustHostNode.justStateKey`. `node == 0`: keyed by the object alone.
+nonisolated public struct JustHostNodeKey: Hashable, Sendable {
+    public let owner: ObjectIdentifier
+    public let node: UInt64
+    public init(owner: ObjectIdentifier, node: UInt64) { self.owner = owner; self.node = node }
+}
+
+/// A side-table entry's hold on its node (MutationObserver registrations, script states): the node's state key, and
+/// the object weakly. With `isLive` (a host whose objects are recreated) the entry names the node by key alone and
+/// lives while the node does; `node` is re-pointed at the object a later lookup brings. Without it the object is the
+/// identity (an entry lives while the object does), as before (`JUST_LIVETREE_STATE_KEY_LEGACY=1`).
+nonisolated struct JustNodeStateRef {
+    let key: JustHostNodeKey
+    let isLive: (() -> Bool)?
+    weak var node: JustHostNode?
+    init(_ n: JustHostNode) { key = n.justStateKey; isLive = n.justStateKeyIsLive; node = n }
+    @inline(__always) func matches(_ n: JustHostNode) -> Bool { isLive != nil ? key == n.justStateKey : node === n }
+    /// The node still lives (an object-keyed entry: its object does).
+    var alive: Bool { if let isLive { return isLive() }; return node != nil }
 }
 
 nonisolated public extension JustHostNode {
+    var justStateKey: JustHostNodeKey { JustHostNodeKey(owner: ObjectIdentifier(self), node: 0) }
+    var justStateKeyIsLive: (() -> Bool)? { nil }
     func justElement(withID id: String) -> JustHostNode?? { nil }
     var justShadowHost: JustHostNode? { nil }
     var justTemplateContent: JustHostNode? { nil }
@@ -232,13 +262,23 @@ nonisolated final class JustDOMPage {
     /// node -> wrapper bits; the map owns +1 on each wrapper.
     var wrappers: [ObjectIdentifier: UInt64] = [:]
     var version: UInt64 = 1
+    /// Moves with `version` except on attribute and character-data changes: what a child list (`childNodes`,
+    /// `children`) depends on.
+    var childListVersion: UInt64 = 1
     var mutationHook: ((JustDOMMutation) -> Void)?
+    /// `JustContext.customElementDefinedHook`.
+    var customElementDefinedHook: ((String) -> Void)?
     var hitTest: ((Double, Double) -> [JustHostNode]?)?
     var styleSheets: [ObjectIdentifier: JustInlineStyleSheet] = [:]
+    /// STYLE-SHEET-LIST: the StyleSheetList of a document / shadow root (weak wrapper, DOM/Impl/StyleSheetList.swift).
+    var styleSheetLists: [ObjectIdentifier: JustStyleSheetListImpl] = [:]
+    /// TEXT-TRACKS: media textTracks lists and <track> tracks (DOM/TextTracks.swift).
+    var textTracks: JustTextTrackState?
     var styleSheetHook: ((JustHostNode, JustStyleSheetChange) -> Void)?
     var adoptedStyleSheets: [UInt64: JustAdoptedSheetList] = [:]
     var adoptedStyleSheetsHook: ((JustHostNode, [JustAdoptedSheetSnapshot]) -> Void)?
     var fontHost: JustFontHost?
+    var scriptFontHost: JustScriptFontHost?
     var imageHost: JustImageHost?
     var imageDecodes: [UUID: JustImageDecodeRequest] = [:]
     var pendingDetachedImageSources: Set<ObjectIdentifier> = []
@@ -263,6 +303,8 @@ nonisolated final class JustDOMPage {
     /// DOM-09: script elements and parser-driven script scheduling.
     var scripts: JustScriptRegistry?
     var customElements: JustCustomElementRegistry?
+    /// Named access on the Window object (Page/WindowNamedProperties.swift).
+    var windowNamed: JustWindowNamedState?
     var released = false
     init() {}
 }
@@ -287,6 +329,7 @@ nonisolated func justDOMPageRelease(_ h: JustHeapPtr, _ r: JustRealmPtr) {
         events.release(h)
     }
     if let m = p.media { p.media = nil; justMediaRealmRelease(h, m) }   // BRG-18: play promises, MediaError objects
+    if let t = p.textTracks { p.textTracks = nil; t.release(h) }        // TEXT-TRACKS
     let ws = p.wrappers; p.wrappers = [:]
     p.attrNodes.removeAll()
     for (_, bits) in ws { justFree(h, JustValue(bits: bits)) }
@@ -294,13 +337,14 @@ nonisolated func justDOMPageRelease(_ h: JustHeapPtr, _ r: JustRealmPtr) {
     p.hitTest = nil
     let sheets = p.styleSheets
     p.styleSheets.removeAll()
-    for sheet in sheets.values { sheet.unroot(h) }
+    for sheet in sheets.values { sheet.owner = nil; sheet.unroot(h) }
     p.styleSheetHook = nil
     let adoptedSheets = p.adoptedStyleSheets
     p.adoptedStyleSheets.removeAll()
     for list in adoptedSheets.values { justFree(h, list.proxy) }
     p.adoptedStyleSheetsHook = nil
     p.fontHost = nil
+    p.scriptFontHost = nil
     p.imageHost = nil
     p.pendingDetachedImageSources.removeAll()
     let imageDecodes = p.imageDecodes
@@ -308,6 +352,7 @@ nonisolated func justDOMPageRelease(_ h: JustHeapPtr, _ r: JustRealmPtr) {
     for request in imageDecodes.values { justFree(h, request.promise) }
     justCanvasReleaseBlobRequests(h, p)
     p.activeFontSet = nil
+    p.windowNamed?.clear()
     p.document = nil; p.mutationHook = nil; p.sweepVetoes = []
     if let l = p.live { p.live = nil; l.release(h) }
     p.scripts?.release()
@@ -336,7 +381,9 @@ nonisolated extension JustContext {
             page.documentReadyState = readyState
             page.visibility = visibility
             page.version &+= 1
+            page.childListVersion &+= 1
             justDOMInstallWindowContentEventHandlers(h, page)
+            justWindowInstallNamedProperties(h, page)
             let g = realm.pointee.global
             let getter = justNewNative(h, justDOMDocumentGetter, name: justStaticAtom(h, "get document"), length: 0)
             _ = justDefineAccessor(h, g, justStaticAtom(h, "document"), getter: getter, setter: .undefined, flags: JP.enumerable)
@@ -361,6 +408,7 @@ nonisolated extension JustContext {
         live()
         guard let page = justHostStateIfAny(realm)?.page else { return }
         page.version &+= 1
+        page.childListVersion &+= 1
         let previous = h.pointee.realm
         justEnterRealm(h, realm)
         defer { justEnterRealm(h, previous) }
@@ -371,6 +419,15 @@ nonisolated extension JustContext {
     public var domMutationHook: ((JustDOMMutation) -> Void)? {
         get { justHostStateIfAny(realm)?.page?.mutationHook }
         set { withRealm { justDOMPage(h).mutationHook = newValue } }
+    }
+
+    /// Called with the name after each successful `customElements.define(name, …)` in this realm, before the
+    /// document's elements of that name are upgraded. A host that matches selectors on its own tree answers `:defined`
+    /// from it (Selectors 4 §13.5: an element whose custom element state is "custom"), since its tree holds no custom
+    /// element state. `JUST_CUSTOM_DEFINED_HOOK_LEGACY=1`: never called.
+    public var customElementDefinedHook: ((String) -> Void)? {
+        get { justHostStateIfAny(realm)?.page?.customElementDefinedHook }
+        set { withRealm { justDOMPage(h).customElementDefinedHook = newValue } }
     }
 
     /// Drops wrappers that hold no JS-visible state and that nothing but the map references (they are recreated on

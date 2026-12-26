@@ -79,6 +79,9 @@ nonisolated struct JustArenaState {
     var hookCtx: UnsafeMutableRawPointer?
     var willFree: (@convention(c) (UnsafeMutableRawPointer?, UnsafeMutableRawPointer) -> Void)?
     var version: UInt64
+    /// Bumped by every attribute write (`attributeChanged`): readers that cache attribute-derived values (names,
+    /// values, class tokens) per node stay valid across child-list and text writes.
+    var attrVersion: UInt64
     var liveNodes: Int
     var liveStrings: Int
     var liveAttrs: Int
@@ -99,7 +102,7 @@ nonisolated struct JustArena {
         p.initialize(to: JustArenaState(
             slabs: table, slabCap: 8, slabCount: 0, bump: 1, freeHead: nil, queue: nil, draining: false,
             destroying: false, sink: sink, wk: JustDOMWellKnown(), hookCtx: nil, willFree: nil, version: 1,
-            liveNodes: 0, liveStrings: 0, liveAttrs: 0, liveExts: 0, liveIDMaps: 0, totalAllocated: 0))
+            attrVersion: 1, liveNodes: 0, liveStrings: 0, liveAttrs: 0, liveExts: 0, liveIDMaps: 0, totalAllocated: 0))
         let a = JustArena(s: p)
         p.pointee.wk = JustDOMWellKnown(
             id: sink.atom("id"), class: sink.atom("class"), lang: sink.atom("lang"), xmlLang: sink.atom("xml:lang"),
@@ -129,6 +132,8 @@ nonisolated struct JustArena {
     var sink: any JustDOMAtomSink { s.pointee.sink }
     var wk: JustDOMWellKnown { s.pointee.wk }
     var version: UInt64 { s.pointee.version }
+    /// Moves on attribute writes only (see `JustArenaState.attrVersion`).
+    var attrVersion: UInt64 { s.pointee.attrVersion }
     var liveNodes: Int { s.pointee.liveNodes }
     var liveStrings: Int { s.pointee.liveStrings }
     var liveAttrs: Int { s.pointee.liveAttrs }
@@ -625,6 +630,7 @@ nonisolated struct JustArena {
 
     private func attributeChanged(_ n: JustNodePtr, _ name: UInt32) {
         s.pointee.version &+= 1
+        s.pointee.attrVersion &+= 1
         guard let a = attrs(n) else { return }
         if n.pointee.type == JustNodeType.doctype { return }
         let wk = s.pointee.wk

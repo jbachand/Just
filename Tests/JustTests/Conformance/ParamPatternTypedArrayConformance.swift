@@ -1,5 +1,5 @@
 // ParamPatternTypedArrayConformance.swift
-// Just (TEST-07, ported from Tests/JeffJSTests/ParamPatternTypedArrayConformance.swift) — conformance groups for three defects found on apple.com:
+// Just (TEST-07, ported from Tests/JeffJSTests/ParamPatternTypedArrayConformance.swift) — conformance groups for three defects found on one page:
 //
 //   "ParameterPatterns"   a destructuring parameter's `= default` was never
 //                          applied (`function f({silent: t = !1} = {}) {}; f()`
@@ -21,7 +21,7 @@ import Foundation
 extension JustTestRunner {
 
     static let parameterPatternCases: [(String, String)] = [
-        // The apple.com AnimSystem shape.
+        // The animation system's shape.
         ("object pattern default applies when the argument is missing",
          "(function(){ function f({silent: t = !1} = {}){ return t; } return f() === false; })()"),
         ("class method with a defaulted object pattern",
@@ -75,7 +75,7 @@ extension JustTestRunner {
     static let typedArrayIterationCases: [(String, String)] = [
         ("[Symbol.iterator] is values, shared by every view type",
          "(function(){ var P = Object.getPrototypeOf(Int8Array.prototype); return typeof new Float32Array(1)[Symbol.iterator] === 'function' && Float32Array.prototype[Symbol.iterator] === Float32Array.prototype.values && Uint8Array.prototype.values === Float64Array.prototype.values && P.hasOwnProperty(Symbol.iterator) && !Float32Array.prototype.hasOwnProperty('values'); })()"),
-        ("array destructuring of a Float32Array (apple.com quaternion)",
+        ("array destructuring of a Float32Array (quaternion)",
          "(function(){ var q = new Float32Array(4); q[3] = 1; const [i, r, n, a] = q; return i === 0 && r === 0 && n === 0 && a === 1; })()"),
         ("spread, for-of, Array.from",
          "(function(){ var n = 0; for (var x of new Uint8Array([1, 2, 3])) n += x; return n === 6 && [...new Int16Array([4, 5])].join() === '4,5' && Array.from(new Uint8Array([7, 8])).join() === '7,8'; })()"),

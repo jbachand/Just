@@ -1607,7 +1607,10 @@ nonisolated private func justLoop(_ h: JustHeapPtr, _ base: UnsafeMutablePointer
                 // dispatch through the class vtable (justCall/justConstruct). A non-callable callee keeps the
                 // generic message (CORE-09 will make the VM site value-specific via justThrowNotCallable).
                 let okToCall = !isCall && !isMethod ? justIsConstructor(h, fv) : justIsCallable(h, fv)
-                guard okToCall else { _ = fail(!isCall && !isMethod ? JustError.notAConstructor : JustError.notAFunction, w, value: fv); break unwind }
+                guard okToCall else {
+                    if justCallUndefinedDebug, isCall || isMethod { justDebugNotCallable(h, fv, receiver: isMethod ? calleeP.pointee : nil) }
+                    _ = fail(!isCall && !isMethod ? JustError.notAConstructor : JustError.notAFunction, w, value: fv); break unwind
+                }
                 h.pointee.vmSP = sp; h.pointee.vmFP = fp + 1
                 guard let result = justCallOtherCallable(h, fv, isCall: isCall, isMethod: isMethod, calleeP: calleeP, argc: argc, ip: ip)
                 else { break unwind }

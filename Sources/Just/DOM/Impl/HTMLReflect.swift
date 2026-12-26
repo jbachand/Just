@@ -25,12 +25,25 @@ nonisolated func justReflectSetNullableString(_ h: JustHeapPtr, _ object: JustHT
     }
 }
 
+/// `JUST_BASE_URL_WALK_LEGACY=1`: find the `<base href>` with a node-by-node walk through the host protocol (old).
+nonisolated let justBaseURLWalkLegacy = ProcessInfo.processInfo.environment["JUST_BASE_URL_WALK_LEGACY"] == "1"
+
+/// The first HTML `<base>` with an `href` in tree order. A host that runs selectors itself answers in one call; the
+/// walk made one host call per node, on every reflected URL read (`a.href`, `img.src`), which on a large document
+/// without a `<base>` visited every node each time.
+nonisolated func justDOMFirstBaseWithHref(_ document: JustHostNode) -> JustHostNode? {
+    if !justBaseURLWalkLegacy, case .nodes(let found) = document.justQuerySelectorAll("base[href]", firstOnly: false) {
+        return found.first { justDOMIsHTML($0) }
+    }
+    return justDOMFirstDescendant(document, {
+        $0.justLocalName == "base" && justDOMIsHTML($0) && justDOMAttrByNS($0, nil, "href") != nil
+    })
+}
+
 nonisolated func justDOMDocumentBaseURL(_ node: JustHostNode) -> String {
     guard let document = justDOMDocumentOf(node) else { return "about:blank" }
     let fallback = document.justURL
-    guard let base = justDOMFirstDescendant(document, {
-        $0.justLocalName == "base" && justDOMIsHTML($0) && justDOMAttrByNS($0, nil, "href") != nil
-    }), let href = justDOMAttrByNS(base, nil, "href")?.value,
+    guard let base = justDOMFirstBaseWithHref(document), let href = justDOMAttrByNS(base, nil, "href")?.value,
        let url = WHATWGURL.parse(href, base: fallback),
        url.scheme != "data", url.scheme != "javascript" else { return fallback }
     return url.href

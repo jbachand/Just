@@ -144,6 +144,9 @@ nonisolated extension JustRuntime {
             let record = justPromiseRecord(promise.objPtr)
             if !task.handled && record.pointee.isHandled { continue }
             let reason = record.pointee.result
+            if justRejectionDebug, !task.handled {
+                justDebugRejection(h, reason, String(describing: JustRejectionScriptStatus(rawValue: record.pointee.rejectionScript) ?? .unattributed))
+            }
             if !task.handled {
                 switch JustRejectionScriptStatus(rawValue: record.pointee.rejectionScript) ?? .unattributed {
                 case .muted:

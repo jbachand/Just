@@ -3,20 +3,41 @@ import Foundation
 
 nonisolated private final class JustStyleDeclaration {
     let node: JustHostNode?
+    /// CSS-RULES: a rule's declarations (DOM/Impl/CSSRules.swift); edits rewrite the rule.
+    let rule: JustInlineCSSRule?
     let computed: [(name: String, value: String)]
     var block = JustCSSBlock()
     var parsedAttribute: String?
 
-    init(node: JustHostNode) { self.node = node; computed = [] }
-    init(computed: [(name: String, value: String)]) { node = nil; self.computed = computed }
+    init(node: JustHostNode) { self.node = node; rule = nil; computed = [] }
+    init(rule: JustInlineCSSRule) { node = nil; self.rule = rule; computed = [] }
+    init(computed: [(name: String, value: String)]) { node = nil; rule = nil; self.computed = computed }
+
+    /// Inline or rule declarations (editable), not a computed style.
+    var live: Bool { node != nil || rule != nil }
 
     func refresh() {
+        if let rule {
+            let body = justCSSRuleBody(rule) ?? ""
+            if parsedAttribute != body { block.parse(body); parsedAttribute = body }
+            return
+        }
         guard let node else { return }
         let attribute = justDOMAttrByNS(node, nil, "style")?.value
         if parsedAttribute != attribute {
             block.parse(attribute ?? "")
             parsedAttribute = attribute
         }
+    }
+
+    func commit(_ h: JustHeapPtr) {
+        if let rule {
+            let text = block.cssText
+            justCSSRuleSetBody(h, rule, text)
+            parsedAttribute = justCSSRuleBody(rule)
+            return
+        }
+        if let node { write(h, node) }
     }
 
     func write(_ h: JustHeapPtr, _ node: JustHostNode) {
@@ -26,7 +47,7 @@ nonisolated private final class JustStyleDeclaration {
     }
 
     func propertyValue(_ property: String) -> String {
-        if node != nil {
+        if live {
             refresh()
             return block.value(property)
         }
@@ -40,12 +61,12 @@ nonisolated private final class JustStyleDeclaration {
 
     var count: Int {
         refresh()
-        return node == nil ? computed.count : block.count
+        return live ? block.count : computed.count
     }
 
     func item(_ index: Int) -> String? {
         refresh()
-        if node != nil { return block.item(index) }
+        if live { return block.item(index) }
         return computed.indices.contains(index) ? computed[index].name : nil
     }
 }
@@ -57,6 +78,11 @@ nonisolated private func justNewStyleDeclaration(_ h: JustHeapPtr, _ style: Just
     let result = justIDLNewWrapper(h, id, payload: payload, cls: cls)
     if result.isException { Unmanaged<AnyObject>.fromOpaque(payload).release() }
     return result
+}
+
+/// CSS-RULES: the CSSStyleProperties of a rule's declaration block.
+nonisolated func justCSSRuleStyleValue(_ h: JustHeapPtr, _ rule: JustInlineCSSRule) -> JustValue {
+    justNewStyleDeclaration(h, JustStyleDeclaration(rule: rule))
 }
 
 nonisolated func justCSSStyleComputed(_ h: JustHeapPtr, _ declarations: [(name: String, value: String)]) -> JustValue {
@@ -85,15 +111,15 @@ nonisolated private func justStyleReadOnly(_ h: JustHeapPtr) {
 }
 
 nonisolated func justImpl_CSSStyleDeclaration_get_cssText(_ h: JustHeapPtr, _ o: JustHTMLElementObject) -> JustValue {
-    guard let style = justStyleDeclaration(o), style.node != nil else { return justDOMNewStr(h, "") }
+    guard let style = justStyleDeclaration(o), style.live else { return justDOMNewStr(h, "") }
     style.refresh()
     return justDOMNewStr(h, style.block.cssText)
 }
 
 nonisolated func justImpl_CSSStyleDeclaration_set_cssText(_ h: JustHeapPtr, _ o: JustHTMLElementObject, _ value: JustValue) {
-    guard let style = justStyleDeclaration(o), let node = style.node else { justStyleReadOnly(h); return }
+    guard let style = justStyleDeclaration(o), style.live else { justStyleReadOnly(h); return }
     style.block.parse(justDOMStr(h, value))
-    style.write(h, node)
+    style.commit(h)
 }
 
 nonisolated func justImpl_CSSStyleDeclaration_get_length(_ h: JustHeapPtr, _ o: JustHTMLElementObject) -> UInt32 {
@@ -101,7 +127,8 @@ nonisolated func justImpl_CSSStyleDeclaration_get_length(_ h: JustHeapPtr, _ o: 
 }
 
 nonisolated func justImpl_CSSStyleDeclaration_get_parentRule(_ h: JustHeapPtr, _ o: JustHTMLElementObject) -> JustValue {
-    .null
+    guard let rule = justStyleDeclaration(o)?.rule else { return .null }
+    return justCSSRuleValue(h, rule)
 }
 
 nonisolated func justImpl_CSSStyleDeclaration_item(_ h: JustHeapPtr, _ o: JustHTMLElementObject, _ index: UInt32) -> JustValue {
@@ -117,7 +144,7 @@ nonisolated func justImpl_CSSStyleDeclaration_getPropertyValue(
 nonisolated func justImpl_CSSStyleDeclaration_getPropertyPriority(
     _ h: JustHeapPtr, _ o: JustHTMLElementObject, _ property: JustValue
 ) -> JustValue {
-    guard let style = justStyleDeclaration(o), style.node != nil else { return justDOMNewStr(h, "") }
+    guard let style = justStyleDeclaration(o), style.live else { return justDOMNewStr(h, "") }
     style.refresh()
     return justDOMNewStr(h, style.block.priority(justDOMStr(h, property)))
 }
@@ -125,9 +152,9 @@ nonisolated func justImpl_CSSStyleDeclaration_getPropertyPriority(
 nonisolated private func justStyleSetProperty(
     _ h: JustHeapPtr, _ o: JustHTMLElementObject, _ property: String, _ value: String, _ priority: String
 ) {
-    guard let style = justStyleDeclaration(o), let node = style.node else { justStyleReadOnly(h); return }
+    guard let style = justStyleDeclaration(o), style.live else { justStyleReadOnly(h); return }
     style.refresh()
-    if style.block.setProperty(property, value, priority) { style.write(h, node) }
+    if style.block.setProperty(property, value, priority) { style.commit(h) }
 }
 
 nonisolated func justImpl_CSSStyleDeclaration_setProperty(
@@ -139,13 +166,13 @@ nonisolated func justImpl_CSSStyleDeclaration_setProperty(
 nonisolated func justImpl_CSSStyleDeclaration_removeProperty(
     _ h: JustHeapPtr, _ o: JustHTMLElementObject, _ property: JustValue
 ) -> JustValue {
-    guard let style = justStyleDeclaration(o), let node = style.node else {
+    guard let style = justStyleDeclaration(o), style.live else {
         justStyleReadOnly(h)
         return .exception
     }
     style.refresh()
     guard let removed = style.block.removeProperty(justDOMStr(h, property)) else { return justDOMNewStr(h, "") }
-    style.write(h, node)
+    style.commit(h)
     return justDOMNewStr(h, removed)
 }
 

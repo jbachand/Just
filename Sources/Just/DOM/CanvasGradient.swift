@@ -34,10 +34,15 @@ nonisolated final class JustCanvasGradientImpl: JustWrapperImpl {
 nonisolated enum JustCanvasPaintStyle {
     case color(String)
     case gradient(JustCanvasGradientImpl)
+    case pattern(JustCanvasPatternImpl)
 
-    var gradient: JustCanvasGradientImpl? {
-        if case .gradient(let gradient) = self { return gradient }
-        return nil
+    /// The wrapper object the style keeps alive.
+    var object: JustWrapperImpl? {
+        switch self {
+        case .color: nil
+        case .gradient(let gradient): gradient
+        case .pattern(let pattern): pattern
+        }
     }
 }
 

@@ -108,8 +108,8 @@ nonisolated struct JustHTMLTokenizer<Sink: JustHTMLAtomSink>: ~Copyable {
     /// The token produced by the last `next()`.
     private(set) var token = JustHTMLToken()
 
-    private let inp: UnsafePointer<UInt8>
-    private let n: Int
+    private var inp: UnsafePointer<UInt8>
+    private var n: Int
     private let owned: UnsafeMutablePointer<UInt8>?
     private var pos = 0
 
@@ -125,9 +125,10 @@ nonisolated struct JustHTMLTokenizer<Sink: JustHTMLAtomSink>: ~Copyable {
     // MARK: - Init
 
     /// `utf8` must stay alive and unchanged for the tokenizer's lifetime unless it needed CR/LF normalisation
-    /// (then the tokenizer works on a private copy). A leading BOM is skipped.
-    init(utf8: UnsafeBufferPointer<UInt8>, sink: Sink) {
-        let (p, count, own) = Self.prepare(utf8.baseAddress, utf8.count)
+    /// (then the tokenizer works on a private copy). A leading BOM is skipped when `skipBOM` (network bytes); string
+    /// input (innerHTML, DOMParser) keeps it as a U+FEFF character, as WebKit does.
+    init(utf8: UnsafeBufferPointer<UInt8>, sink: Sink, skipBOM: Bool = true) {
+        let (p, count, own) = Self.prepare(utf8.baseAddress, utf8.count, skipBOM: skipBOM)
         self.inp = p; self.n = count; self.owned = own
         self.sink = sink
         attrs = UnsafeMutablePointer<JustHTMLAttr>.allocate(capacity: 16)
@@ -135,7 +136,7 @@ nonisolated struct JustHTMLTokenizer<Sink: JustHTMLAtomSink>: ~Copyable {
     }
 
     /// UTF-16 input, transcoded once into a private UTF-8 buffer (lone surrogates become U+FFFD).
-    init(utf16: UnsafeBufferPointer<UInt16>, sink: Sink) {
+    init(utf16: UnsafeBufferPointer<UInt16>, sink: Sink, skipBOM: Bool = true) {
         let cap = max(utf16.count * 3, 1)
         let tmp = UnsafeMutablePointer<UInt8>.allocate(capacity: cap)
         var o = 0
@@ -150,13 +151,24 @@ nonisolated struct JustHTMLTokenizer<Sink: JustHTMLAtomSink>: ~Copyable {
             } else if c >= 0xDC00 && c <= 0xDFFF { c = 0xFFFD }
             o += Self.encode(c, tmp + o)
         }
-        let (p, count, own) = Self.prepare(UnsafePointer(tmp), o)
+        let (p, count, own) = Self.prepare(UnsafePointer(tmp), o, skipBOM: skipBOM)
         if own != nil { tmp.deallocate(); self.owned = own } else { self.owned = tmp }
         self.inp = p; self.n = count
         self.sink = sink
         attrs = UnsafeMutablePointer<JustHTMLAttr>.allocate(capacity: 16)
         scratch = UnsafeMutablePointer<UInt8>.allocate(capacity: 8)
         // When no normalisation copy was made, `p` points into `tmp` (owned above); BOM skipping only advances it.
+    }
+
+    /// Streaming input (DOM/HTMLStreamParser.swift): no buffer yet; the stream parser points the tokenizer at its own
+    /// (already BOM-stripped, CR/LF-normalised) bytes with `streamSetInput` before every `next()`.
+    init(streamingSink sink: Sink) {
+        self.inp = UnsafePointer(bitPattern: 1)!
+        self.n = 0
+        self.owned = nil
+        self.sink = sink
+        attrs = UnsafeMutablePointer<JustHTMLAttr>.allocate(capacity: 16)
+        scratch = UnsafeMutablePointer<UInt8>.allocate(capacity: 8)
     }
 
     deinit {
@@ -166,7 +178,7 @@ nonisolated struct JustHTMLTokenizer<Sink: JustHTMLAtomSink>: ~Copyable {
     }
 
     /// BOM skip + CR/LF normalisation (§13.2.3.5). Returns the working pointer, count and an owned copy if made.
-    private static func prepare(_ src: UnsafePointer<UInt8>?, _ count: Int)
+    private static func prepare(_ src: UnsafePointer<UInt8>?, _ count: Int, skipBOM: Bool)
         -> (UnsafePointer<UInt8>, Int, UnsafeMutablePointer<UInt8>?) {
         guard let src, count > 0 else {
             let z = UnsafeMutablePointer<UInt8>.allocate(capacity: 1)
@@ -174,7 +186,7 @@ nonisolated struct JustHTMLTokenizer<Sink: JustHTMLAtomSink>: ~Copyable {
         }
         var p = src
         var c = count
-        if c >= 3, p[0] == 0xEF, p[1] == 0xBB, p[2] == 0xBF { p += 3; c -= 3 }
+        if skipBOM, c >= 3, p[0] == 0xEF, p[1] == 0xBB, p[2] == 0xBF { p += 3; c -= 3 }
         if memchr(p, 0x0D, c) == nil { return (p, c, nil) }
         let out = UnsafeMutablePointer<UInt8>.allocate(capacity: max(c, 1))
         var o = 0
@@ -222,6 +234,29 @@ nonisolated struct JustHTMLTokenizer<Sink: JustHTMLAtomSink>: ~Copyable {
             if k != .eof { return k }
         }
     }
+
+    // MARK: - Streaming (DOM/HTMLStreamParser.swift)
+
+    /// What a token's attempt may change and a rollback restores (`lastTag` changes only with a returned start tag).
+    struct StreamMark {
+        var pos: Int
+        var contentState: JustHTMLContentState
+        var pendingRawEnd: Bool
+    }
+
+    /// The read position in the current input.
+    var streamPos: Int { pos }
+    /// The appropriate end tag's length (the `</name` a raw-text token waits for).
+    var streamLastTagCount: Int { lastTag.count }
+    func streamMark() -> StreamMark { StreamMark(pos: pos, contentState: contentState, pendingRawEnd: pendingRawEnd) }
+    mutating func streamRestore(_ m: StreamMark) {
+        pos = m.pos; contentState = m.contentState; pendingRawEnd = m.pendingRawEnd
+    }
+    /// Points the tokenizer at `count` bytes (the buffer may have moved or grown since the last call; `pos` keeps its
+    /// offset). Call between tokens only.
+    mutating func streamSetInput(_ p: UnsafePointer<UInt8>, count: Int) { inp = p; n = count }
+    /// Moves the read position by `delta` (the stream parser dropped consumed input before `pos`).
+    mutating func streamShift(_ delta: Int) { pos -= delta }
 
     // MARK: - Slice builder (input slice unless a replacement forces the arena)
 

@@ -396,6 +396,7 @@ nonisolated private func justPatternApply(_ h: JustHeapPtr, _ mode: Int32,
     // PARSE-24: the VM's own call / construct failures, completed from the call's source span.
     if mode != JustPatSub.applyConstruct {
         guard justIsCallable(h, fv) else {
+            if justCallUndefinedDebug { justDebugNotCallable(h, fv, receiver: mode == JustPatSub.applyMethod ? base[0] : nil) }
             _ = justThrowAppended(h, .typeError, justJscNotAFunctionBase(h, fv), JustAppender.notAFunction, fv); return (sp, 0)
         }
     } else if !justIsConstructor(h, fv) {

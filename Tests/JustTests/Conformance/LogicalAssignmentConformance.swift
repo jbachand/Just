@@ -3,7 +3,7 @@
 //
 // The parser picked the "variable" code path whenever the LHS *started* with a
 // variable read, so `o.a ||= v` stored v into `o` and left `o.a` untouched, and
-// `o[k] ??= v` did the same. Google's search results bundle does
+// `o[k] ??= v` did the same. A minified bundle does
 // `xva=function(){_.nTa||=new _.oTa;return _.nTa}` — it overwrote its `_`
 // namespace object and every later `_.x(...)` threw "undefined is not a
 // function". Member targets now evaluate the base (and key) once, read the
@@ -19,7 +19,7 @@ extension JustTestRunner {
     static let logicalAssignmentCases: [(String, String)] = [
         ("o.a ||= v stores into o.a, not o",
          "(function(){ var o = {}; var r = (o.a ||= 5); return r === 5 && o.a === 5 && typeof o === 'object'; })()"),
-        ("the Google shape: _.n ||= new _.C; return _.n",
+        ("the bundle's shape: _.n ||= new _.C; return _.n",
          "(function(){ var _ = {}; _.C = function(){ this.x = 1; }; var get = function(){ _.n ||= new _.C; return _.n; }; var a = get(), b = get(); return a === b && a.x === 1 && typeof _.C === 'function'; })()"),
         ("o.a &&= v / o.a ??= v keep or replace per the operator",
          "(function(){ var o = { a: 1, b: 0, c: null, d: 0 }; var r1 = (o.a &&= 2), r2 = (o.b &&= 3), r3 = (o.c ??= 4), r4 = (o.d ??= 5); return r1 === 2 && o.a === 2 && r2 === 0 && o.b === 0 && r3 === 4 && o.c === 4 && r4 === 0 && o.d === 0; })()"),

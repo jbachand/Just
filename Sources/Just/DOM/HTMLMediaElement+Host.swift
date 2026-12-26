@@ -47,11 +47,23 @@ nonisolated final class JustMediaRecord {
     var errorObject: JustValue = .undefined
     var errorObjectCode = 0
     var released = false
+    /// Set for a host whose objects are recreated (`justStateKeyIsLive`): the record is found by the node's key and
+    /// lives while the node does; `pin` holds the host object while the element has pending activity.
+    var isLive: (() -> Bool)?
+    var pin: JustHostNode?
     init(element: JustMediaElement, realm: UInt8) { self.element = element; self.realm = realm }
+
+    /// After a lookup or a task: keep the node's object while the element can still queue events.
+    func updatePin() {
+        guard isLive != nil else { return }
+        pin = element.hasPendingActivity || !pendingPlays.isEmpty ? element.node : nil
+    }
 }
 
 nonisolated final class JustMediaRealmState {
-    var records: [ObjectIdentifier: JustMediaRecord] = [:]
+    /// Keyed by `JustHostNode.justStateKey` (FORMS-KEY: the node, not a host object that may be recreated).
+    var records: [JustHostNodeKey: JustMediaRecord] = [:]
+    var purgeAt = 64
     weak var host: JustMediaHost?
 }
 
@@ -77,29 +89,50 @@ nonisolated func justMediaState(_ h: JustHeapPtr) -> JustMediaRealmState {
 nonisolated func justMediaRealmRelease(_ h: JustHeapPtr, _ s: JustMediaRealmState) {
     let rs = s.records
     s.records = [:]
-    for (_, r) in rs {
-        r.released = true
-        r.element.onTaskQueued = nil
-        r.element.shutdown()
-        let ps = r.pendingPlays
-        r.pendingPlays = []
-        for p in ps { justFree(h, p) }
-        let e = r.errorObject
-        r.errorObject = .undefined
-        justFree(h, e)
-    }
+    for (_, r) in rs { justMediaRecordRelease(h, r) }
+}
+
+/// One record lets go of its JS values; its queued tasks become no-ops.
+nonisolated func justMediaRecordRelease(_ h: JustHeapPtr, _ r: JustMediaRecord) {
+    r.released = true
+    r.pin = nil
+    r.element.onTaskQueued = nil
+    r.element.shutdown()
+    let ps = r.pendingPlays
+    r.pendingPlays = []
+    for p in ps { justFree(h, p) }
+    let e = r.errorObject
+    r.errorObject = .undefined
+    justFree(h, e)
 }
 
 /// The record of a media node, made on first use.
 nonisolated func justMediaRecordFor(_ h: JustHeapPtr, _ node: JustHostNode) -> JustMediaRecord {
     let s = justMediaState(h)
-    let key = ObjectIdentifier(node)
-    if let r = s.records[key], r.element.node === node { return r }
+    let key = node.justStateKey
+    if let r = s.records[key] {
+        if r.isLive != nil {
+            r.element.rebind(node)
+            r.updatePin()
+            return r
+        }
+        if r.element.node === node { return r }
+    }
     let el = JustMediaElement(node: node, host: s.host)
     el.baseURL = justDOMDocumentBaseURL(node)
     let r = JustMediaRecord(element: el, realm: h.pointee.realm.pointee.index)
+    r.isLive = node.justStateKeyIsLive
     el.onTaskQueued = { [unowned(unsafe) r] task in justMediaPostTask(h, r, task) }
+    if r.isLive != nil, s.records.count >= s.purgeAt {
+        // Records of freed nodes go (an object-keyed record is replaced when its key is reused, as before).
+        for (k, old) in s.records where old.isLive.map({ !$0() }) == true {
+            s.records.removeValue(forKey: k)
+            justMediaRecordRelease(h, old)
+        }
+        s.purgeAt = max(64, s.records.count * 2)
+    }
     s.records[key] = r
+    r.updatePin()
     return r
 }
 
@@ -130,6 +163,7 @@ nonisolated func justMediaPostTask(_ h: JustHeapPtr, _ r: JustMediaRecord, _ tas
     justSetTaskHandler(h, kind: justMediaTaskKind, justMediaTask)
     let box = JustMediaTaskBox(record: r, settle: settle, settleKind: kind)
     justPostTask(h, kind: justMediaTaskKind, payload: Unmanaged.passRetained(box).toOpaque())
+    r.updatePin()
 }
 
 nonisolated let justMediaTask: JustTaskHandler = { hp, _, payload, run in
@@ -139,6 +173,7 @@ nonisolated let justMediaTask: JustTaskHandler = { hp, _, payload, run in
     let rec = box.record
     defer { for p in box.settle { justFree(h, p) } }
     guard run, !rec.released, let r = h.pointee.realms[Int(rec.realm)] else { return }
+    defer { rec.updatePin() }
     let saved = h.pointee.realm
     if r != saved { justEnterRealm(h, r) }
     defer { if h.pointee.realm != saved, h.pointee.realms[Int(saved.pointee.index)] == saved { justEnterRealm(h, saved) } }
@@ -368,6 +403,7 @@ nonisolated func justImpl_HTMLMediaElement_play(_ h: JustHeapPtr, _ o: UnsafeMut
     let p = justNewPromiseValue(h)
     if p.isException { return p }
     r.pendingPlays.append(justDupped(p))
+    r.updatePin()
     let outcome = el.play()
     if outcome != .pending, let i = r.pendingPlays.lastIndex(where: { $0.bits == p.bits }) {
         let mine = r.pendingPlays.remove(at: i)

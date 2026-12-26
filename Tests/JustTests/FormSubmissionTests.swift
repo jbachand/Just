@@ -242,4 +242,26 @@ final class FormSubmissionTests: XCTestCase {
             before && after && shrunk && options.length === 3 && select[2] instanceof HTMLOptionElement
             """)
     }
+
+    /// A host drawing a select hears script's change and reads the chosen option back.
+    func testSelectChangeReachesHost() {
+        var heard: [String] = []
+        page.ctx.formValueDidChange = { n, v in heard.append(n.justLocalName + "=" + v) }
+        check("const s = add('select', {id: 'sz'}); add('option', {value: 's'}, s); add('option', {value: 'l'}, s); s.value = 'l'; s.value === 'l'")
+        XCTAssertEqual(heard, ["select=l"])
+        func find(_ n: JustHostNode?) -> JustHostNode? {
+            var c = n?.justFirstChild
+            while let x = c {
+                if x.justAttribute(namespaceURI: nil, localName: "id")?.value == "sz" { return x }
+                if let f = find(x) { return f }
+                c = x.justNextSibling
+            }
+            return nil
+        }
+        let sel = find(page.doc)!
+        XCTAssertEqual(page.ctx.formSelectedOptions(sel).map { $0.justAttribute(namespaceURI: nil, localName: "value")?.value }, ["l"])
+        check("document.getElementById('sz').selectedIndex = 0; true")
+        XCTAssertEqual(page.ctx.formSelectedOptions(sel).map { $0.justAttribute(namespaceURI: nil, localName: "value")?.value }, ["s"])
+        XCTAssertEqual(heard.last, "select=s")
+    }
 }

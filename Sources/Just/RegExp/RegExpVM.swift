@@ -149,7 +149,7 @@ nonisolated struct RegExpPrefilter {
             ch = UInt32(code[pc + 1]) | (UInt32(code[pc + 2]) << 8)
             if pc == regExpHeaderSize + 2 && code[regExpHeaderSize + 1] == 0 && !(ch >= 0xD800 && ch <= 0xDFFF) { firstEnd = pc + 3 }
             // Pure literal? Only when the prefix walk started after save_start 0 and one capture exists.
-            let bcEnd = min(code.count, regExpHeaderSize + (Int(code[3]) | (Int(code[4]) << 8)))
+            let bcEnd = min(code.count, regExpHeaderSize + regExpBytecodeLength(code))
             if pc == regExpHeaderSize + 2 && code[regExpHeaderSize + 1] == 0 && code[2] <= 1 {
                 var q = pc, n = 0
                 while q + 3 <= bcEnd && code[q] == 1 {
@@ -189,7 +189,7 @@ nonisolated struct RegExpPrefilter {
                 }
             }
         case 28: // simpleGreedyQuant
-            let end = min(code.count, regExpHeaderSize + Int(code[3]) + (Int(code[4]) << 8))
+            let end = min(code.count, regExpHeaderSize + regExpBytecodeLength(code))
             if readQuantifiedPrefix(code, pc, end) { kind = .quantifiedPrefix }
         default:
             return
@@ -253,7 +253,7 @@ nonisolated struct RegExpPrefilter {
         let root = regExpHeaderSize
         guard !flags.contains(.ignoreCase), code.count > root + 7,
               code[root] == 11, code[root + 1] == 0, code[root + 2] == 9 else { return nil }
-        let end = root + Int(code[3]) + (Int(code[4]) << 8)
+        let end = root + regExpBytecodeLength(code)
         guard end <= code.count, end < 32768 else { return nil }
         var arms = [(split: Int, after: Int, starts: Self)]()
         var pc = root + 2
@@ -483,7 +483,7 @@ nonisolated struct RegExpMachine<U: FixedWidthInteger & UnsignedInteger> {
     init(code: UnsafeBufferPointer<UInt8>, input: UnsafePointer<U>, length: Int,
          scratch: UnsafeMutablePointer<RegExpScratch>) {
         bc = code.baseAddress!
-        let bcLen = Int(code[3]) | (Int(code[4]) << 8)
+        let bcLen = regExpBytecodeLength(code)
         bcStart = regExpHeaderSize
         bcEnd = min(code.count, regExpHeaderSize + bcLen)
         self.input = input

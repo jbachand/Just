@@ -3,7 +3,7 @@
 // Promise.all / allSettled / race / any take any iterable: GetIterator(iterable,
 // sync) looks up @@iterator). The helper read the *string* key "@@iterator",
 // which never exists, and only real Arrays got through an array-only fallback:
-// `Promise.all(new Set(...))` rejected with "object is not iterable". google.com's
+// `Promise.all(new Set(...))` rejected with "object is not iterable". A page's
 // module loader awaits `Promise.all(new Set([...]))` between the script chunks of
 // one module request; the chain stopped after the first chunk.
 //
@@ -54,7 +54,7 @@ extension JustTestRunner {
         ("a throwing @@iterator getter rejects with its error",
          "Promise.all({ get [Symbol.iterator](){ throw new Error('getter'); } }).then(function(){ globalThis.__pi = 'resolved'; }, function(e){ globalThis.__pi = e.message; });",
          "getter"),
-        ("the google.com loader shape: await Promise.all(new Set([...])) in an async executor",
+        ("the loader's shape: await Promise.all(new Set([...])) in an async executor",
          "var p1 = Promise.resolve(1); var h = new Set(); h.add(p1); h.add(Promise.resolve(2)); new Promise(async function(res){ try { await Promise.all(h); res('chunk2'); } catch (e) { res('REJ ' + e); } }).then(function(v){ globalThis.__pi = v; });",
          "chunk2"),
         // Promise.prototype.constructor === Promise (ES §27.2.5.1); it was

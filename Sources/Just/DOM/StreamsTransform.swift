@@ -9,7 +9,7 @@ nonisolated final class JustTransformState: JustWrapperImpl {
     var flush: JustValue = .undefined
     var cancel: JustValue = .undefined
     var finishPromise: JustValue = .undefined
-    var codec: JustStreamsTextCodec?
+    var codec: (any JustStreamsCodec)?
     var pressureChanged: JustValue = .undefined
     var backpressure = true
     var finished = false

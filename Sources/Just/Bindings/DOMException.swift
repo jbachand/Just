@@ -98,6 +98,10 @@ nonisolated func justNewDOMExceptionValue(_ h: JustHeapPtr, name: JustValue, mes
 nonisolated func justNewDOMException(_ h: JustHeapPtr, _ name: String, _ message: String? = nil) -> JustValue {
     let n = justNewString(h, name), m = justNewString(h, message ?? justDOMExceptionDefaultMessage(name))
     defer { justFree(h, n); justFree(h, m) }
+    if justRejectionDebug {                         // Runtime/DebugTrace.swift: which host API made it, called from where
+        let at = justStackCaptureForHost(h).map { $0.stack.split(separator: "\n").prefix(3).joined(separator: " | ") } ?? "no script frame"
+        fputs("[JustRejection] host DOMException \(name): \(message ?? justDOMExceptionDefaultMessage(name)) at \(at)\n", stderr)
+    }
     if let v = justNewDOMExceptionValue(h, name: n, message: m) { return v }
     // No web surface in this realm (a plain JustRuntime): an Error carrying the name.
     let e = justNewError(h, .error, message: justDupped(m))

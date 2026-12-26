@@ -14,10 +14,10 @@
 //     NotSupportedError "Unrecognized algorithm name" (JeffJS's text). The bytes are copied at call time, hashed, and the
 //     promise is resolved with a new ArrayBuffer by a HOST TASK on the BRG-02 loop (`justDigestTaskKind`): WebKit
 //     engines resolve from a crypto work queue, so a 0 ms timer queued before it runs first.
-//   * Every other SubtleCrypto method converts its arguments (generated binding; CryptoKey arguments fail the instance
-//     check, since no CryptoKey can be made yet), then rejects with NotSupportedError "crypto.subtle.<method> is not
-//     supported" (JeffJS's text). Documented gap: no encrypt / sign / keys until a
-//     later package implements them on CryptoKit.
+//   * encrypt / decrypt / sign / verify / generateKey / deriveKey / deriveBits / importKey / exportKey for the secret-key
+//     algorithms (AES-GCM / CBC / CTR, HMAC, PBKDF2, HKDF) and CryptoKey objects: DOM/CryptoSubtle.swift. Any other
+//     algorithm, wrapKey and unwrapKey convert their arguments (generated binding), then reject with NotSupportedError
+//     "crypto.subtle.<method> is not supported" (JeffJS's text). `JUST_SUBTLE_CRYPTO_LEGACY=1` = all of them reject.
 //   * Errors of promise-returning operations (brand, argument conversion) reject (generated `justIDLPromiseResult`).
 
 import Foundation
@@ -63,17 +63,21 @@ nonisolated func justImpl_Crypto_get_subtle(_ h: JustHeapPtr, _ o: UnsafeMutable
     return justIDLNewWrapper(h, id, payload: nil)
 }
 
-// MARK: - CryptoKey (no instance can be made yet; the getters exist for the shape)
+// MARK: - CryptoKey (DOM/CryptoSubtle.swift makes them)
 
 nonisolated func justImpl_CryptoKey_get_type(_ h: JustHeapPtr, _ o: UnsafeMutablePointer<JustObject>) -> JustValue {
     justNewStringASCII(h, "secret")
 }
-nonisolated func justImpl_CryptoKey_get_extractable(_ h: JustHeapPtr, _ o: UnsafeMutablePointer<JustObject>) -> Bool { false }
+nonisolated func justImpl_CryptoKey_get_extractable(_ h: JustHeapPtr, _ o: UnsafeMutablePointer<JustObject>) -> Bool {
+    justCryptoKeyImpl(o)?.extractable ?? false
+}
 nonisolated func justImpl_CryptoKey_get_algorithm(_ h: JustHeapPtr, _ o: UnsafeMutablePointer<JustObject>) -> JustValue {
-    justNewObjectValue(h, proto: justIntrinsicObject(h, .objectProto))
+    if let k = justCryptoKeyImpl(o) { return k.algorithm(h) }
+    return justNewObjectValue(h, proto: justIntrinsicObject(h, .objectProto))
 }
 nonisolated func justImpl_CryptoKey_get_usages(_ h: JustHeapPtr, _ o: UnsafeMutablePointer<JustObject>) -> JustValue {
-    justNewArray(h, capacity: 0)
+    if let k = justCryptoKeyImpl(o) { return k.usageList(h) }
+    return justNewArray(h, capacity: 0)
 }
 
 // MARK: - Algorithm normalisation
@@ -97,7 +101,7 @@ nonisolated func justCryptoNotSupported(_ h: JustHeapPtr, _ message: String) -> 
     justIDLRejectedPromise(h, justNewDOMException(h, "NotSupportedError", message))
 }
 /// Every SubtleCrypto method but digest (JeffJS's text).
-nonisolated private func justCryptoUnsupported(_ h: JustHeapPtr, _ method: String) -> JustValue {
+nonisolated func justCryptoUnsupported(_ h: JustHeapPtr, _ method: String) -> JustValue {
     justCryptoNotSupported(h, "crypto.subtle.\(method) is not supported")
 }
 
@@ -169,41 +173,50 @@ nonisolated func justImpl_SubtleCrypto_digest(_ h: JustHeapPtr, _ o: UnsafeMutab
 
 nonisolated func justImpl_SubtleCrypto_encrypt(_ h: JustHeapPtr, _ o: UnsafeMutablePointer<JustObject>, _ alg: JustIDLUnion,
                                                _ key: UnsafeMutablePointer<JustObject>, _ data: JustValue) -> JustValue {
-    justCryptoUnsupported(h, "encrypt")
+    if !justSubtleCryptoLegacy, let r = justSubtleCipher(h, alg, key, data, encrypt: true) { return r }
+    return justCryptoUnsupported(h, "encrypt")
 }
 nonisolated func justImpl_SubtleCrypto_decrypt(_ h: JustHeapPtr, _ o: UnsafeMutablePointer<JustObject>, _ alg: JustIDLUnion,
                                                _ key: UnsafeMutablePointer<JustObject>, _ data: JustValue) -> JustValue {
-    justCryptoUnsupported(h, "decrypt")
+    if !justSubtleCryptoLegacy, let r = justSubtleCipher(h, alg, key, data, encrypt: false) { return r }
+    return justCryptoUnsupported(h, "decrypt")
 }
 nonisolated func justImpl_SubtleCrypto_sign(_ h: JustHeapPtr, _ o: UnsafeMutablePointer<JustObject>, _ alg: JustIDLUnion,
                                             _ key: UnsafeMutablePointer<JustObject>, _ data: JustValue) -> JustValue {
-    justCryptoUnsupported(h, "sign")
+    if !justSubtleCryptoLegacy, let r = justSubtleSign(h, alg, key, nil, data) { return r }
+    return justCryptoUnsupported(h, "sign")
 }
 nonisolated func justImpl_SubtleCrypto_verify(_ h: JustHeapPtr, _ o: UnsafeMutablePointer<JustObject>, _ alg: JustIDLUnion,
                                               _ key: UnsafeMutablePointer<JustObject>, _ signature: JustValue, _ data: JustValue) -> JustValue {
-    justCryptoUnsupported(h, "verify")
+    if !justSubtleCryptoLegacy, let r = justSubtleSign(h, alg, key, signature, data) { return r }
+    return justCryptoUnsupported(h, "verify")
 }
 nonisolated func justImpl_SubtleCrypto_generateKey(_ h: JustHeapPtr, _ o: UnsafeMutablePointer<JustObject>, _ alg: JustIDLUnion,
                                                    _ extractable: Bool, _ usages: JustValueList) -> JustValue {
-    justCryptoUnsupported(h, "generateKey")
+    if !justSubtleCryptoLegacy, let r = justSubtleGenerateKey(h, alg, extractable, usages) { return r }
+    return justCryptoUnsupported(h, "generateKey")
 }
 nonisolated func justImpl_SubtleCrypto_deriveKey(_ h: JustHeapPtr, _ o: UnsafeMutablePointer<JustObject>, _ alg: JustIDLUnion,
                                                  _ baseKey: UnsafeMutablePointer<JustObject>, _ derived: JustIDLUnion,
                                                  _ extractable: Bool, _ usages: JustValueList) -> JustValue {
-    justCryptoUnsupported(h, "deriveKey")
+    if !justSubtleCryptoLegacy, let r = justSubtleDeriveKey(h, alg, baseKey, derived, extractable, usages) { return r }
+    return justCryptoUnsupported(h, "deriveKey")
 }
 nonisolated func justImpl_SubtleCrypto_deriveBits(_ h: JustHeapPtr, _ o: UnsafeMutablePointer<JustObject>, _ alg: JustIDLUnion,
                                                   _ baseKey: UnsafeMutablePointer<JustObject>, _ length: UInt32?) -> JustValue {
-    justCryptoUnsupported(h, "deriveBits")
+    if !justSubtleCryptoLegacy, let r = justSubtleDeriveBits(h, alg, baseKey, length) { return r }
+    return justCryptoUnsupported(h, "deriveBits")
 }
 nonisolated func justImpl_SubtleCrypto_importKey(_ h: JustHeapPtr, _ o: UnsafeMutablePointer<JustObject>, _ format: Int,
                                                  _ keyData: JustIDLUnion, _ alg: JustIDLUnion, _ extractable: Bool,
                                                  _ usages: JustValueList) -> JustValue {
-    justCryptoUnsupported(h, "importKey")
+    if !justSubtleCryptoLegacy, let r = justSubtleImportKey(h, format, keyData, alg, extractable, usages) { return r }
+    return justCryptoUnsupported(h, "importKey")
 }
 nonisolated func justImpl_SubtleCrypto_exportKey(_ h: JustHeapPtr, _ o: UnsafeMutablePointer<JustObject>, _ format: Int,
                                                  _ key: UnsafeMutablePointer<JustObject>) -> JustValue {
-    justCryptoUnsupported(h, "exportKey")
+    if !justSubtleCryptoLegacy, let r = justSubtleExportKey(h, format, key) { return r }
+    return justCryptoUnsupported(h, "exportKey")
 }
 nonisolated func justImpl_SubtleCrypto_wrapKey(_ h: JustHeapPtr, _ o: UnsafeMutablePointer<JustObject>, _ format: Int,
                                                _ key: UnsafeMutablePointer<JustObject>, _ wrappingKey: UnsafeMutablePointer<JustObject>,

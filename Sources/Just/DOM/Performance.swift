@@ -27,7 +27,8 @@
 //     interested in their type and ONE observer task is queued per Performance (a host task on the BRG-02 loop,
 //     `justPerfObserverTaskKind`): it runs each observer with a non-empty buffer as callback(list, observer) with
 //     this = observer; an exception is reported and the next observer runs. `new PerformanceMark()` queues nothing.
-//   * supportedEntryTypes: a new frozen array per get. A navigation entry requires a document timeline from the host.
+//   * supportedEntryTypes: a new frozen array per get. The navigation entry reads the host's document timeline; without
+//     one a document realm gets a fallback entry (document URL, zero or legacy-reader milestones).
 //
 // Not here (gaps, see brg08.idl): EventTarget parent / onresourcetimingbufferfull, eventCounts, interactionCount,
 // subresource / paint / event entries. clearResourceTimings / setResourceTimingBufferSize are kept
@@ -209,7 +210,7 @@ nonisolated extension JustContext {
 // MARK: - Records
 
 nonisolated enum JustPerfEntryKind: String {
-    case mark, measure, navigation
+    case mark, measure, navigation, paint
 }
 
 /// Payload shared by user-timing and navigation entry wrappers.
@@ -240,6 +241,7 @@ nonisolated final class JustPerfState {
     var marks: [JustValue] = []          // owned entry wrappers, insertion order
     var measures: [JustValue] = []
     var navigation: JustValue = .undefined    // owned, one per document realm
+    var paints: [JustValue] = []         // owned PerformancePaintTiming wrappers (DOM/PaintTiming.swift)
     var observers: [JustValue] = []      // owned registered PerformanceObserver wrappers
     var taskQueued = false
     var resourceBufferSize: UInt32 = 250
@@ -293,7 +295,7 @@ nonisolated let justPerfEntryTrace: JustTraceFn = { _, op, visit, ctx in
 nonisolated let justPerfStateFinalize: JustFinalizeFn = { hp, op in
     guard let s = justTakePayload(op, JustPerfState.self) else { return }
     let h = justHeap(hp)
-    justFreeAll(h, &s.marks); justFreeAll(h, &s.measures); justFreeAll(h, &s.observers)
+    justFreeAll(h, &s.marks); justFreeAll(h, &s.measures); justFreeAll(h, &s.observers); justFreeAll(h, &s.paints)
     let nav = s.navigation
     s.navigation = .undefined
     justFree(h, nav)
@@ -301,6 +303,7 @@ nonisolated let justPerfStateFinalize: JustFinalizeFn = { hp, op in
 nonisolated let justPerfStateTrace: JustTraceFn = { _, op, visit, ctx in
     guard let s = justPayloadObject(op.assumingMemoryBound(to: JustObject.self), JustPerfState.self) else { return }
     justVisitAll(s.marks, visit, ctx); justVisitAll(s.measures, visit, ctx); justVisitAll(s.observers, visit, ctx)
+    justVisitAll(s.paints, visit, ctx)
     if s.navigation.isObj { visit(ctx, s.navigation.bits) }
 }
 nonisolated let justPerfObserverFinalize: JustFinalizeFn = { hp, op in
@@ -326,7 +329,7 @@ nonisolated let justPerfEntryListTrace: JustTraceFn = { _, op, visit, ctx in
 @inline(__always) nonisolated func justPerfEntryOf(_ v: JustValue) -> JustPerfEntry {
     justPayloadObject(v.objPtr, JustPerfEntry.self).unsafelyUnwrapped
 }
-@inline(__always) nonisolated private func justPerfStateOf(_ o: UnsafeMutablePointer<JustObject>) -> JustPerfState? {
+@inline(__always) nonisolated func justPerfStateOf(_ o: UnsafeMutablePointer<JustObject>) -> JustPerfState? {
     justPayloadObject(o, JustPerfState.self)
 }
 
@@ -337,7 +340,7 @@ nonisolated private func justNewPerfEntry(_ h: JustHeapPtr, measure: Bool, name:
     return justWrapPerfEntry(h, entry, interface: measure ? "PerformanceMeasure" : "PerformanceMark", newTarget: newTarget)
 }
 
-nonisolated private func justWrapPerfEntry(_ h: JustHeapPtr, _ e: JustPerfEntry, interface: StaticString,
+nonisolated func justWrapPerfEntry(_ h: JustHeapPtr, _ e: JustPerfEntry, interface: StaticString,
                                            newTarget: JustValue = .undefined) -> JustValue {
     guard let id = justIDLInterfaceId(h, interface) else {
         justFree(h, e.name); justFree(h, e.detail)
@@ -353,12 +356,37 @@ nonisolated private func justWrapPerfEntry(_ h: JustHeapPtr, _ e: JustPerfEntry,
     return v
 }
 
+/// `JUST_NAV_ENTRY_FALLBACK_LEGACY=1`: no navigation entry unless the host configured a snapshot.
+nonisolated let justPerfNavigationFallbackLegacy =
+    ProcessInfo.processInfo.environment["JUST_NAV_ENTRY_FALLBACK_LEGACY"] == "1"
+
+/// A document realm whose host supplied no snapshot still has its one PerformanceNavigationTiming entry (WebKit always
+/// lists it): named by the document URL, type "navigate", milestones from the legacy epoch reader when there is one
+/// (relative to its navigation start), else zero. Nil for worker scopes and realms without a document.
+nonisolated private func justPerfFallbackNavigation(_ realm: JustRealmPtr) -> (() -> JustNavigationTimingSnapshot)? {
+    if justPerfNavigationFallbackLegacy { return nil }
+    guard let raw = realm.pointee.idl, !raw.assumingMemoryBound(to: JustIDLRealmCache.self).pointee.workerScope,
+          let host = justHostStateIfAny(realm), let document = host.page?.document else { return nil }
+    let url = document.justURL
+    let legacy = host.navigationTiming
+    return {
+        var milestones: [JustNavigationTimingPhase: Double] = [:]
+        if let legacy {
+            for phase in JustNavigationTimingPhase.allCases {
+                if let t = legacy.epochMilliseconds(phase) { milestones[phase] = max(0, t - legacy.navigationStart) }
+            }
+        }
+        return JustNavigationTimingSnapshot(name: url, milestones: milestones)
+    }
+}
+
 /// Borrowed stable navigation wrapper, or undefined when the host has supplied no document timeline.
 nonisolated private func justPerfNavigationEntry(_ h: JustHeapPtr, _ perf: UnsafeMutablePointer<JustObject>,
                                                  _ state: JustPerfState) -> JustValue {
     if !state.navigation.isUndefined { return state.navigation }
     guard let realm = h.pointee.realms[Int(perf.pointee.realm)],
-          let snapshot = justHostStateIfAny(realm)?.navigationTiming?.snapshot else { return .undefined }
+          let snapshot = justHostStateIfAny(realm)?.navigationTiming?.snapshot ?? justPerfFallbackNavigation(realm)
+    else { return .undefined }
     let saved = h.pointee.realm
     if saved != realm { justEnterRealm(h, realm) }
     defer { if saved != realm { justEnterRealm(h, saved) } }
@@ -421,7 +449,7 @@ nonisolated let justPerfObserverTaskKind: UInt16 = 8
 
 /// "Queue a PerformanceEntry": every registered observer interested in the type buffers it; one observer task per
 /// Performance is queued. `entry` borrowed.
-nonisolated private func justPerfQueueEntry(_ h: JustHeapPtr, _ perf: UnsafeMutablePointer<JustObject>, _ st: JustPerfState, _ entry: JustValue) {
+nonisolated func justPerfQueueEntry(_ h: JustHeapPtr, _ perf: UnsafeMutablePointer<JustObject>, _ st: JustPerfState, _ entry: JustValue) {
     let type = justPerfEntryOf(entry).typeName
     var any = false
     for ov in st.observers {
@@ -522,11 +550,15 @@ nonisolated private func justPerfEntries(_ h: JustHeapPtr, _ perf: UnsafeMutable
     switch type {
     case "mark": return state.marks
     case "measure": return state.measures
+    case "paint":
+        guard justPerfMaterializePaints(h, perf, state) else { return nil }   // DOM/PaintTiming.swift
+        return state.paints
     case "navigation", nil:
         let nav = justPerfNavigationEntry(h, perf, state)
         if nav.isException { return nil }
         let navigation = nav.isObj ? [nav] : []
-        return type == nil ? navigation + state.marks + state.measures : navigation
+        if type == nil, !justPerfMaterializePaints(h, perf, state) { return nil }
+        return type == nil ? navigation + state.paints + state.marks + state.measures : navigation
     default: return []
     }
 }

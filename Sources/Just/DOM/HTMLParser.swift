@@ -10,7 +10,8 @@
 //   parseFragment(arena:utf8:contextName:contextNS:options:)   same with a synthesized context
 //     -> DocumentFragment (+1) owning the parsed top-level nodes, which belong to the context's document.
 //   Options: `scriptingEnabled` (<noscript> is raw text), `allowDeclarativeShadowRoots` (document parse: true;
-//   DOMParser: false; fragment parse: false unless setHTMLUnsafe-style callers pass true).
+//   DOMParser: false; fragment parse: false unless setHTMLUnsafe-style callers pass true), `skipsLeadingBOM`
+//   (document parse of the page's bytes: true; DOMParser: false; a fragment parse always keeps a leading U+FEFF).
 //
 // MODEL
 //   * The stack of open elements and the list of active formatting elements each own +1 per entry; the tree
@@ -38,10 +39,19 @@ import Foundation
 nonisolated struct JustHTMLParseOptions {
     var scriptingEnabled = true
     var allowDeclarativeShadowRoots = true
-    init(scriptingEnabled: Bool = true, allowDeclarativeShadowRoots: Bool = true) {
+    /// A leading U+FEFF is a byte order mark only in bytes being decoded (HTML §8.2.3.1 / Encoding "decode"); a
+    /// parse of a string (DOMParser, innerHTML and the other fragment parses) keeps it as a character, as WebKit
+    /// does. True for document parses (the page's own bytes); fragment parses never skip it.
+    /// `JUST_HTML_STRING_BOM_LEGACY=1` = every parse skips it (old).
+    var skipsLeadingBOM = true
+    init(scriptingEnabled: Bool = true, allowDeclarativeShadowRoots: Bool = true, skipsLeadingBOM: Bool = true) {
         self.scriptingEnabled = scriptingEnabled
         self.allowDeclarativeShadowRoots = allowDeclarativeShadowRoots
+        self.skipsLeadingBOM = skipsLeadingBOM
     }
+    static let stringBOMLegacy = ProcessInfo.processInfo.environment["JUST_HTML_STRING_BOM_LEGACY"] == "1"
+    /// Whether this parse drops a leading BOM (`fragment`: an innerHTML-style parse).
+    func skipBOM(fragment: Bool) -> Bool { Self.stringBOMLegacy || (!fragment && skipsLeadingBOM) }
 }
 
 /// The parser writes `JustShadowFlag` bits (DOM/Shadow.swift) to `JustNodeExt.shadowFlags` for a declarative
@@ -387,7 +397,7 @@ nonisolated enum JustHTMLParser {
                       options: JustHTMLParseOptions = JustHTMLParseOptions()) -> JustNodeRef {
         let names = UnsafeMutablePointer<JustHTMLNameTable>.allocate(capacity: 1)
         names.initialize(to: JustHTMLNameTable(arena: arena))
-        let tk = JustHTMLTokenizer(utf8: utf8, sink: JustHTMLNameSink(t: names))
+        let tk = JustHTMLTokenizer(utf8: utf8, sink: JustHTMLNameSink(t: names), skipBOM: options.skipBOM(fragment: false))
         return runDocument(arena, names, tk, options)
     }
 
@@ -395,7 +405,7 @@ nonisolated enum JustHTMLParser {
                       options: JustHTMLParseOptions = JustHTMLParseOptions()) -> JustNodeRef {
         let names = UnsafeMutablePointer<JustHTMLNameTable>.allocate(capacity: 1)
         names.initialize(to: JustHTMLNameTable(arena: arena))
-        let tk = JustHTMLTokenizer(utf16: utf16, sink: JustHTMLNameSink(t: names))
+        let tk = JustHTMLTokenizer(utf16: utf16, sink: JustHTMLNameSink(t: names), skipBOM: options.skipBOM(fragment: false))
         return runDocument(arena, names, tk, options)
     }
 
@@ -423,7 +433,7 @@ nonisolated enum JustHTMLParser {
                                                                                   allowDeclarativeShadowRoots: false)) -> JustNodeRef {
         let names = UnsafeMutablePointer<JustHTMLNameTable>.allocate(capacity: 1)
         names.initialize(to: JustHTMLNameTable(arena: arena))
-        let tk = JustHTMLTokenizer(utf8: utf8, sink: JustHTMLNameSink(t: names))
+        let tk = JustHTMLTokenizer(utf8: utf8, sink: JustHTMLNameSink(t: names), skipBOM: options.skipBOM(fragment: true))
         var b = JustHTMLTreeBuilder(arena: arena, names: names, tk: tk, options: options)
         let frag = b.beginFragment(context: context)
         b.run()
@@ -489,6 +499,10 @@ nonisolated struct JustHTMLTreeBuilder: ~Copyable {
     var u16cap = 256
     let lidCache: UnsafeMutablePointer<UInt32>   // JHT -> local id, 0 = not interned yet
     static let maxDepth = 512
+    /// Streaming parse: an HTML `</script>` in the text insertion mode records its element here (the stream parser
+    /// hands it to the embedder, which runs the script before parsing on).
+    var pausesAtScripts = false
+    var completedScript: JustNodePtr?
 
     init(arena: JustArena, names: UnsafeMutablePointer<JustHTMLNameTable>, tk: consuming JustHTMLTokenizer<JustHTMLNameSink>,
          options: JustHTMLParseOptions) {
@@ -592,8 +606,25 @@ nonisolated struct JustHTMLTreeBuilder: ~Copyable {
 
     mutating func run() {
         while true {
-            if let a = adjustedCurrent { tk.allowCDATA = a.ns != JustNS.html } else { tk.allowCDATA = false }
+            prepareNextToken()
             let k = tk.next()
+            if k == .eof {
+                attached.count = 0
+                dispatchEOF()
+                return
+            }
+            processToken(k)
+        }
+    }
+
+    /// Before each `tk.next()`: the tokenizer's CDATA rule follows the adjusted current node.
+    @inline(__always) mutating func prepareNextToken() {
+        if let a = adjustedCurrent { tk.allowCDATA = a.ns != JustNS.html } else { tk.allowCDATA = false }
+    }
+
+    /// Tree construction for the token `tk.next()` just produced (`k` is not `.eof`). The streaming parser
+    /// (DOM/HTMLStreamParser.swift) calls this for each token it accepts.
+    mutating func processToken(_ k: JustHTMLTokenKind) {
             attached.count = 0
             switch k {
             case .eof:
@@ -606,7 +637,7 @@ nonisolated struct JustHTMLTreeBuilder: ~Copyable {
                     ignoreLF = false
                     if t.text.count > 0 && t.text[0] == 0x0A {
                         t.text = UnsafeBufferPointer(rebasing: t.text[1...])
-                        if t.text.count == 0 { continue }
+                        if t.text.count == 0 { return }
                     }
                 }
                 dispatch(t)
@@ -628,7 +659,6 @@ nonisolated struct JustHTMLTreeBuilder: ~Copyable {
                 t.selfClosing = tk.token.selfClosing
                 dispatch(t)
             }
-        }
     }
 
     // MARK: ids and atoms
@@ -1780,6 +1810,7 @@ nonisolated extension JustHTMLTreeBuilder {
         switch t.kind {
         case .text: insertText(t.text)
         case .endTag:
+            if pausesAtScripts, curIs(.script) { completedScript = cur.p }
             popCurrent()
             mode = originalMode
         default:

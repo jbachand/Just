@@ -37,7 +37,7 @@ extension JustTestRunner {
             """, expect: "a,ab,ab,abc,,x,x,x,x")
 
         // Constructor / Date.UTC arguments go through ToNumber / ToPrimitive
-        // (QuickJS js_date_constructor, js_Date_UTC): DuckDuckGo builds result
+        // (QuickJS js_date_constructor, js_Date_UTC): a results page builds result
         // dates with `new Date(r[1], parseInt(r[2], 10) - 1, r[3])`.
         evalCheckStr(ctx, """
             [new Date("2026", 0, "22").getDate(), new Date(true).getTime(), new Date(new Date(5)).getTime(),

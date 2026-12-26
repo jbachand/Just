@@ -61,7 +61,6 @@ nonisolated func justImpl_Window_get_frameElement(_ h: JustHeapPtr, _ p0: Unsafe
     justFrameElement(h, p0)
 }
 nonisolated func justImpl_Window_get_closed(_ h: JustHeapPtr, _ p0: UnsafeMutablePointer<JustObject>) -> Bool { false }
-nonisolated func justImpl_Window_get_length(_ h: JustHeapPtr, _ p0: UnsafeMutablePointer<JustObject>) -> UInt32 { 0 }
 
 nonisolated func justImpl_Window_get_name(_ h: JustHeapPtr, _ p0: UnsafeMutablePointer<JustObject>) -> JustValue {
     justNewString(h, justHostWindowOf(h, p0).name)

@@ -656,6 +656,27 @@ final class CoreDOMTests: XCTestCase {
             const c = document.getElementsByClassName('y');
             return c.length + ' ' + [...document.body.childNodes].length + ' ' + Object.keys(document.body.children).join()
             """, "1 2 0,1")
+        // Child lists stay live across attribute / text writes between reads (cached by the child-list version).
+        check("""
+            const b = document.body; b.innerHTML = '<p>a</p>'; const kids = b.childNodes, els = b.children, cls = document.getElementsByClassName('z');
+            const n0 = kids.length + '/' + els.length + '/' + cls.length;
+            b.firstChild.className = 'z'; b.firstChild.firstChild.data = 'b';
+            const n1 = kids.length + '/' + els.length + '/' + cls.length;
+            b.append(document.createElement('i')); b.firstChild.remove();
+            return n0 + ' ' + n1 + ' ' + kids.length + '/' + els.length + '/' + cls.length + ' ' + els[0].localName
+            """, "1/1/0 1/1/1 1/1/0 i")
+        check("""
+            document.body.innerHTML = '<p><b></b></p>'; const bs = document.getElementsByTagName('b'), ss = document.scripts;
+            const n0 = bs.length; bs[0].setAttribute('x', '1'); const n1 = bs.length;
+            document.body.firstChild.append(document.createElement('b'), document.createElement('script'));
+            const n2 = bs.length + '/' + ss.length; bs[0].remove();
+            return n0 + ' ' + n1 + ' ' + n2 + ' ' + bs.length
+            """, "1 1 2/1 1")
+        check("""
+            document.body.innerHTML = '<p><b></b></p><i></i>'; const all = document.body.getElementsByTagName('*');
+            const a = Array.from(all, e => e.localName).join(); document.body.append(document.createElement('u'));
+            return a + ' ' + Array.from(all, e => e.localName).join()
+            """, "p,b,i p,b,i,u")
     }
 
     func testSelectorsThroughHost() {

@@ -1,7 +1,7 @@
 // AssignmentPatternConformance.swift
 // Just (TEST-07, ported from Tests/JeffJSTests/AssignmentPatternConformance.swift) — conformance group "AssignmentPatterns" (ES §13.15.5, §14.7.5):
 // destructuring ASSIGNMENT whose targets are arbitrary references, not only
-// identifiers. Wikipedia's load.php (mediawiki date formatting) does
+// identifiers. A date formatting script does
 // `[info.mwMonth, info.mwMonthGen, info.mwMonthAbbrev] = config.months[i] || []`,
 // which failed to parse ("expected identifier or pattern in destructuring").
 // Expression heads of for-in/of (`for (o.x of ..)`, `for ([a, b] of ..)`)

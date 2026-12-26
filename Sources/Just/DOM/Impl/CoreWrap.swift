@@ -12,9 +12,12 @@
 
 import Foundation
 
+/// HTML-DOCUMENT: `JUST_HTML_DOCUMENT_LEGACY=1` = HTML documents wrap as Document and no HTMLDocument interface.
+nonisolated let justHTMLDocumentLegacy = ProcessInfo.processInfo.environment["JUST_HTML_DOCUMENT_LEGACY"] == "1"
+
 /// Interface ids of the core DOM in the realm's table.
 nonisolated struct JustDOMIDs {
-    var node = -1, document = -1, xmlDocument = -1, fragment = -1, doctype = -1, element = -1, characterData = -1, text = -1, comment = -1
+    var node = -1, document = -1, xmlDocument = -1, htmlDocument = -1, fragment = -1, doctype = -1, element = -1, characterData = -1, text = -1, comment = -1
     var nodeList = -1, htmlCollection = -1, attribute = -1, shadowRoot = -1
 }
 
@@ -25,6 +28,7 @@ nonisolated func justDOMIDs(_ h: JustHeapPtr) -> JustDOMIDs {
     ids.node = justIDLInterfaceId(h, "Node") ?? -1
     ids.document = justIDLInterfaceId(h, "Document") ?? -1
     ids.xmlDocument = justIDLInterfaceId(h, "XMLDocument") ?? -1
+    if !justHTMLDocumentLegacy { ids.htmlDocument = justIDLInterfaceId(h, "HTMLDocument") ?? -1 }
     ids.fragment = justIDLInterfaceId(h, "DocumentFragment") ?? -1
     ids.shadowRoot = justIDLInterfaceId(h, "ShadowRoot") ?? -1
     ids.doctype = justIDLInterfaceId(h, "DocumentType") ?? -1
@@ -83,7 +87,10 @@ nonisolated func justDOMInterfaceFor(_ h: JustHeapPtr, _ node: JustHostNode, _ i
     case .text, .cdataSection: return ids.text
     case .comment: return ids.comment
     case .processingInstruction: return ids.characterData
-    case .document: return node.justContentType == "text/html" || ids.xmlDocument < 0 ? ids.document : ids.xmlDocument
+    case .document:
+        // HTML-DOCUMENT: an HTML document is an HTMLDocument (WebKit, HTML §3.1.1), other documents XMLDocument.
+        if node.justContentType == "text/html" { return ids.htmlDocument >= 0 ? ids.htmlDocument : ids.document }
+        return ids.xmlDocument < 0 ? ids.document : ids.xmlDocument
     case .documentType: return ids.doctype
     case .documentFragment: return node.justShadowHost != nil && ids.shadowRoot >= 0 ? ids.shadowRoot : ids.fragment
     }
@@ -213,6 +220,11 @@ nonisolated func justDOMSweep(_ h: JustHeapPtr, _ page: JustDOMPage) -> Int {
 
 // MARK: - Collections
 
+nonisolated let justCollectionVersionLegacy = ProcessInfo.processInfo.environment["JUST_COLLECTION_VERSION_LEGACY"] == "1"
+
+nonisolated let justAllElementsQueryLegacy = ProcessInfo.processInfo.environment["JUST_ALL_ELEMENTS_QUERY_LEGACY"] == "1"
+nonisolated let justCollectionDebug = ProcessInfo.processInfo.environment["JUST_COLLECTION_DEBUG"] == "1"
+
 nonisolated final class JustDOMCollection {
     enum Kind {
         case childNodes                     // NodeList, live
@@ -229,6 +241,7 @@ nonisolated final class JustDOMCollection {
         case selectedOptions                // HTMLCollection, live
         case table(JustTableCollection)     // HTMLCollection, live
         case snapshot                       // NodeList (querySelectorAll), static
+        case windowNamed(String)            // HTMLCollection of the window's named objects, live
     }
     let root: JustHostNode
     let kind: Kind
@@ -240,8 +253,18 @@ nonisolated final class JustDOMCollection {
 
     func refresh(_ page: JustDOMPage) {
         if case .snapshot = kind { return }
-        if version == page.version && version != 0 { return }
-        version = page.version
+        // A child list changes only with a child-list mutation: attribute and text writes between reads of
+        // `childNodes[i]` / `children.length` no longer re-walk it. `JUST_COLLECTION_VERSION_LEGACY=1` = any change.
+        let now: UInt64
+        switch kind {
+        // Tag names never change, so a tag / script / attribute-free element filter depends on child lists only.
+        case .childNodes, .children, .tagName, .scripts, .htmlElements(_, requiring: nil):
+            now = justCollectionVersionLegacy ? page.version : page.childListVersion
+        default: now = page.version
+        }
+        if version == now && version != 0 { return }
+        if justCollectionDebug { print("[JustCollection] refresh \(kind)") }
+        version = now
         items.removeAll(keepingCapacity: true)
         switch kind {
         case .childNodes:
@@ -251,6 +274,13 @@ nonisolated final class JustDOMCollection {
             var c = root.justFirstChild
             while let n = c { if n.justKind == .element { items.append(n) }; c = n.justNextSibling }
         case .tagName(let q):
+            // `*`: every element descendant in tree order, from the host in one call when it runs selectors
+            // (one host call per node before; a script re-reading `getElementsByTagName('*')` while the page grows
+            // walked the whole document on each read). `JUST_ALL_ELEMENTS_QUERY_LEGACY=1` = the walk.
+            if q == "*", !justAllElementsQueryLegacy, case .nodes(let found) = root.justQuerySelectorAll("*", firstOnly: false) {
+                items = found
+                return
+            }
             let lower = q.lowercased()
             justDOMForEachDescendant(root) { n in
                 guard n.justKind == .element else { return }
@@ -291,6 +321,10 @@ nonisolated final class JustDOMCollection {
             items = justFormSelectedOptions(page.forms, root)
         case .table(let collection):
             items = collection.nodes(in: root)
+        case .windowNamed(let name):
+            justDOMForEachDescendant(root) { n in
+                if justWindowIsNamedObject(n, name) { items.append(n) }
+            }
         case .snapshot: break
         }
     }

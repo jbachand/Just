@@ -7,8 +7,7 @@
 // rewriting every "tail" `drop` into `nip`. When the last statement of a script or
 // eval was a for-of / for-in loop, a `nip` in its body replaced the iterator
 // record's `next` method instead: `for (var c of list) console.log(eval(c))`
-// failed on the second iteration with "undefined is not a function" (the Google
-// results agent's "object-literal getter" case — the getter was a red herring),
+// failed on the second iteration with "undefined is not a function",
 // `for (x of a) { try { throw 0 } catch {} }` called the exception, and other
 // shapes underflowed the stack ("VM stack underflow op=nip"). Now a hidden local
 // holds it, as in QuickJS. Removing the stack slot exposed the interpreter's

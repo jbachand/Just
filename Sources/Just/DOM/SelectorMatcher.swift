@@ -1052,6 +1052,9 @@ nonisolated final class JustSelectorMatcher {
         let t = lowerTag(n)
         guard JustNodeRef(n).hasAttribute(at.placeholder) else { return false }
         if t == at.textarea {
+            // With the host's state: the textarea's value (its text until edited), so a cleared one shows the placeholder.
+            let f = formFact(n, JustFormQuery.valueEmpty)
+            if f >= 0 { return f == 1 }
             var c = n.pointee.firstChild
             while let x = c { if x.pointee.type == JustNodeType.text, (JustNodeRef(x).data?.count ?? 0) > 0 { return false }; c = x.pointee.next }
             return valueIsEmpty(n)

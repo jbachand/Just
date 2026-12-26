@@ -56,17 +56,24 @@ private nonisolated func justCanvasRoundRectRadii(_ h: JustHeapPtr, _ value: Jus
 nonisolated func justImpl_CanvasRenderingContext2D_roundRect(
     _ h: JustHeapPtr, _ o: JustObjPtr, _ x: Double, _ y: Double, _ width: Double, _ height: Double, _ radii: JustValue
 ) {
+    guard let values = justCanvasRoundRectValues(h, x, y, width, height, radii) else { return }
+    justCanvasState(o).send(.path(.roundRect, values))
+}
+
+/// The rectangle and its four corner radii; nil for a no-op (a value is not finite) or after throwing.
+nonisolated func justCanvasRoundRectValues(_ h: JustHeapPtr, _ x: Double, _ y: Double, _ width: Double, _ height: Double,
+                                           _ radii: JustValue) -> [Double]? {
     guard let corners = justCanvasRoundRectRadii(h, radii),
-          x.isFinite, y.isFinite, width.isFinite, height.isFinite else { return }
+          x.isFinite, y.isFinite, width.isFinite, height.isFinite else { return nil }
     guard (1...4).contains(corners.count) else {
         _ = justThrow(h, .rangeError, "roundRect requires one to four corner radii")
-        return
+        return nil
     }
     for (rx, ry) in corners {
-        guard rx.isFinite, ry.isFinite else { return }
+        guard rx.isFinite, ry.isFinite else { return nil }
         guard rx >= 0, ry >= 0 else {
             _ = justThrow(h, .rangeError, "roundRect corner radii must be nonnegative")
-            return
+            return nil
         }
     }
 
@@ -74,6 +81,6 @@ nonisolated func justImpl_CanvasRenderingContext2D_roundRect(
     let topRight = corners.count > 1 ? corners[1] : topLeft
     let bottomRight = corners.count > 2 ? corners[2] : topLeft
     let bottomLeft = corners.count > 3 ? corners[3] : topRight
-    justCanvasState(o).send(.path(.roundRect, [x, y, width, height, topLeft.0, topLeft.1, topRight.0, topRight.1,
-                                             bottomRight.0, bottomRight.1, bottomLeft.0, bottomLeft.1]))
+    return [x, y, width, height, topLeft.0, topLeft.1, topRight.0, topRight.1,
+            bottomRight.0, bottomRight.1, bottomLeft.0, bottomLeft.1]
 }

@@ -5,7 +5,7 @@
 // own). The method was installed under the *string* key "[Symbol.iterator]", so
 // `'ab'[Symbol.iterator]` was undefined: for-of and spread survived on an
 // interpreter fallback for primitives, `Array.from(str)` split surrogate pairs,
-// and page code that calls the method (google.com) threw.
+// and page code that calls the method threw.
 //
 // Every case is (name, JS expression that must evaluate to `true`).
 

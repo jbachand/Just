@@ -38,10 +38,16 @@ nonisolated func justHTMLElementInterfaceFor(_ h: JustHeapPtr, _ node: JustHostN
     case justHTMLNamespace:
         let tag = node.justLocalName
         if let specific = justHTMLTagInterfaces[tag] { interface = specific }
+        else if !justHTMLMoreElementsLegacy, let more = justHTMLMoreTagInterfaces[tag] { interface = more }
+        else if tag == "track", !justTextTracksLegacy { interface = "HTMLTrackElement" }   // DOM/TextTracks.swift
         else if justGenericHTMLTags.contains(tag) || justPotentialCustomElementName(tag) { interface = "HTMLElement" }
         else { interface = "HTMLUnknownElement" }
     case "http://www.w3.org/2000/svg":
-        interface = node.justLocalName == "script" ? "SVGScriptElement" : "SVGElement"
+        let tag = node.justLocalName
+        if tag == "script" { interface = "SVGScriptElement" }
+        else if !justSVGInterfacesLegacy, let specific = justSVGTagInterfaces[tag] { interface = specific }
+        else if !justSVGMoreElementsLegacy, let more = justSVGMoreTagInterfaces[tag] { interface = more }   // SVGMoreElements.swift
+        else { interface = "SVGElement" }
     case "http://www.w3.org/1998/Math/MathML": interface = "MathMLElement"
     default: return nil
     }

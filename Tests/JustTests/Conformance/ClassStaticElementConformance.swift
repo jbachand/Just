@@ -5,9 +5,9 @@
 // The parser made a default constructor closure at the class head, defined
 // statics on it as they were parsed, then swapped in the explicit constructor's
 // closure: every static method / accessor / static private brand written before
-// `constructor` was lost. google.com's Wiz controllers are
+// `constructor` was lost. One page's controllers are
 // `pG=class extends _.Nr{static Ta(){return{controller:...}}constructor(a){...}}`;
-// Wiz reads `ctor.hasOwnProperty("Ta")`, fell back to `()=>({})` and constructed
+// Its framework reads `ctor.hasOwnProperty("Ta")`, fell back to `()=>({})` and constructed
 // the search box controller without its dependencies (no trending searches).
 // A computed static method (`static [k](){}`) also corrupted the stack.
 //
@@ -21,7 +21,7 @@ extension JustTestRunner {
     static let classStaticElementCases: [(String, String)] = [
         ("static method before the constructor (declaration)",
          "(function(){ class A { static s(){ return 'A'; } constructor(){ this.x = 1; } } return A.hasOwnProperty('s') && A.s() === 'A' && new A().x === 1; })()"),
-        ("the google.com shape: anonymous class expression, extends, static Ta() before constructor",
+        ("the page's shape: anonymous class expression, extends, static Ta() before constructor",
          "(function(){ var _ = {}; _.Nr = class { static Ta(){ return {}; } }; var pG = class extends _.Nr { static Ta(){ return { controller: { Fn: 1 } }; } constructor(a){ super(); this.Fn = a.controller.Fn; } }; var dep = pG.hasOwnProperty('Ta') ? pG.Ta : function(){ return {}; }; return new pG(dep.call(pG)).Fn === 1; })()"),
         ("static getter and setter before the constructor",
          "(function(){ class A { static get g(){ return 7; } static set s(v){ this._s = v; } constructor(){} } A.s = 3; return A.g === 7 && A._s === 3; })()"),

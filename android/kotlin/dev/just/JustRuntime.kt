@@ -66,7 +66,7 @@ class JustRuntime(scope: Scope = Scope.WORKER) : AutoCloseable {
 
     companion object {
         init { JustLibrary.load() }
-        /** The engine version, e.g. "0.3.0". */
+        /** The engine version, e.g. "0.4.0". */
         @JvmStatic val version: String get() = nativeVersion()
 
         @JvmStatic private external fun nativeVersion(): String

@@ -2,7 +2,7 @@
 // Just (TEST-07, ported from Tests/JeffJSTests/TaggedTemplateNestingConformance.swift) — conformance group "TaggedTemplateNesting" (ES §13.3 MemberExpression :
 // MemberExpression TemplateLiteral, §13.2.8 TemplateLiteral substitutions). A tagged
 // template inside a template substitution — Lit's `html\`${items.map(i => html\`<li>${i}</li>\`)}\``,
-// reddit's shreddit bundles — was a SyntaxError: the call-suffix loop refused every
+// a page's bundles — was a SyntaxError: the call-suffix loop refused every
 // TOK_TEMPLATE while `inTemplateExpr` was set, a guard left over from before the
 // substitution zeroed the tokenizer's template level (since then the closing `}` is a
 // plain brace, so a template token there is always a tagged template).

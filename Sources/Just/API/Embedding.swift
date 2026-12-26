@@ -14,9 +14,9 @@ import Foundation
 /// The version of the Just library (semantic versioning). `just --version` prints `JustVersion.string`.
 nonisolated public enum JustVersion {
     public static let major = 0
-    public static let minor = 3
+    public static let minor = 4
     public static let patch = 0
-    /// `"major.minor.patch"`, for example `"0.3.0"`.
+    /// `"major.minor.patch"`, for example `"0.4.0"`.
     public static let string = "\(major).\(minor).\(patch)"
 }
 

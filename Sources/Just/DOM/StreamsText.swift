@@ -1,6 +1,13 @@
 // Encoding §7.5 and §7.6 over the default TransformStream controllers.
 
-nonisolated final class JustStreamsTextCodec {
+/// A native transformer of a TransformStream: `transform` / `flush` return the chunk to enqueue (owned), undefined for
+/// none, or an exception (the stream errors).
+nonisolated protocol JustStreamsCodec: AnyObject {
+    func transform(_ h: JustHeapPtr, _ chunk: JustValue) -> JustValue
+    func flush(_ h: JustHeapPtr) -> JustValue
+}
+
+nonisolated final class JustStreamsTextCodec: JustStreamsCodec {
     var decoder: JustTextDecoderRecord?
     private var leadSurrogate: UInt16?
 
@@ -49,8 +56,8 @@ nonisolated final class JustStreamsTextCodec {
     }
 }
 
-nonisolated private func justNewTextStream(_ h: JustHeapPtr, _ brand: StaticString,
-                                          _ newTarget: JustValue, _ codec: JustStreamsTextCodec) -> JustValue {
+nonisolated func justNewCodecStream(_ h: JustHeapPtr, _ brand: StaticString,
+                                          _ newTarget: JustValue, _ codec: any JustStreamsCodec) -> JustValue {
     let state = JustTransformState()
     state.codec = codec
     let cell = justStreamNewCell(h, state)
@@ -60,7 +67,7 @@ nonisolated private func justNewTextStream(_ h: JustHeapPtr, _ brand: StaticStri
 }
 
 nonisolated func justImpl_TextEncoderStream_constructor(_ h: JustHeapPtr, _ newTarget: JustValue) -> JustValue {
-    justNewTextStream(h, "TextEncoderStream", newTarget, JustStreamsTextCodec())
+    justNewCodecStream(h, "TextEncoderStream", newTarget, JustStreamsTextCodec())
 }
 
 nonisolated func justImpl_TextEncoderStream_get_encoding(_ h: JustHeapPtr, _ o: UnsafeMutablePointer<JustObject>) -> JustValue {
@@ -78,11 +85,11 @@ nonisolated func justImpl_TextEncoderStream_get_writable(_ h: JustHeapPtr, _ o: 
 nonisolated func justImpl_TextDecoderStream_constructor(_ h: JustHeapPtr, _ newTarget: JustValue, _ label: JustValue,
                                                         _ options: JustIDLDict_TextDecoderOptions) -> JustValue {
     guard let decoder = justTextDecoderState(h, label, options, interface: "TextDecoderStream") else { return .exception }
-    return justNewTextStream(h, "TextDecoderStream", newTarget, JustStreamsTextCodec(decoder: decoder))
+    return justNewCodecStream(h, "TextDecoderStream", newTarget, JustStreamsTextCodec(decoder: decoder))
 }
 
 nonisolated private func justDecoderStreamRecord(_ o: UnsafeMutablePointer<JustObject>) -> JustTextDecoderRecord {
-    justImplOf(o, JustTransformWrapper.self).state.codec!.decoder!
+    (justImplOf(o, JustTransformWrapper.self).state.codec as! JustStreamsTextCodec).decoder!
 }
 
 nonisolated func justImpl_TextDecoderStream_get_encoding(_ h: JustHeapPtr, _ o: UnsafeMutablePointer<JustObject>) -> JustValue {

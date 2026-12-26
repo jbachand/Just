@@ -8,7 +8,7 @@
 // rewrite, after the fact, every get_field whose value reached a call as the
 // callee into get_field2 + call_method; that also rewrote `(a || o.m)()` and,
 // when the `||` took its left side, called call_method with one value on the
-// stack (VM stack underflow; netflix's `(t._loggerOptions.getClientTime ||
+// stack (VM stack underflow; a logger's `(t._loggerOptions.getClientTime ||
 // t._getClientTime)()`). The parser now decides method calls itself.
 //
 // Every case is (name, JS expression that must evaluate to `true`).
@@ -29,7 +29,7 @@ extension JustTestRunner {
          "(function(){ var o = { m: function(){ 'use strict'; return this; }, n: null }; return (o.n || o.m)() === undefined && (o.m || o.n)() === undefined && (o.n ?? o.m)() === undefined && (o && o.m)() === undefined; })()"),
         ("(c ? o.m : o.n)() and (x = o.m)() pass undefined",
          "(function(){ var x, o = { m: function(){ 'use strict'; return this; }, n: null }; return (o.n ? o.n : o.m)() === undefined && (1 ? o.m : o.n)() === undefined && (x = o.m)() === undefined; })()"),
-        ("netflix logger shape: (t.opts.getClientTime || t._getClientTime)() with a missing option",
+        ("logger shape: (t.opts.getClientTime || t._getClientTime)() with a missing option",
          "(function(){ var t = { opts: {}, _getClientTime: function(){ 'use strict'; return typeof this; } }; var r = []; for (var i = 0; i < 3; i++) r.push((t.opts.getClientTime || t._getClientTime)() + 1); return r.join() === 'undefined1,undefined1,undefined1'; })()"),
         ("sloppy-mode callee gets the global object, not o",
          "(function(){ var g = (0, eval)('this'); var o = { m: function(){ return this; }, n: 0 }; return (o.n || o.m)() === g && (o.m)() === o; })()"),

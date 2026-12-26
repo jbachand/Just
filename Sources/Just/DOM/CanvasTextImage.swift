@@ -118,21 +118,28 @@ nonisolated func justImpl_TextMetrics_get_hangingBaseline(_ h: JustHeapPtr, _ o:
 nonisolated func justImpl_TextMetrics_get_alphabeticBaseline(_ h: JustHeapPtr, _ o: UnsafeMutablePointer<JustObject>) -> Double { justCanvasMetric(o, 10) }
 nonisolated func justImpl_TextMetrics_get_ideographicBaseline(_ h: JustHeapPtr, _ o: UnsafeMutablePointer<JustObject>) -> Double { justCanvasMetric(o, 11) }
 
-private nonisolated func justCanvasDrawSource(_ h: JustHeapPtr, _ o: UnsafeMutablePointer<JustObject>,
-                                              _ sourceObject: UnsafeMutablePointer<JustObject>, _ coordinates: [Double]) {
+/// The node of a CanvasImageSource argument; nil after throwing (not an image source, or an empty canvas).
+nonisolated func justCanvasImageSource(_ h: JustHeapPtr, _ sourceObject: UnsafeMutablePointer<JustObject>) -> JustHostNode? {
     let source = justDOMN(sourceObject)
     let name = source.justLocalName
     let html = justDOMIsHTML(source)
     guard (html && ["img", "canvas", "video"].contains(name)) ||
           (name == "image" && source.justNamespaceURI == "http://www.w3.org/2000/svg") else {
         _ = justThrow(h, .typeError, "The image argument is not a supported canvas image source.")
-        return
+        return nil
     }
     if html && name == "canvas",
        justImpl_HTMLCanvasElement_get_width(h, sourceObject) == 0 || justImpl_HTMLCanvasElement_get_height(h, sourceObject) == 0 {
         justThrowDOMException(h, "InvalidStateError")
-        return
+        return nil
     }
+    return source
+}
+
+private nonisolated func justCanvasDrawSource(_ h: JustHeapPtr, _ o: UnsafeMutablePointer<JustObject>,
+                                              _ sourceObject: UnsafeMutablePointer<JustObject>, _ coordinates: [Double]) {
+    guard let source = justCanvasImageSource(h, sourceObject) else { return }
+    let name = source.justLocalName
     guard coordinates.allSatisfy(\.isFinite) else { return }
     let state = justCanvasState(o)
     guard let target = state.node, let host = state.host,

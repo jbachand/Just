@@ -136,19 +136,23 @@ final class WindowMessagingTests: XCTestCase {
         XCTAssertEqual(run("result"), "parent/true/https://example.test/true|true|https://example.test|true")
     }
 
-    func testRejectsForeignAndStaleRecipientsAndSenders() {
+    func testTargetOriginAcrossOriginsAndStaleRecipientsAndSenders() {
         let foreign = frameContext(url: "https://other.test/frame", inheritsOrigin: false)
         run("window.seen = []; onmessage = event => seen.push(event.data)", in: foreign)
         run("""
             let stale = document.querySelector('iframe').contentWindow;
             window.seen = [];
             onmessage = event => seen.push(event.data);
-            stale.postMessage('foreign', '*');
+            stale.postMessage('any origin', '*');
+            stale.postMessage('its origin', 'https://other.test');
+            stale.postMessage('another origin', 'https://example.test');
             """)
-        run("parent.postMessage('foreign source', '*')", in: foreign)
+        // HTML 9.3.3: only the target origin decides; a mismatch is dropped without an error.
+        run("parent.postMessage('any origin', '*'); parent.postMessage('another origin', 'https://other.test')", in: foreign)
         runtime.runLoop()
-        XCTAssertEqual(run("String(seen.length)", in: foreign), "0")
-        XCTAssertEqual(run("String(seen.length)"), "0")
+        XCTAssertEqual(run("seen.join()", in: foreign), "any origin,its origin")
+        XCTAssertEqual(run("seen.join()"), "any origin")
+        run("seen = []")
         foreign.retireFrameDocument()
 
         let same = frameContext()

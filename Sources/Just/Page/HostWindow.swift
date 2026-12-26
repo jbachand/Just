@@ -191,6 +191,9 @@ nonisolated public final class JustHostWindow {
     var effectiveDomain: String?
     /// `prefers-color-scheme` for the built-in media evaluator.
     public var prefersDark = false
+    /// The permission set `navigator.permissions.query` reads: permission name -> "granted" / "denied" / "prompt"
+    /// (a missing name is "prompt"). Page/Permissions.swift.
+    public var permissionStates: [String: String] = [:]
 
     /// The document URL (`location`). Setting it is a host-side commit: no navigation is reported, and the session
     /// history entries of the previous document are dropped.
@@ -219,10 +222,19 @@ nonisolated public final class JustHostWindow {
     var idleEnabled = false
     var languagesArray: UInt64 = JustValue.undefined.bits   // navigator.languages (owned, frozen)
     var languagesSource: [String] = []
+    var pluginArray: UInt64 = JustValue.undefined.bits     // PLUGINS: navigator.plugins (owned, Page/Plugins.swift)
+    var mimeTypeArray: UInt64 = JustValue.undefined.bits   // navigator.mimeTypes (owned)
     /// DOM-22: registered Resize / Intersection observers and the live MediaQueryLists (Page/Observers.swift).
     let observers = JustPageObservers()
+    /// Views of windows of other origins (Page/CrossOriginWindow.swift).
+    let crossOriginViews = JustCrossOriginViews()
     weak var context: JustContext?
     var frameEmbedding: JustFrameEmbedding?
+    /// HTML "sandboxed origin browsing context flag": the document's origin is a new opaque origin (serialized "null")
+    /// whatever its URL (`configureCrossOriginFrame(opaqueOrigin:)`). `location.origin` still follows the URL.
+    var opaqueOrigin = false
+    /// The serialized origin of the window's document (`window.origin`, messages, storage, fetch).
+    var origin: String { opaqueOrigin && !justFrameOpaqueOriginLegacy ? "null" : current.origin }
     var retiredFrameDocument = false
     let realmIndex: UInt8
 
@@ -231,11 +243,14 @@ nonisolated public final class JustHostWindow {
     /// Releases every JS value the window holds (realm destroy, runtime / heap teardown).
     func release(_ h: JustHeapPtr) {
         observers.release(h)
+        crossOriginViews.release(h)
         animations.release(h)
         for f in frames { justFree(h, JustValue(bits: f.callback)) }
         for f in idle { justFree(h, JustValue(bits: f.callback)) }
         frames.removeAll(); idle.removeAll()
         justFree(h, JustValue(bits: languagesArray)); languagesArray = JustValue.undefined.bits
+        justFree(h, JustValue(bits: pluginArray)); pluginArray = JustValue.undefined.bits
+        justFree(h, JustValue(bits: mimeTypeArray)); mimeTypeArray = JustValue.undefined.bits
         for i in entries.indices { justFree(h, JustValue(bits: entries[i].state)); entries[i].state = JustValue.null.bits }
     }
 }

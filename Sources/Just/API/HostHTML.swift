@@ -30,14 +30,18 @@ nonisolated public enum JustHostHTML {
 
     /// Parses a whole document and appends its children (doctype, html element) to the empty `document`.
     /// Returns false when a factory refused a node (the document may then hold a partial tree).
+    /// `declarativeShadowRoots`: a `<template shadowrootmode>` becomes a shadow root of its parent, as in a browser's
+    /// document parse (HTML §13.2.6.4.1); the host gets it through `justAttachShadow` with `declarative` set. A host
+    /// that refuses it (nil) keeps nothing of that template. Off: the template stays an ordinary element.
     @discardableResult
-    public static func parseDocument(_ html: String, into document: JustHostNode, scriptingEnabled: Bool = true) -> Bool {
+    public static func parseDocument(_ html: String, into document: JustHostNode, scriptingEnabled: Bool = true,
+                                     declarativeShadowRoots: Bool = false) -> Bool {
         let sink = JustSimpleAtomSink()
         let arena = JustArena.create(sink: sink)
         defer { arena.destroy() }
         let parsed = JustHTMLParser.parse(arena: arena, html,
                                           options: JustHTMLParseOptions(scriptingEnabled: scriptingEnabled,
-                                                                        allowDeclarativeShadowRoots: false))
+                                                                        allowDeclarativeShadowRoots: declarativeShadowRoots))
         defer { parsed.release() }
         var child = parsed.firstChild
         while let c = child {
@@ -97,6 +101,19 @@ nonisolated public enum JustHostHTML {
         guard let top = make(root) else { return nil }
         // (arena node, host node whose children are being filled)
         var stack: [(JustNodeRef, JustHostNode)] = [(root, top)]
+        // A declarative shadow root (document parse only): attach it to the host element and fill it like a child list.
+        func attachShadow(_ source: JustNodeRef, _ made: JustHostNode) {
+            guard let shadow = source.shadowRoot else { return }
+            let f = JustShadow.flags(shadow)
+            let options = JustShadowOptions(open: f & JustShadowFlag.open != 0,
+                                            delegatesFocus: f & JustShadowFlag.delegatesFocus != 0,
+                                            manualAssignment: f & JustShadowFlag.manual != 0,
+                                            clonable: f & JustShadowFlag.clonable != 0,
+                                            serializable: f & JustShadowFlag.serializable != 0,
+                                            declarative: f & JustShadowFlag.declarative != 0)
+            if let root = made.justAttachShadow(options) { stack.append((shadow, root)) }
+        }
+        attachShadow(root, top)
         while let (source, target) = stack.popLast() {
             let from = source.templateContent ?? source
             let into = (source.templateContent != nil ? target.justTemplateContent : nil) ?? target
@@ -104,6 +121,7 @@ nonisolated public enum JustHostHTML {
             while let c = child {
                 guard let made = make(c) else { return nil }
                 into.justInsertChild(made, before: nil)
+                if c.isElement { attachShadow(c, made) }
                 if c.hasChildren || c.templateContent != nil { stack.append((c, made)) }
                 child = c.nextSibling
             }

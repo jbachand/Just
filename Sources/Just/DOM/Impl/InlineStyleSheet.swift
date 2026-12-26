@@ -17,7 +17,16 @@ nonisolated extension JustContext {
 }
 
 nonisolated final class JustInlineStyleSheet: JustWrapperImpl {
-    weak var owner: JustHostNode?
+    /// The owner node. Held strongly while the sheet is the element's (in `JustDOMPage.styleSheets`, cleared when
+    /// forgotten) for a host whose objects are recreated (`justStateKeyIsLive`), so the map's object key, the
+    /// sheet's identity, inserted rules and `disabled` stay with the element; weak otherwise
+    /// (`JUST_LIVETREE_STATE_KEY_LEGACY=1`).
+    var owner: JustHostNode? {
+        get { pinnedOwner ?? weakOwner }
+        set { weakOwner = newValue; pinnedOwner = newValue?.justStateKeyIsLive != nil ? newValue : nil }
+    }
+    private weak var weakOwner: JustHostNode?
+    private var pinnedOwner: JustHostNode?
     let source: String
     var rules: [JustInlineCSSRule]
     fileprivate weak var ruleList: JustInlineRuleList?
@@ -29,12 +38,13 @@ nonisolated final class JustInlineStyleSheet: JustWrapperImpl {
     var replacing = false
 
     init(_ owner: JustHostNode, source: String) {
-        self.owner = owner
         self.source = source
         self.rules = justSplitCSSRules(source).rules.map(JustInlineCSSRule.init)
         constructorDocument = nil
         baseURL = nil
         media = ""
+        super.init()
+        self.owner = owner
     }
 
     init(document: JustHostNode, baseURL: String?, media: String, disabled: Bool) {
@@ -48,20 +58,40 @@ nonisolated final class JustInlineStyleSheet: JustWrapperImpl {
 }
 
 nonisolated final class JustInlineCSSRule: JustWrapperImpl {
-    let text: String
+    /// The rule's text as the host's CSS parser gets it (rewritten by CSSOM edits, CSS-RULES).
+    var text: String
+    /// CSS-RULES (DOM/Impl/CSSRules.swift): the sheet and parent rule (set when listed), the child rules of a
+    /// grouping / keyframes rule (parsed on first use), the rule's CSSRuleList, style declaration and MediaList.
+    weak var sheet: JustInlineStyleSheet?
+    weak var parent: JustInlineCSSRule?
+    var children: [JustInlineCSSRule]?
+    weak var childList: JustInlineRuleList?
+    weak var styleObject: AnyObject?
+    weak var mediaList: JustCSSMediaListImpl?
     init(_ text: String) { self.text = text }
 }
 
-nonisolated private final class JustInlineRuleList: JustWrapperImpl {
-    let sheet: JustInlineStyleSheet
-    init(_ sheet: JustInlineStyleSheet) { self.sheet = sheet }
+nonisolated final class JustInlineRuleList: JustWrapperImpl {
+    let sheet: JustInlineStyleSheet?
+    let rule: JustInlineCSSRule?
+    init(_ sheet: JustInlineStyleSheet) { self.sheet = sheet; rule = nil }
+    init(rule: JustInlineCSSRule) { sheet = nil; self.rule = rule }
+    /// The listed rules, their sheet / parent links set.
+    var rules: [JustInlineCSSRule] {
+        if let sheet {
+            for r in sheet.rules { r.sheet = sheet; r.parent = nil }
+            return sheet.rules
+        }
+        guard let rule else { return [] }
+        return justCSSRuleChildren(rule)
+    }
 }
 
 nonisolated private func justIsInlineStyleElement(_ owner: JustHostNode) -> Bool {
     owner.justKind == .element && owner.justLocalName == "style" && owner.justNamespaceURI == justHTMLNamespace
 }
 
-nonisolated private func justInlineStyleSource(_ owner: JustHostNode) -> String? {
+nonisolated func justInlineStyleSource(_ owner: JustHostNode) -> String? {
     guard justDOMRoot(owner, composed: true).justKind == .document else { return nil }
     let type = justDOMAttrByNS(owner, nil, "type")?.value ?? ""
     guard type.isEmpty || type.lowercased() == "text/css" else { return nil }
@@ -105,7 +135,7 @@ nonisolated func justInlineStyleWillRemove(_ h: JustHeapPtr, _ node: JustHostNod
     }
 }
 
-nonisolated private func justInlineStyleValue(_ h: JustHeapPtr, _ owner: JustHostNode) -> JustValue {
+nonisolated func justInlineStyleValue(_ h: JustHeapPtr, _ owner: JustHostNode) -> JustValue {
     let page = justDOMPage(h)
     let key = ObjectIdentifier(owner)
     let source = justInlineStyleSource(owner)
@@ -124,7 +154,7 @@ nonisolated private func justInlineStyleSheet(_ object: UnsafeMutablePointer<Jus
     justImplOf(object, JustInlineStyleSheet.self)
 }
 
-nonisolated private func justForwardSheetEdit(_ h: JustHeapPtr, _ sheet: JustInlineStyleSheet, _ edit: JustStyleSheetChange) {
+nonisolated func justForwardSheetEdit(_ h: JustHeapPtr, _ sheet: JustInlineStyleSheet, _ edit: JustStyleSheetChange) {
     if sheet.constructorDocument != nil {
         justAdoptedStyleSheetChanged(h, sheet)
         return
@@ -214,14 +244,12 @@ nonisolated func justImpl_CSSStyleSheet_deleteRule(_ h: JustHeapPtr, _ object: U
 }
 
 nonisolated func justImpl_CSSRuleList_get_length(_ h: JustHeapPtr, _ object: UnsafeMutablePointer<JustObject>) -> UInt32 {
-    UInt32(clamping: justImplOf(object, JustInlineRuleList.self).sheet.rules.count)
+    UInt32(clamping: justImplOf(object, JustInlineRuleList.self).rules.count)
 }
 nonisolated func justImpl_CSSRuleList_item(_ h: JustHeapPtr, _ object: UnsafeMutablePointer<JustObject>, _ index: UInt32) -> JustValue {
-    let rules = justImplOf(object, JustInlineRuleList.self).sheet.rules
+    let rules = justImplOf(object, JustInlineRuleList.self).rules
     guard Int(index) < rules.count else { return .null }
-    let rule = rules[Int(index)]
-    if rule.obj != nil { return rule.value() }
-    return justImplNewWrapper(h, "CSSRule", rule)
+    return justCSSRuleValue(h, rules[Int(index)])
 }
 nonisolated func justImpl_CSSRuleList_indexedGet(_ h: JustHeapPtr, _ object: UnsafeMutablePointer<JustObject>, _ index: UInt32) -> JustValue {
     let value = justImpl_CSSRuleList_item(h, object, index)
@@ -231,10 +259,12 @@ nonisolated func justImpl_CSSRuleList_indexedLength(_ h: JustHeapPtr, _ object: 
     justImpl_CSSRuleList_get_length(h, object)
 }
 nonisolated func justImpl_CSSRule_get_cssText(_ h: JustHeapPtr, _ object: UnsafeMutablePointer<JustObject>) -> JustValue {
-    justNewString(h, justImplOf(object, JustInlineCSSRule.self).text)
+    let rule = justImplOf(object, JustInlineCSSRule.self)
+    return justNewString(h, justCSSRulesLegacy ? rule.text : justCSSRuleSerialize(rule))
 }
 nonisolated func justImpl_CSSRule_set_cssText(_ h: JustHeapPtr, _ object: UnsafeMutablePointer<JustObject>, _ text: JustValue) {}
 nonisolated func justImpl_CSSRule_get_type(_ h: JustHeapPtr, _ object: UnsafeMutablePointer<JustObject>) -> UInt16 {
+    if !justCSSRulesLegacy { return justCSSRuleKind(justImplOf(object, JustInlineCSSRule.self)).type }
     let atRule = justImplOf(object, JustInlineCSSRule.self).text.prefix { !$0.isWhitespace && $0 != "{" && $0 != ";" }
     switch atRule.lowercased() {
     case "@import": return 3

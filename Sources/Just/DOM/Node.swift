@@ -58,8 +58,8 @@ nonisolated enum JustNodeFlag {
     static let dirtyValue: UInt16 = 1 << 11       // textarea/input dirty value flag
     static let dirtyChecked: UInt16 = 1 << 12
     static let hasAttrs: UInt16 = 1 << 13         // (A) attrs record allocated and non-empty
-    static let userFlagA: UInt16 = 1 << 14        // free for DOM-0x packages
-    static let userFlagB: UInt16 = 1 << 15
+    static let userFlagA: UInt16 = 1 << 14        // JustLiveTree: node has a synthetic parent entry (API/LiveTree.swift)
+    static let userFlagB: UInt16 = 1 << 15        // JustLiveTree: node has a synthetic child list entry
 }
 
 /// Handle that survives arena slot reuse. 0 is "no node".

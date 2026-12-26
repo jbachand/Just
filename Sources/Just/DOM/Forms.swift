@@ -4,6 +4,9 @@ import Foundation
 /// Not-an-attribute state of one control.
 nonisolated final class JustFormControlState {
     weak var node: AnyObject?
+    /// Set for a host whose objects are recreated (`JustHostNode.justStateKeyIsLive`): the entry is matched by key and
+    /// lives while the keyed node does, whether or not `node` is still around.
+    var isLive: (() -> Bool)?
     var value: String? = nil          // input / textarea value while dirty (input: sanitized for `valueType`)
     var rawValueUnits: [UInt16]?
     var textSelection = JustTextControlSelection(start: 0, end: 0)
@@ -21,12 +24,13 @@ nonisolated final class JustFormControlState {
     var dirtySelected = false
     var indeterminate = false
     var selCleared = false            // select: script deselected every option
-    init(_ n: JustHostNode) { node = n }
+    var outputDefaultOverride: String? = nil   // output: the default value override (HTMLMoreElements.swift)
+    init(_ n: JustHostNode) { node = n; isLive = n.justStateKeyIsLive }
 }
 
 /// Per-page DOM-24 state (`JustDOMPage.forms`).
 nonisolated final class JustFormsState {
-    var controls: [ObjectIdentifier: JustFormControlState] = [:]
+    var controls: [JustHostNodeKey: JustFormControlState] = [:]
     var controlsPurgeAt = 256
     var valueDidChange: ((JustHostNode, String) -> Void)?
     var selectionDidChange: ((JustHostNode, JustTextControlSelection) -> Void)?
@@ -40,16 +44,18 @@ nonisolated final class JustFormsState {
     init() {}
 
     func entry(_ n: JustHostNode) -> JustFormControlState? {
-        guard let e = controls[ObjectIdentifier(n)] else { return nil }
-        if e.node !== n { controls[ObjectIdentifier(n)] = nil; return nil }
+        let k = n.justStateKey
+        guard let e = controls[k] else { return nil }
+        if e.isLive != nil { return e }       // the key names the node (its id generation guards reuse)
+        if e.node !== n { controls[k] = nil; return nil }
         return e
     }
     func make(_ n: JustHostNode) -> JustFormControlState {
         if let e = entry(n) { return e }
         let e = JustFormControlState(n)
-        controls[ObjectIdentifier(n)] = e
+        controls[n.justStateKey] = e
         if controls.count >= controlsPurgeAt {
-            controls = controls.filter { $0.value.node != nil }
+            controls = controls.filter { $0.value.isLive?() ?? ($0.value.node != nil) }
             controlsPurgeAt = max(256, controls.count * 2)
         }
         return e
@@ -507,6 +513,8 @@ nonisolated func justFormResetControl(_ h: JustHeapPtr, _ el: JustHostNode) {
         for o in justFormOptions(el) { if let e = st.entry(o) { e.selected = nil; e.dirtySelected = false } }
         st.entry(el)?.selCleared = false
         justDOMPage(h).version &+= 1
+    case "output":
+        justHTMLOutputReset(h, el)
     default: break
     }
 }
@@ -618,6 +626,17 @@ nonisolated extension JustContext {
         defer { justEnterRealm(h, previous) }
         if justFormTag(node) == "input", justFormInputType(node) == "file", !value.isEmpty { return }
         justSetFormControlValue(h, node, value, userEdited: userEdited)
+    }
+
+    /// A select's selected options as the page sees them (`selectedOptions`), for a host that draws the control.
+    /// `formValueDidChange` fires for a select whenever script or the host changes its selection.
+    public func formSelectedOptions(_ node: JustHostNode) -> [JustHostNode] {
+        live()
+        guard justFormTag(node) == "select" else { return [] }
+        let previous = h.pointee.realm
+        justEnterRealm(h, realm)
+        defer { justEnterRealm(h, previous) }
+        return justFormSelectedOptions(justDOMPage(h).forms, node)
     }
 
     public func resetForm(_ node: JustHostNode) {

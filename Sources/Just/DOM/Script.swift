@@ -69,7 +69,10 @@ nonisolated enum JustScriptResult {
 }
 
 nonisolated final class JustScriptState {
-    weak var node: JustHostNode?
+    /// The element by state key (`JustNodeStateRef`): "already started" and the parser flags stay with the node when
+    /// its host object is released and recreated.
+    var ref: JustNodeStateRef
+    var node: JustHostNode? { ref.node }
     /// Strong while the script waits in a list or for its fetch (it runs even if removed meanwhile).
     var pin: JustHostNode?
     var alreadyStarted = false
@@ -82,7 +85,7 @@ nonisolated final class JustScriptState {
     var url = ""
     var baseURL = ""
     var whenReady: ((JustScriptState) -> Void)?
-    init(_ n: JustHostNode) { node = n }
+    init(_ n: JustHostNode) { ref = JustNodeStateRef(n) }
     var isReady: Bool { if case .pending = result { return false }; return true }
 }
 
@@ -97,7 +100,7 @@ nonisolated final class JustScriptDocState {
     var afterDeferred: (() -> Void)?
     var activeWriter: JustParserWriteFrame?
     var writers: [JustParserWriteFrame] = []
-    var writtenNodes: [ObjectIdentifier: JustParserWrittenNode] = [:]
+    var writtenNodes: [JustHostNodeKey: JustParserWrittenNode] = [:]
     // D92 parser insertions
     weak var lastBoundary: JustHostNode?
     var insertionsDone = false
@@ -108,7 +111,7 @@ nonisolated final class JustScriptDocState {
 nonisolated final class JustScriptRegistry {
     weak var ctx: JustContext?
     private var taskPort: JustTaskPort?
-    var states: [ObjectIdentifier: JustScriptState] = [:]
+    var states: [JustHostNodeKey: JustScriptState] = [:]
     var docs: [ObjectIdentifier: JustScriptDocState] = [:]
     var pruneAt = 256
     var scriptingEnabled = false
@@ -122,11 +125,11 @@ nonisolated final class JustScriptRegistry {
     }
 
     func state(_ n: JustHostNode, create: Bool) -> JustScriptState? {
-        let k = ObjectIdentifier(n)
-        if let s = states[k], s.node === n { return s }
+        let k = n.justStateKey
+        if let s = states[k], s.ref.matches(n) { s.ref.node = n; return s }
         guard create else { return nil }
         if states.count >= pruneAt {
-            states = states.filter { $0.value.node != nil || $0.value.pin != nil }
+            states = states.filter { $0.value.ref.alive || $0.value.pin != nil }
             pruneAt = max(256, states.count * 2)
         }
         let s = JustScriptState(n)
@@ -590,7 +593,9 @@ nonisolated func justScriptNoteParserInsertions(_ h: JustHeapPtr, _ reg: JustScr
     if let b = boundary { ds.lastBoundary = b } else { ds.insertionsDone = true }
     let sink = reg.parserInsertionSink
     let observations = justHostMutationsIfAny(h)
-    guard sink != nil || observations?.hasRegistrations == true, let document = ds.document else { return }
+    let reports = sink != nil || observations?.hasRegistrations == true
+    let upgrades = justCustomParserUpgradesWanted(h)   // parser-created custom elements (CustomElements.swift)
+    guard reports || upgrades, let document = ds.document else { return }
     if let b = boundary, !justScriptConnected(b) { return }
     // Start: after `previous`'s subtree; at `boundary` when `previous` left the document; else the first child.
     var start: JustHostNode?
@@ -602,15 +607,23 @@ nonisolated func justScriptNoteParserInsertions(_ h: JustHeapPtr, _ reg: JustScr
     let stop: JustHostNode? = boundary.flatMap { justScriptNextSkippingSubtree($0, root: document) }
     var n = start
     var emitted = false
+    var created: [JustHostNode] = []
     while let cur = n, cur !== stop {
-        let alreadyReported = ds.writtenNodes.removeValue(forKey: ObjectIdentifier(cur))?.node === cur
-        if !alreadyReported, let parent = cur.justParent {
-            let previous = cur.justPreviousSibling
-            observations?.queue(h, .childList, target: parent, added: [cur], previous: previous)
-            sink?(parent, cur, previous)
-            emitted = true
+        if upgrades, cur.justKind == .element { created.append(cur) }
+        if reports {
+            let alreadyReported = ds.writtenNodes.removeValue(forKey: cur.justStateKey)?.ref.matches(cur) == true
+            if !alreadyReported, let parent = cur.justParent {
+                let previous = cur.justPreviousSibling
+                observations?.queue(h, .childList, target: parent, added: [cur], previous: previous)
+                sink?(parent, cur, previous)
+                emitted = true
+            }
         }
         n = justScriptNextInTree(cur, root: document)
+    }
+    if !created.isEmpty {
+        justCustomParserCreated(h, created)
+        emitted = true
     }
     if emitted, let ctx = reg.ctx, ctx.isIdle { _ = ctx.drainMicrotasks() }
 }

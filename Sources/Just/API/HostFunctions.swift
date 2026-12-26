@@ -31,6 +31,8 @@ nonisolated final class JustHostState {
     /// BRG-06: event path provider, time origin, current event (DOM/Events.swift); nil until used.
     var eventState: JustEventRealmState?
     var navigationTiming: JustLegacyNavigationTiming?
+    /// Paint Timing: paints the host reported (`JustContext.recordPaintTiming`, DOM/PaintTiming.swift), in order.
+    var paintTimings: [(name: String, epochMilliseconds: Double)] = []
     var promiseRejectionToken: UInt32 = 0
     /// BRG-19: the realm's Window host side (Page/HostWindow.swift); nil until used.
     var window: JustHostWindow?

@@ -1,6 +1,8 @@
 // RegExpOpcodes.swift — regex opcodes, flags, header layout and readers (MISC-01).
 // Wire format is QuickJS libregexp-opcode.h; do not renumber.
 
+import Foundation
+
 // MARK: - Opcode enum
 
 /// All regex bytecode opcodes from libregexp-opcode.h.
@@ -148,10 +150,25 @@ nonisolated struct RegExpFlags: OptionSet, Sendable {
 /// The compiled bytecode starts with a small header:
 ///   [0..1] flags (UInt16, little-endian)  includes .named flag at bit 8
 ///   [2]    capture count (UInt8)          number of groups including group 0
-///   [3..4] bytecode length (UInt16, little-endian)
+///   [3..6] bytecode length (UInt32, little-endian; as QuickJS's RE_HEADER_BYTECODE_LEN)
 /// Then `bytecodeLength` bytes of opcodes follow.
 /// After that, NUL-terminated UTF-8 group name strings (if .named flag set).
-nonisolated let regExpHeaderSize = 5
+nonisolated let regExpHeaderSize = 7
+
+/// Largest opcode body the compiler emits. Jumps are signed 32-bit, so this keeps every
+/// offset in range; JavaScriptCore compiles patterns of many thousands of alternatives
+/// (linkify tables, keyword lists), well past the old 64 KB cap.
+/// `JUST_REGEXP_SIZE_LEGACY=1` restores the 64 KB cap.
+nonisolated let regExpMaxBytecodeLength: Int =
+    ProcessInfo.processInfo.environment["JUST_REGEXP_SIZE_LEGACY"] == "1" ? 0xFFFF : 0x3FFF_FFFF
+
+/// The opcode body length from the header (lre_get_bytecode_len's field).
+@inline(__always)
+nonisolated func regExpBytecodeLength<C: RandomAccessCollection>(_ code: C) -> Int
+    where C.Element == UInt8, C.Index == Int {
+    let b = code.startIndex
+    return Int(code[b + 3]) | (Int(code[b + 4]) << 8) | (Int(code[b + 5]) << 16) | (Int(code[b + 6]) << 24)
+}
 
 // MARK: - Bytecode query helpers
 
@@ -176,7 +193,7 @@ nonisolated func lreGetGroupNames(_ bytecode: [UInt8]) -> [String?] {
     guard flags.contains(.named), bytecode.count > regExpHeaderSize else {
         return [String?](repeating: nil, count: captureCount)
     }
-    let bcLen = Int(bytecode[3]) | (Int(bytecode[4]) << 8)
+    let bcLen = regExpBytecodeLength(bytecode)
     var offset = regExpHeaderSize + bcLen
     var names = [String?]()
     for _ in 0 ..< captureCount {
@@ -219,7 +236,7 @@ nonisolated func lreParseFlags(_ flagStr: String) -> RegExpFlags? {
 nonisolated func lreDisassemble(_ bytecode: [UInt8]) -> String {
     guard bytecode.count >= regExpHeaderSize else { return "<invalid bytecode>" }
     let flags = lreGetFlags(bytecode)
-    let bcLen = Int(bytecode[3]) | (Int(bytecode[4]) << 8)
+    let bcLen = regExpBytecodeLength(bytecode)
     var out = "Flags: \(flags.rawValue), Captures: \(lreGetCaptureCount(bytecode)), BytecodeLen: \(bcLen)\n"
     var pc = regExpHeaderSize
     let end = min(bytecode.count, regExpHeaderSize + bcLen)

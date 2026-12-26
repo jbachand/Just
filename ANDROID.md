@@ -169,7 +169,9 @@ error" on the Mac). Build and test on the Mac with `--scratch-path .build-mac`.
   pointer tagging off), and `justSystemTimeZone` (corelibs' `TimeZone.current` on Android is a fixed "EST"; this reads
   `TZ`, then `persist.sys.timezone`).
 - `Util/PortableSHA.swift`: SHA-1/256/384/512 for `crypto.subtle.digest`, IndexedDB file names and JustSDK's
-  Subresource Integrity (no CryptoKit); `getRandomValues` uses `arc4random_buf`.
+  Subresource Integrity (no CryptoKit); `getRandomValues` uses `arc4random_buf`. The other `crypto.subtle`
+  methods (encrypt, sign, derive, keys) reject with `NotSupportedError`, and `CompressionStream` and
+  `DecompressionStream` are not defined.
 - `Util/PortableSIMD.swift`: the slice of `simd` that DOMMatrix uses.
 - `Sources/JustOSShim` + the `os` module alias (see above); `Runtime/Call.swift` stack check on Android.
 - `FoundationNetworking` imports for URLSession users; `RegExpVM` frees through `justCFree`.

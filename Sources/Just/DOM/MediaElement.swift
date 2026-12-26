@@ -135,6 +135,11 @@ nonisolated public final class JustMediaElement {
     }
 
     public private(set) weak var node: JustHostNode?
+    /// The bindings re-point `node` at the host object a later lookup brings (a host whose objects are recreated).
+    func rebind(_ n: JustHostNode) { if node !== n { node = n } }
+    /// Whether the element will still queue events by itself (playing, loading, events queued): the bindings keep the
+    /// node's host object alive meanwhile (WebKit: a media element with pending activity is not collected).
+    var hasPendingActivity: Bool { !paused || networkState == Self.networkLoading || !tasks.isEmpty }
     public let isVideo: Bool
     public weak var host: JustMediaHost?
     /// The document URL `src` resolves against (the bindings set it from the node document).

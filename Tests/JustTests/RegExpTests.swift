@@ -509,4 +509,22 @@ final class RegExpTests: XCTestCase {
         assertMatch("\\p{Probe}", "u", "xA", ["A"])
         assertMatch("\\P{Probe}", "u", "Ax", ["x"])
     }
+
+    /// Patterns past 64 KB of bytecode compile and match (JavaScriptCore accepts a 2,500-alternative keyword
+    /// table and a 70,000-character literal); the header carries a 32-bit body length.
+    func testLargePatternsCompile() {
+        let words = (0 ..< 2500).map { "w\($0)x" }
+        let alt = words.joined(separator: "|")
+        let (code, err) = compile(alt, "")
+        XCTAssertNil(err)
+        XCTAssertGreaterThan(regExpBytecodeLength(code), 0xFFFF)
+        XCTAssertEqual(exec(alt, "", "zz w2499x")?.caps, ["w2499x"])
+        XCTAssertEqual(exec(alt, "", "zz w1234x yy")?.idx, 3)
+        XCTAssertNil(exec(alt, "", "w2500y"))
+        let named = "(?<k>" + alt + ")"
+        XCTAssertEqual(exec(named, "i", "W17X")?.caps, ["W17X", "W17X"])
+        let long = String(repeating: "ab", count: 35_000)
+        XCTAssertNil(compile(long, "").err)
+        XCTAssertNotNil(exec(long, "", "x" + long))
+    }
 }

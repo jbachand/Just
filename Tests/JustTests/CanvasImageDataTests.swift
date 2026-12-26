@@ -95,4 +95,34 @@ final class CanvasImageDataTests: XCTestCase {
         XCTAssertTrue(result.ok, result.detail)
         XCTAssertTrue(host.writes.isEmpty)
     }
+
+    func testImageDataConstructorBothOverloads() {
+        let (page, host) = makePage()
+        let result = page.check("""
+            function errorFrom(action) { try { action(); return 'none'; } catch (error) { return error.name; } }
+            const a = new ImageData(3, 2);
+            const bytes = new Uint8ClampedArray(16); bytes[5] = 7;
+            const b = new ImageData(bytes, 2);
+            const c = new ImageData(bytes, 1, 4, {colorSpace:'srgb'});
+            const errors = [
+                errorFrom(() => new ImageData(0, 1)),
+                errorFrom(() => new ImageData(1)),
+                errorFrom(() => ImageData(1, 1)),
+                errorFrom(() => new ImageData(0x80000000, 1)),
+                errorFrom(() => new ImageData(new Uint8ClampedArray(6), 1)),
+                errorFrom(() => new ImageData(new Uint8ClampedArray(12), 2)),
+                errorFrom(() => new ImageData(bytes, 2, 3)),
+                errorFrom(() => new ImageData(1, 1, {colorSpace:'display-p3'}))
+            ];
+            const ctx = document.createElement('canvas').getContext('2d');
+            ctx.putImageData(b, 0, 0);
+            ImageData.length === 2 && a instanceof ImageData && a.width === 3 && a.height === 2 && a.data.length === 24 &&
+                a.data.every(x => x === 0) && b.width === 2 && b.height === 2 && b.data === bytes && b.data[5] === 7 &&
+                c.width === 1 && c.height === 4 && Object.getPrototypeOf(b) === ImageData.prototype &&
+                errors.join(',') === 'IndexSizeError,TypeError,TypeError,RangeError,InvalidStateError,IndexSizeError,IndexSizeError,NotSupportedError'
+            """)
+        XCTAssertTrue(result.ok, result.detail)
+        XCTAssertEqual(host.writes.count, 1)
+        XCTAssertEqual(host.writes.first?.pixels[5], 7)
+    }
 }

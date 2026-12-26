@@ -1,9 +1,9 @@
 // SuperInArrowConformance.swift
 // Just (TEST-07, ported from Tests/JeffJSTests/SuperInArrowConformance.swift) — conformance group "SuperInArrow" (ES §15.3 arrow functions have no
 // own [[HomeObject]]; `super.x` inside one is the enclosing method's, through
-// GetThisEnvironment / §13.3.7.1 MakeSuperPropertyReference). google.com's
+// GetThisEnvironment / §13.3.7.1 MakeSuperPropertyReference). One page's
 // history store wraps every storage call as `get(a){pMa(this,()=>c=super.get(a))}`;
-// each one threw "undefined is not a function" and was swallowed by google.ml.
+// each one threw "undefined is not a function" and was swallowed by its error handler.
 //
 // Every case is (name, JS expression that must evaluate to `true`).
 
@@ -15,7 +15,7 @@ extension JustTestRunner {
     static let superInArrowCases: [(String, String)] = [
         ("class method: super.m() inside an arrow",
          "(function(){ class A { get(k) { return 'A' + k; } } class B extends A { get(k) { var c = null; var f = () => c = super.get(k); f(); return c; } } return new B().get(1) === 'A1'; })()"),
-        ("the google.com shape: default parameter + arrow passed to a helper",
+        ("the page's shape: default parameter + arrow passed to a helper",
          "(function(){ function run(o, f) { try { f(); } catch (e) { o.err = e; } } class A { get(a, b) { return a + ':' + b; } } class B extends A { get(a, b = !1) { var c = null; run(this, () => c = super.get(a, b)); return c; } } var x = new B(); return x.get('k') === 'k:false' && x.err === undefined; })()"),
         ("nested arrows",
          "(function(){ class A { m() { return 7; } } class B extends A { m() { return (() => () => super.m())()(); } } return new B().m() === 7; })()"),

@@ -3,7 +3,7 @@
 // - %TypedArray%.prototype.set(source, offset) with a source that is not a typed
 //   array (ES2024 §23.2.3.26.2 SetTypedArrayFromArrayLike): the elements are read
 //   with Get and written with the typed array's [[Set]] (ToNumber / ToBigInt). The
-//   path was missing — `u8.set([16, 0, 24], 2)` wrote nothing — so Google's protobuf
+//   path was missing — `u8.set([16, 0, 24], 2)` wrote nothing — so a page's protobuf
 //   encoder produced all-zero tags and lengths (its `gs_lp` search parameter).
 //   Offsets < 0 and sources that do not fit are RangeErrors (§23.2.3.26 step 6, .1 step 21).
 // - Every element write converts with ToNumber / ToBigInt first (§10.4.5.16

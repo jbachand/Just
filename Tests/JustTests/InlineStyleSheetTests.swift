@@ -42,7 +42,7 @@ final class InlineStyleSheetTests: XCTestCase {
             wasDetached && sheet instanceof CSSStyleSheet && sheet instanceof StyleSheet && sheet.ownerNode === style &&
                 sheet === style.sheet && list === sheet.cssRules && list === sheet.rules && list instanceof CSSRuleList &&
                 list.length === 1 && list[0] === firstRule && list.item(0) === firstRule && list.item(1) === null &&
-                firstRule instanceof CSSRule && firstRule.cssText === supports && firstRule.type === 12 &&
+                firstRule instanceof CSSRule && firstRule.cssText === '@supports (height: 100dvh) {\\n  :root { --height: 1dvh; }\\n}' && firstRule.type === 12 &&
                 firstIndex === 0 && secondIndex === 1 && style.textContent === '' && disabled && !style.disabled &&
                 failed.join(',') === 'SyntaxError,SyntaxError,IndexSizeError'
             """)
@@ -73,7 +73,7 @@ final class InlineStyleSheetTests: XCTestCase {
             document.head.append(style);
             unsupported && stayedText && detached && oldSheet !== newSheet && oldSheet.ownerNode === null &&
                 oldSheet.cssRules.length === 2 && style.sheet !== newSheet && style.sheet.cssRules.length === 1 &&
-                style.sheet.cssRules[0].cssText === '.new { color: blue }'
+                style.sheet.cssRules[0].cssText === '.new { color: blue; }'
             """)
     }
 
@@ -103,7 +103,7 @@ final class InlineStyleSheetTests: XCTestCase {
             second.adoptedStyleSheets[0] = sheet;
             sheet.insertRule('.target { color: green }', 1);
             sheet.ownerNode === null && sheet.cssRules.length === 2 &&
-                sheet.cssRules[0].cssText === '.target { color: red }' &&
+                sheet.cssRules[0].cssText === '.target { color: red; }' &&
                 Array.isArray(live) && document.adoptedStyleSheets === live &&
                 live[0] === sheet && first.adoptedStyleSheets[0] === sheet &&
                 Reflect.set(live, '5', sheet) === false && Reflect.preventExtensions(live) === false

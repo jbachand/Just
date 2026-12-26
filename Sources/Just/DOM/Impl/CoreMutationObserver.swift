@@ -4,18 +4,19 @@
 import Foundation
 
 nonisolated private final class JustHostMutationRegistration {
-    weak var target: (any JustHostNode)?
+    /// The target by state key (`JustNodeStateRef`): a registration lives as long as its node, not the host object
+    /// (WebKit: the node owns its registered observers), so a released and recreated host object is still observed.
+    var target: JustNodeStateRef
     weak var observer: JustHostMutationObserver?
-    let targetID: ObjectIdentifier
+    var targetID: JustHostNodeKey { target.key }
     let sourceID: ObjectIdentifier?
     var options: JustMutationOptions
     var attributeFilter: Set<String>?
 
     init(_ target: JustHostNode, observer: JustHostMutationObserver, options: JustMutationOptions,
          attributeFilter: Set<String>?, sourceID: ObjectIdentifier? = nil) {
-        self.target = target
+        self.target = JustNodeStateRef(target)
         self.observer = observer
-        self.targetID = ObjectIdentifier(target)
         self.options = options
         self.attributeFilter = attributeFilter
         self.sourceID = sourceID
@@ -89,7 +90,7 @@ nonisolated private final class JustHostMutationRecord: JustWrapperImpl {
 }
 
 nonisolated final class JustHostMutationState {
-    private var registrations: [ObjectIdentifier: [JustHostMutationRegistration]] = [:]
+    private var registrations: [JustHostNodeKey: [JustHostMutationRegistration]] = [:]
     private var observers: [Int: JustHostMutationObserver] = [:]
     private var pending: [Int: JustHostMutationObserver] = [:]
     private var nextID = 0
@@ -104,8 +105,9 @@ nonisolated final class JustHostMutationState {
 
     fileprivate func observe(_ h: JustHeapPtr, _ observer: JustHostMutationObserver, target: JustHostNode,
                              options: JustMutationOptions, filter: Set<String>?) {
-        let key = ObjectIdentifier(target)
-        if let existing = observer.registrations.first(where: { $0.target === target && $0.sourceID == nil }) {
+        let key = target.justStateKey
+        if let existing = observer.registrations.first(where: { $0.target.matches(target) && $0.sourceID == nil }) {
+            existing.target.node = target
             let source = ObjectIdentifier(existing)
             removeRegistrations(for: observer) { $0.sourceID == source }
             existing.options = options
@@ -140,7 +142,7 @@ nonisolated final class JustHostMutationState {
 
     func sweep(_ h: JustHeapPtr) {
         for observer in Array(observers.values) {
-            removeRegistrations(for: observer) { $0.target == nil }
+            removeRegistrations(for: observer) { !$0.target.alive }
             if observer.registrations.isEmpty && observer.records.isEmpty { disconnect(h, observer) }
         }
     }
@@ -153,10 +155,10 @@ nonisolated final class JustHostMutationState {
     /// When a subtree leaves its parent, subtree observers are copied to its root for this checkpoint.
     func willRemove(_ h: JustHeapPtr, _ node: JustHostNode, from parent: JustHostNode) {
         var ancestor: JustHostNode? = parent
-        let key = ObjectIdentifier(node)
+        let key = node.justStateKey
         while let current = ancestor {
-            for registration in registrations[ObjectIdentifier(current)] ?? [] where registration.options.subtree {
-                guard registration.target === current, let observer = registration.observer else { continue }
+            for registration in registrations[current.justStateKey] ?? [] where registration.options.subtree {
+                guard registration.target.matches(current), let observer = registration.observer else { continue }
                 let source = registration.sourceID ?? ObjectIdentifier(registration)
                 if registrations[key]?.contains(where: { $0.observer === observer && $0.sourceID == source }) == true { continue }
                 let transient = JustHostMutationRegistration(node, observer: observer, options: registration.options,
@@ -176,8 +178,8 @@ nonisolated final class JustHostMutationState {
         var interested: [Int: (observer: JustHostMutationObserver, wantsOldValue: Bool)] = [:]
         var ancestor: JustHostNode? = target
         while let current = ancestor {
-            for r in registrations[ObjectIdentifier(current)] ?? [] {
-                guard r.target === current, r.options.subtree || current === target,
+            for r in registrations[current.justStateKey] ?? [] {
+                guard r.target.matches(current), r.options.subtree || current === target,
                       r.matches(type, attribute: attribute), let observer = r.observer else { continue }
                 let wantsOld = type == .attributes ? r.options.attributeOldValue : r.options.characterDataOldValue
                 interested[observer.id] = (observer, interested[observer.id]?.wantsOldValue == true || wantsOld)

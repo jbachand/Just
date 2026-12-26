@@ -9,7 +9,7 @@ extension JustTestRunner {
 
     // MARK: - InOperator
     //
-    // en.wikipedia's ResourceLoader threw
+    // a page's resource loader threw
     // "TypeError: Cannot use 'in' operator to search for property in non-object"
     // out of mw.loader.resolve where JSC answered a plain "Unknown module".
     // The statement was a module `skip` expression run through `new Function`:
@@ -161,7 +161,7 @@ extension JustTestRunner {
             var b = new B(); ('x' in b) && ('y' in b) && !('z' in b)
             """, expect: true)
         // An arrow made before super() returned reads the constructor's this binding once it exists
-        // (ES §9.1.1.3.1); Google Maps passes such an arrow to super() as a callback.
+        // (ES §9.1.1.3.1); a maps script passes such an arrow to super() as a callback.
         evalCheck(ctx, """
             class A0 { constructor(f){ this.f = f; } }
             class B0 extends A0 { constructor(){ super(() => this.x); this.x = 5; } }

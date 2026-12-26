@@ -239,3 +239,28 @@ nonisolated func justURLCanBeRewritten(_ doc: WHATWGURL, _ t: WHATWGURL) -> Bool
 nonisolated func justWindowStructuredClone(_ h: JustHeapPtr, _ v: JustValue) -> JustValue {
     justStructuredCloneValue(h, v, forStorage: true)
 }
+
+// MARK: - Incumbent realm (for hosts that check who navigates)
+
+/// `JUST_INCUMBENT_CONTEXT_LEGACY=1`: `incumbentContext` answers nil (hosts cannot tell which realm called them).
+nonisolated let justIncumbentContextLegacy = ProcessInfo.processInfo.environment["JUST_INCUMBENT_CONTEXT_LEGACY"] == "1"
+
+nonisolated extension JustContext {
+    /// The realm of the most recent script frame on the stack (HTML's incumbent settings object, as far as the stack
+    /// shows it), asked from inside a host callback. A cross-realm native call runs in the callee's realm: when a
+    /// frame's script sets `top.location`, the top window's navigation host is called in the top realm, and this is the
+    /// frame's context, so the host can apply the frame's sandbox (HTML "allowed by sandboxing to navigate").
+    /// nil outside script, for a realm without a window, or with `JUST_INCUMBENT_CONTEXT_LEGACY=1`.
+    public var incumbentContext: JustContext? {
+        guard !justIncumbentContextLegacy else { return nil }
+        live()
+        guard let top = h.pointee.vmFP, top > h.pointee.frames else { return nil }
+        let frame = (top - 1).pointee
+        let index: UInt8
+        if let fn = frame.fn { index = fn.pointee.realm }
+        else if frame.thisV.isObj { index = frame.thisV.objPtr.pointee.realm }
+        else { return nil }
+        guard let realm = h.pointee.realms[Int(index)] else { return nil }
+        return justHostStateIfAny(realm)?.window?.context
+    }
+}

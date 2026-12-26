@@ -53,7 +53,7 @@ nonisolated func justRegExpSetLastIndex(_ h: JustHeapPtr, _ o: UnsafeMutablePoin
                                                              _ body: (Int, UnsafeBufferPointer<UInt8>) -> Void) {
     guard code.count > regExpHeaderSize, code[1] & 1 != 0 /* .named (bit 8) */ else { return }
     let n = Int(code[2])
-    var off = regExpHeaderSize + (Int(code[3]) | Int(code[4]) << 8)
+    var off = regExpHeaderSize + regExpBytecodeLength(code)
     var i = 0
     while i < n && off < code.count {
         let start = off
