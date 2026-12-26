@@ -13,6 +13,7 @@ interpreters, in less than half the memory.
   or Kotlin) sees and decides every network request before it leaves the device.
 - **Standard JavaScript, no C++ bridge.** The engine is pure Swift with Foundation only; Kotlin reaches it through a
   thin C and JNI layer in the same package.
+- **Show pages too.** [HydraDOM](https://github.com/jbachand/HydraDOM) draws web pages natively on iOS, with their scripts running on Just.
 
 Using a coding agent? [AGENTS.md](AGENTS.md) tells it why and how to integrate Just, what does not work yet, and
 how to port one real thing from your own app as a first test ([docs/FIRST_PORT.md](docs/FIRST_PORT.md)).
@@ -24,10 +25,24 @@ handles reference cycles. The only dependency is Foundation.
 - Library products: `Just` (`import Just`), the engine, and `JustSDK` (`import JustSDK`), which runs web SDKs
   and other page scripts headless inside a native app
 - Command-line tools: `just` and `just-sdk`
+- To draw web pages on iOS: [HydraDOM](https://github.com/jbachand/HydraDOM), a separate package built on Just
 - Guides: [Getting started](GETTING_STARTED.md), [API reference](API.md), [JustSDK](SDK.md),
   [bytecode files](docs/JUST_BYTECODE.md), [Android and Kotlin](ANDROID.md)
 - For coding agents: [AGENTS.md](AGENTS.md), [first port](docs/FIRST_PORT.md)
 - [Contributing](CONTRIBUTING.md), [Security](SECURITY.md), [Changelog](CHANGELOG.md)
+
+## How Just, JustSDK and HydraDOM fit together
+
+Just is the engine. JustSDK and HydraDOM are both built on it, and each layer can be used without the others above it.
+
+| You want to | Use | It runs on |
+|---|---|---|
+| **Show** a web page or HTML to the user | [HydraDOM](https://github.com/jbachand/HydraDOM), its own repository | iOS 26.2 and later |
+| **Run** a script written for a web page, with nothing on screen (an analytics tag, an error reporter, your site's own logic) | [`JustSDK`](SDK.md), in this repository | iOS 18, macOS 15, watchOS 11, tvOS 18, visionOS 2 and later; Android from Kotlin (experimental) |
+| **Evaluate** plain JavaScript under your app's control (rules, plugins, shared logic) | `Just`, in this repository | The same as JustSDK |
+
+HydraDOM brings Just with it. An app that also uses `Just` or `JustSDK` directly adds this package too, with
+"Branch: main". HydraDOM asks for Just that way, and SwiftPM refuses a second, different rule such as a revision.
 
 ## Status
 

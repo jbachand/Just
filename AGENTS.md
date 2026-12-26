@@ -166,7 +166,9 @@ Get these right and an integration works the first time. Each one has caused a f
     whose default isolation is the main actor. JustSDK events arrive on `Configuration.callbackQueue` (main by
     default); `requestHandler` runs on a background thread while the script waits, so keep it quick. HydraDOM's
     views are SwiftUI views and live on the main actor.
-11. **HydraDOM.** Add `https://github.com/jbachand/HydraDOM` by branch or revision; it brings Just with it. The app's deployment target must
+11. **HydraDOM.** Add `https://github.com/jbachand/HydraDOM` by branch or revision; it brings Just with it. If the app also
+    uses `Just` or `JustSDK` directly, add this package with "Branch: main": HydraDOM asks for it that way, and
+    SwiftPM refuses a second, different rule such as a revision. The app's deployment target must
     be iOS 26.2 or later. Show a URL with `HydraStreamURLView(url:)`, or `HydraStreamBrowser` + `HydraStreamView` when the
     app has its own toolbar or decides about links (`decidePolicy`). Show HTML the app has, whole or arriving in pieces,
     with `HydraStreamPage` + `HydraStreamView`: its `HydraNetworkPolicy` starts at `.none`, so list the hosts the HTML

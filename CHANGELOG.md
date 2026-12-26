@@ -26,6 +26,7 @@ No tag yet; the API can still change. The instruction set is unchanged (1.0): `.
 
 - `AGENTS.md`, `CLAUDE.md`, `docs/FIRST_PORT.md` and a Claude Code skill: how to choose between Just, JustSDK and
   [HydraDOM](https://github.com/jbachand/HydraDOM), what does not work yet, and a first port from your own app.
+- The README has the same overview of the three, and links to HydraDOM.
 
 ### New for scripts in a page
 
