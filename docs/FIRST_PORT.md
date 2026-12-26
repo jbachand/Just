@@ -75,7 +75,7 @@ If they say no or pick something else, go with their choice.
 
 ## 4. Prove it outside their app
 
-**A page (HydraDOM).** HydraDOM's repository has the comparison ready. It needs Xcode with an iOS 26.2 or later simulator,
+**A page (HydraDOM).** HydraDOM's repository has the comparison ready. It needs Xcode with an iOS 18 or later simulator,
 and [xcodegen](https://github.com/yonaskolb/XcodeGen):
 
 ```sh

@@ -35,7 +35,7 @@ These are the four goals of the project. Each is followed by what holds today, s
 exactly how far it goes.
 
 1. **Run real websites and web SDKs natively on iOS, Android and Apple Watch, with zero WebViews.**
-   Today: HydraDOM (0.1.0, an early release) renders pages natively on iOS 26.2 and later, with their stylesheets
+   Today: HydraDOM (0.1.0, an early release) renders pages natively on iOS 18 and later, with their stylesheets
    and scripts, and nothing from WebKit linked. Web SDKs and page scripts run headless through JustSDK
    on iOS 18, macOS 15, watchOS 11, tvOS 18 and visionOS 2. Android runs Just and JustSDK from Kotlin
    (experimental, arm64, API 28 and later; checked on the Android 15 emulator), and the same `.justbc` file runs on
@@ -108,7 +108,7 @@ swift test --skip-build --filter JustSDKTests > /tmp/justsdk-tests.log 2>&1; tai
 - Slow sweeps run only with `JUST_SLOW=1`.
 - Use the release build for any timing. The `just` binary's own timer has whole-millisecond resolution; use
   `bench/just/perf/readme/speed.py` for comparisons, on a quiet machine.
-- HydraDOM is an iOS package: build it with `xcodebuild` for an iOS 26.2 simulator or device. Its tests run hosted
+- HydraDOM is an iOS package: build it with `xcodebuild` for an iOS 18 simulator or device. Its tests run hosted
   in its demo app (`Demo/`, generated with `xcodegen`), because a bare `xctest` process cannot host them.
 
 ## Repository map
@@ -169,7 +169,7 @@ Get these right and an integration works the first time. Each one has caused a f
 11. **HydraDOM.** Add `https://github.com/jbachand/HydraDOM` by branch or revision; it brings Just with it. If the app also
     uses `Just` or `JustSDK` directly, add this package with "Branch: main": HydraDOM asks for it that way, and
     SwiftPM refuses a second, different rule such as a revision. The app's deployment target must
-    be iOS 26.2 or later. Show a URL with `HydraStreamURLView(url:)`, or `HydraStreamBrowser` + `HydraStreamView` when the
+    be iOS 18 or later. Show a URL with `HydraStreamURLView(url:)`, or `HydraStreamBrowser` + `HydraStreamView` when the
     app has its own toolbar or decides about links (`decidePolicy`). Show HTML the app has, whole or arriving in pieces,
     with `HydraStreamPage` + `HydraStreamView`: its `HydraNetworkPolicy` starts at `.none`, so list the hosts the HTML
     needs. HydraDOM's own [AGENTS.md](https://github.com/jbachand/HydraDOM/blob/main/AGENTS.md) has the full rules and
@@ -193,7 +193,7 @@ Say these up front when the developer's case touches them.
   `import source` or `import defer`. WebAssembly has no shared memory, memory64, multi-memory, SIMD or exception
   tags. Intl output comes from the platform and can differ by OS version. test262: 79.9% of tests run passed on the
   2026-12-10 baseline (Temporal is most of the failures).
-- HydraDOM: iOS 26.2 and later only (not Android, watchOS or macOS), and an early release. Not there yet: multi-column
+- HydraDOM: iOS 18 and later only (not Android, watchOS or macOS), and an early release. Not there yet: multi-column
   layout and vertical text, service workers, Web Audio, WebRTC, WebGPU. The current list is
   [in its README](https://github.com/jbachand/HydraDOM#what-does-not-work-yet); read it before proposing a page. Measure the developer's own
   page, in a Release build (a Debug build of Just runs page scripts many times slower), and report the number as one run

@@ -37,7 +37,7 @@ Just is the engine. JustSDK and HydraDOM are both built on it, and each layer ca
 
 | You want to | Use | It runs on |
 |---|---|---|
-| **Show** a web page or HTML to the user | [HydraDOM](https://github.com/jbachand/HydraDOM), its own repository | iOS 26.2 and later |
+| **Show** a web page or HTML to the user | [HydraDOM](https://github.com/jbachand/HydraDOM), its own repository | iOS 18 and later |
 | **Run** a script written for a web page, with nothing on screen (an analytics tag, an error reporter, your site's own logic) | [`JustSDK`](SDK.md), in this repository | iOS 18, macOS 15, watchOS 11, tvOS 18, visionOS 2 and later; Android from Kotlin (experimental) |
 | **Evaluate** plain JavaScript under your app's control (rules, plugins, shared logic) | `Just`, in this repository | The same as JustSDK |
 
